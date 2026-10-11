@@ -1,7 +1,7 @@
 # Code Audit Issues
 
 Audit conducted 2026-07-27 against the e-commerce best practices in `docs/research/ecommerce.md`.
-All issues fixed 2026-07-27. Migration file: `backend/migrations/2026-07-27_audit_issues.sql`.
+All issues fixed 2026-07-27. Migration file: `supabase/legacy-migrations/2026-07-27_audit_issues.sql`.
 
 > **Action required:** run `2026-07-27_audit_issues.sql` in the Supabase SQL Editor before deploying.
 

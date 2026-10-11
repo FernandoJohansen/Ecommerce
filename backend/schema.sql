@@ -1,3 +1,4 @@
+-- HISTÓRICO — não é mais a fonte de verdade. Esquema atual: supabase/migrations/. Seed local: supabase/seed.sql.
 -- Run this in the Supabase SQL Editor to set up the schema.
 
 -- ── Tables ──────────────────────────────────────────────────────────────────
