@@ -78,7 +78,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 10-05-PLAN.md — Close prod gaps, baseline migration + seed, archive legacy migrations, local `.env` + integration tests
+- [x] 10-05-PLAN.md — Close prod gaps, baseline migration + seed, archive legacy migrations, local `.env` + integration tests
 - [ ] 10-08-PLAN.md — First manual frontend deploy, Cloudflare Access gate, manual UI pass
 - [ ] 10-09-PLAN.md — XFF rate-limit verification behind Render; UptimeRobot 5-min monitor on `/health/db`
 
@@ -204,7 +204,7 @@ Plans:
 | 7. Shipping Quotes & Tracking | v1.0 | pre-GSD | Complete | 2026-07-18 |
 | 8. Order Management | v1.0 | pre-GSD | Complete | 2026-08-16 |
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
-| 10. Production Deploy | v1.1 | 5/10 | In Progress|  |
+| 10. Production Deploy | v1.1 | 6/10 | In Progress|  |
 | 11. Payments Go-Live | v1.1 | 0/TBD | Not started | - |
 | 12. Legal & Trust Pages | v1.1 | 0/TBD | Not started | - |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
