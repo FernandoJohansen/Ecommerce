@@ -50,7 +50,7 @@ Mercado Pago).
    | `ALLOWED_ORIGINS` | `https://viapianastore.<subdominio>.workers.dev` (sem barra no final) | subdomínio em Workers & Pages → Overview |
    | `FRONTEND_URL` | mesma origem de `ALLOWED_ORIGINS` | idem |
    | `PAYMENT_TOKEN_SECRET` | saída de `openssl rand -hex 32` | gerado localmente |
-   | `RATE_LIMIT_TRUSTED_PROXY_HOPS` | `1` (provisório — validar com o teste de XFF abaixo) | fixo |
+   | `RATE_LIMIT_TRUSTED_PROXY_HOPS` | `3` (validado em 2026-10-11 com o teste de XFF abaixo; 1 e 2 não funcionam) | fixo |
    | `PORT` | `8000` (o Dockerfile escuta em 8000; o padrão do Render é 10000) | fixo |
 
    Deixar **sem definir** no Render por enquanto: Mercado Pago, Melhor Envio,
@@ -73,8 +73,10 @@ Project Settings → Database → Reset database password).
 
 ### Validar o IP do rate limit (XFF)
 
-Confirma que `RATE_LIMIT_TRUSTED_PROXY_HOPS=1` está correto atrás do proxy do
-Render. Duas partes:
+Confirma que `RATE_LIMIT_TRUSTED_PROXY_HOPS=3` está correto atrás do proxy do
+Render (Cloudflare + balanceador do Render: o IP real é o 3º a partir da
+direita no `X-Forwarded-For`; com 1 ou 2 cada requisição caía num balde novo e
+o limite nunca disparava). Duas partes:
 
 a. Da máquina de dev, enviar 31 requisições a `$API/health/db`, cada uma com
    um header `X-Forwarded-For` falso diferente. A 31ª deve retornar **429** (os
