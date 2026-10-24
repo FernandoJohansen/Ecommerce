@@ -119,9 +119,15 @@ Ordem: Render primeiro, depois `VITE_API_URL`, depois a primeira execução
 manual do workflow (`gh workflow run "Deploy Frontend"`) e, logo em seguida,
 ligar o Access.
 
-1. No GitHub, `Settings > Secrets and variables > Actions`:
-   - **Secret** `CLOUDFLARE_API_TOKEN` — token criado com o template
-     "Edit Cloudflare Workers" (Cloudflare → My Profile → API Tokens).
+1. No GitHub, `Settings > Environments` → criar o Environment **`production`**
+   com *Deployment branches and tags* = **Selected branches** → `main`. O job
+   de deploy usa `environment: production`, então só a `main` chega ao token.
+   - **Secret de Environment** `CLOUDFLARE_API_TOKEN` (em `production`, não
+     como secret de repositório — apague o de repositório se existir) — token
+     criado com o template "Edit Cloudflare Workers" (Cloudflare → My Profile
+     → API Tokens).
+
+   Em `Settings > Secrets and variables > Actions`:
    - **Variable** `VITE_API_URL` — URL pública do backend no Render (Fase 1).
      Entra no bundle e na CSP em tempo de build; mudar exige novo deploy. O
      workflow **falha de propósito** sem ela.
@@ -138,7 +144,9 @@ ligar o Access.
    de pull request nunca publicam). O backend publica pelo Render com "After CI
    Checks Pass" (D-21). O disparo manual (Actions → Deploy Frontend → Run
    workflow) continua para republicar, por exemplo depois de mudar variáveis
-   `VITE_*`.
+   `VITE_*` — **só a partir da `main`** (em outra branch o job é ignorado).
+   Se o CI de um commit antigo terminar depois do de um mais novo, o deploy
+   do antigo é pulado (o SHA testado precisa ser o topo da `main`).
 
 ### Site privado (Cloudflare Access)
 

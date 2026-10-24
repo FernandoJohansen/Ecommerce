@@ -3,8 +3,9 @@
 # Runs automatically after the CI workflow succeeds for a push to main
 # (workflow_run), never for pull_request CI runs, and checks out the exact
 # commit CI tested. Manual trigger stays available for redeploys (e.g. after
-# changing VITE_* variables). Requires the repository secret
-# CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and the variable VITE_API_URL.
+# changing VITE_* variables), restricted to the main branch. Requires the
+# secret CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) in the GitHub Environment
+# "production" (deployment branch rule: main only) and the variable VITE_API_URL.
 name: Deploy Frontend
 
 on:
@@ -26,7 +27,9 @@ jobs:
   # CI de um commit antigo terminar depois do de um mais novo, o deploy antigo
   # sobrescreveria produção. Só segue se o SHA testado ainda é o topo da main.
   gate:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
+    # Disparo manual só a partir da main: sem isso, "Run workflow" em qualquer
+    # branch publicaria código não testado nem revisado em produção.
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.tip.outputs.deploy }}
@@ -58,6 +61,9 @@ jobs:
     needs: gate
     if: ${{ needs.gate.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
+    # O CLOUDFLARE_API_TOKEN deve morar no Environment "production" (regra de
+    # branch: só main), não como secret de repositório — ver docs/DEPLOY.md.
+    environment: production
     defaults:
       run:
         working-directory: frontend
