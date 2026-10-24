@@ -74,3 +74,49 @@ class TestHealthDb:
         mock.table.assert_called_once_with("aromas")
         mock.table.return_value.select.assert_called_once_with("id")
         mock.table.return_value.select.return_value.limit.assert_called_once_with(1)
+
+
+class TestSupabaseApiErrorHandler:
+    """APIError do PostgREST: 4xx para erro do cliente, 503 para o resto,
+    sempre com CORS (o handler roda dentro do CORSMiddleware)."""
+
+    def _get_com_erro(self, code: str):
+        from postgrest.exceptions import APIError
+
+        from app.core.config import ALLOWED_ORIGINS
+
+        err = APIError({"code": code, "message": "detalhe interno secret-db"})
+        with patch("app.api.v1.products.list_aromas", side_effect=err):
+            return client.get("/api/aromas", headers={"Origin": ALLOWED_ORIGINS[0]})
+
+    def test_uuid_malformado_vira_404(self):
+        resp = self._get_com_erro("22P02")
+        assert resp.status_code == 404
+        assert resp.json() == {"detail": "Não encontrado"}
+
+    def test_unique_violation_vira_409(self):
+        assert self._get_com_erro("23505").status_code == 409
+
+    def test_check_violation_vira_400(self):
+        assert self._get_com_erro("23514").status_code == 400
+
+    def test_erro_desconhecido_vira_503_sem_vazar_mensagem(self):
+        resp = self._get_com_erro("08006")
+        assert resp.status_code == 503
+        assert resp.json() == {"detail": "Serviço temporariamente indisponível"}
+        assert "secret-db" not in resp.text
+
+    def test_resposta_de_erro_tem_cors(self):
+        from app.core.config import ALLOWED_ORIGINS
+
+        resp = self._get_com_erro("08006")
+        assert resp.headers.get("access-control-allow-origin") == ALLOWED_ORIGINS[0]
+
+    def test_classe_homonima_nao_e_capturada(self):
+        class APIError(Exception):  # mesmo nome, outra biblioteca
+            pass
+
+        erro_client = TestClient(app, raise_server_exceptions=False)
+        with patch("app.api.v1.products.list_aromas", side_effect=APIError("x")):
+            resp = erro_client.get("/api/aromas")
+        assert resp.status_code == 500

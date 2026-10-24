@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from postgrest.exceptions import APIError
 from slowapi.errors import RateLimitExceeded
 
 from app.api.v1 import (
@@ -187,14 +188,36 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_handler)
 
 
-@app.exception_handler(Exception)
-async def _supabase_api_error_handler(request: Request, exc: Exception) -> JSONResponse:
-    # Catch supabase-py APIError (PostgREST errors) so malformed UUIDs and
-    # other DB-boundary failures return a structured 503 instead of an unlabelled 500.
-    if type(exc).__name__ == "APIError":
-        logger.warning("Supabase APIError on %s %s: %s", request.method, request.url.path, exc)
-        return JSONResponse(status_code=503, content={"detail": "Serviço temporariamente indisponível"})
-    raise exc
+# Erros do PostgREST que são culpa da requisição, não do banco: mapeados para
+# 4xx em vez de 503 para não confundir o cliente (nem lógica de retry).
+_POSTGREST_ERROS_CLIENTE: dict[str, tuple[int, str]] = {
+    "22P02": (404, "Não encontrado"),  # UUID/valor malformado no path
+    "PGRST116": (404, "Não encontrado"),  # .single() sem linha
+    "23505": (409, "Registro duplicado"),  # unique_violation
+    "23503": (400, "Requisição inválida"),  # foreign_key_violation
+    "23502": (400, "Requisição inválida"),  # not_null_violation
+    "23514": (400, "Requisição inválida"),  # check_violation
+    "22001": (400, "Requisição inválida"),  # string_data_right_truncation
+}
+
+
+# Registrado para a classe concreta (não para Exception): assim passa pelo
+# ExceptionMiddleware, que fica DENTRO do CORS/SecurityHeaders — a resposta
+# sai com Access-Control-Allow-Origin e o browser consegue ler o erro.
+@app.exception_handler(APIError)
+async def _supabase_api_error_handler(request: Request, exc: APIError) -> JSONResponse:
+    mapeado = _POSTGREST_ERROS_CLIENTE.get(exc.code or "")
+    if mapeado is not None:
+        status_code, detail = mapeado
+        logger.info(
+            "Supabase APIError %s em %s %s -> %d", exc.code, request.method, request.url.path, status_code
+        )
+        return JSONResponse(status_code=status_code, content={"detail": detail})
+    logger.warning(
+        "Supabase APIError %s em %s %s: %s", exc.code, request.method, request.url.path, exc.message
+    )
+    return JSONResponse(status_code=503, content={"detail": "Serviço temporariamente indisponível"})
+
 
 # add_middleware empilha de dentro para fora: a última chamada fica na camada
 # mais externa. Ordem desejada: SecurityHeaders > CORS > BodySizeLimit.
