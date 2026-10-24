@@ -2,17 +2,8 @@
 -- Nunca rodar em produção: não usar `supabase db push --include-seed`.
 -- Copiado de backend/schema.sql (histórico).
 
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('avatars', 'avatars', TRUE)
-ON CONFLICT (id) DO NOTHING;
-
--- ── Storage: fotos de produto ────────────────────────────────────────────────
--- Public-read bucket for product photos; uploads go through the backend
--- (staff-only endpoints, service role), so no storage policies are needed.
-
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('produtos', 'produtos', TRUE)
-ON CONFLICT (id) DO NOTHING;
+-- Os buckets de Storage (avatars, produtos) vêm da migration
+-- 20261024000001_storage_buckets.sql, não daqui: produção também precisa deles.
 
 -- ── Seed data ──
 
