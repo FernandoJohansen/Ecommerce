@@ -5,9 +5,10 @@
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
-  // O Cloudflare Access protege só a rota workers.dev. Preview URLs
-  // (<versão>-viapianastore.<sub>.workers.dev) têm toggle de Access próprio e
-  // deixariam o site público sem o gate — ficam desligadas explicitamente.
-  "workers_dev": true,
+  // Site fora do ar até o domínio próprio (Fase 14) ou o Cloudflare Access:
+  // sem esta chave o wrangler deploy religa a rota workers.dev e o site fica
+  // público. Preview URLs (<versão>-viapianastore.<sub>.workers.dev) têm toggle
+  // próprio e também ficam desligadas explicitamente.
+  "workers_dev": false,
   "preview_urls": false,
 }
