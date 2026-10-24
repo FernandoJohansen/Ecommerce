@@ -5,4 +5,9 @@
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
+  // O Cloudflare Access protege só a rota workers.dev. Preview URLs
+  // (<versão>-viapianastore.<sub>.workers.dev) têm toggle de Access próprio e
+  // deixariam o site público sem o gate — ficam desligadas explicitamente.
+  "workers_dev": true,
+  "preview_urls": false,
 }

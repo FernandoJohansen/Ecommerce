@@ -156,6 +156,11 @@ workers.dev → **Enable Cloudflare Access** → Manage Cloudflare Access:
 - Policy: **Allow**; Include → Emails = somente o e-mail do Fernando.
 - Login method: **One-time PIN**.
 - No primeiro uso do Zero Trust pede um nome de time e o plano Free.
+- **Preview URLs** (`<versão>-viapianastore.<subdominio>.workers.dev`) têm
+  toggle de Access separado e furariam o gate. O `wrangler.jsonc` fixa
+  `"preview_urls": false`; depois de cada deploy, confira em Settings →
+  Domains & Routes que a linha *Preview URLs* está **Disabled** (ou, se um dia
+  for ligada, com Access habilitado).
 
 Por quê (D-10): o WhatsApp é só para dúvidas/FAQ, nunca para pedido ou
 pagamento. O checkout atual ainda termina numa mensagem de WhatsApp, então o
@@ -284,6 +289,8 @@ Pendências já mapeadas, fora do código:
   deve terminar em `smoke OK` (D-26). Com o gate do Access ligado, os headers do
   site só são checados se `CF_ACCESS_CLIENT_ID`/`CF_ACCESS_CLIENT_SECRET`
   estiverem exportados.
+- Enquanto o site for privado: Workers & Pages → `viapianastore` → Settings →
+  Domains & Routes mostra *Preview URLs* = **Disabled**.
 - Passada manual na UI, logado pelo Access: vitrine carrega, busca, página de
   produto, criar conta + login, carrinho, checkout até a tela final. Ficar de
   olho em erro 1102 do Workers.
