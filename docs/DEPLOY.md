@@ -133,9 +133,12 @@ ligar o Access.
 4. Supabase → Authentication → URL Configuration: Site URL e Redirect URLs
    incluem a origem workers.dev.
 5. Smoke test (ver checklist no fim).
-6. **Gatilho automático** (D-22): depois que o primeiro deploy manual passar no
-   smoke test, o workflow passa a `workflow_run` no sucesso do CI para pushes em
-   `main` (feito no plano 10-10).
+6. **Gatilho automático** (D-22, ativo desde o plano 10-10): todo push em
+   `main` publica o frontend depois que o CI fica verde (`workflow_run`; runs
+   de pull request nunca publicam). O backend publica pelo Render com "After CI
+   Checks Pass" (D-21). O disparo manual (Actions → Deploy Frontend → Run
+   workflow) continua para republicar, por exemplo depois de mudar variáveis
+   `VITE_*`.
 
 ### Site privado (Cloudflare Access)
 
