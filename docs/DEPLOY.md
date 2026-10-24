@@ -62,10 +62,22 @@ Mercado Pago).
 
 ### Segredos
 
-A cópia mestre de todo segredo de produção (senha do banco Supabase, service
-role key, `PAYMENT_TOKEN_SECRET`, token da API da Cloudflare) fica no
-**gerenciador de senhas** (D-15). Render e GitHub guardam as cópias em uso.
-Nunca no repositório nem no `backend/.env`.
+Não existe cópia mestre dos segredos de produção (D-15, revisada em
+2026-10-24). Render e GitHub guardam as cópias em uso; nunca no repositório
+nem no `backend/.env`. Segredo perdido = **gerar um novo no painel do serviço**
+e atualizar Render/GitHub:
+
+- Senha do banco/pooler: Supabase → Project Settings → Database → Reset
+  database password.
+- Service role key, project ref e URL: Supabase → Project Settings → API /
+  General (sempre visíveis lá).
+- Token de acesso da CLI: supabase.com/dashboard/account/tokens.
+- `PAYMENT_TOKEN_SECRET`: gerar outro (`openssl rand -hex 32`) e trocar no
+  Render (links de pagamento já enviados deixam de valer).
+- Token da API da Cloudflare: My Profile → API Tokens → Roll.
+
+Exceção: a **senha de criptografia dos backups** não pode ser regenerada — sem
+ela o `.dump.gpg` não abre. Anote-a em papel guardado em local seguro.
 
 Regra de rotação (D-30): a senha do banco/pooler do Supabase é rotacionada
 antes do primeiro backup e antes de o Render receber segredos (Dashboard →

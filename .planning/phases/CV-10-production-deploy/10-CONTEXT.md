@@ -34,7 +34,8 @@ Not in this phase: Mercado Pago credentials (Phase 11), removing the WhatsApp or
 - **D-12:** Integration tests (`backend/tests/integration/`) run **against Local Supabase only**, never production; not added to CI.
 - **D-13:** Production DB: **back up first** (`scripts/backup_db.sh`), **then delete test data** — test orders, `pedido_itens`, payments, webhook events, test users/reviews/audit noise — while **keeping products, scents/aromas, categories, product images and Fernando's admin role**.
 - **D-14:** Cleanup happens **in this phase, after Local Supabase works** (so nothing writes test data to prod again).
-- **D-15:** Master copy of production secrets lives in a **password manager**; Render and GitHub hold the live copies.
+- **D-15 (superseded 2026-10-24):** Master copy of production secrets lives in a **password manager**; Render and GitHub hold the live copies.
+  - **Revised 2026-10-24:** no password manager (KeePassXC file was lost in a laptop change). Render and GitHub hold the live copies; a lost secret is regenerated in the service's dashboard (docs/DEPLOY.md "Segredos"). Only the backup encryption passphrase cannot be regenerated: Fernando keeps it on paper.
 
 ### Privacy while unlaunched
 - **D-16:** Frontend gated with **Cloudflare Access** (free, one-time email PIN) — **only Fernando's email** allowed. Remove the gate at the end of Phase 11.
