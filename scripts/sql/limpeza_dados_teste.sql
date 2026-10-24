@@ -101,8 +101,15 @@ LEFT JOIN public.user_roles r ON r.user_id = u.id
 ORDER BY u.email;
 
 \echo '== Avatares órfãos (apagar em Dashboard > Storage > avatars; LGPD) =='
-SELECT count(*) AS avatares_orfaos
-FROM storage.objects
-WHERE bucket_id = 'avatars' AND owner NOT IN (SELECT id FROM auth.users);
+-- O backend sobe avatares com a service_role, então storage.objects.owner é
+-- NULL (e `NULL NOT IN (...)` nunca casa). O dono vem do nome do objeto,
+-- `{user_id}.{ext}` (backend/app/api/v1/auth.py). Lista os nomes para apagar.
+SELECT o.name AS avatar_orfao
+FROM storage.objects o
+WHERE o.bucket_id = 'avatars'
+  AND NOT EXISTS (
+    SELECT 1 FROM auth.users u WHERE u.id::text = split_part(o.name, '.', 1)
+  )
+ORDER BY o.name;
 
 \echo 'Revise acima. Digite COMMIT; para gravar ou ROLLBACK; para desfazer.'
