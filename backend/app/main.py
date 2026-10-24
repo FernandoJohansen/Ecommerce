@@ -114,11 +114,29 @@ def _anonimizar_pedidos_antigos() -> None:
                     detalhes.pop(k, None)
                 supabase.table("pagamentos").update({"detalhes": detalhes}).eq("id", pag["id"]).execute()
 
-        # audit_log.detalhes guarda nome_cliente nos registros de exclusão de
-        # pedidos — nulos os detalhes inteiros (são dados internos de operação).
-        supabase.table("audit_log").update({"detalhes": None}).in_(
-            "recurso_id", ids_anonimizados
-        ).eq("acao", "pedido.excluir").execute()
+    _anonimizar_audit_log_antigo(supabase, cutoff)
+
+
+def _anonimizar_audit_log_antigo(supabase, cutoff: str) -> None:
+    """Zera audit_log.detalhes dos registros "pedido.excluir" com mais de 5 anos.
+
+    Esses registros guardam nome_cliente de pedidos que já foram excluídos de
+    `pedidos` — por isso o filtro é pela idade do próprio registro de
+    auditoria, não pelos pedidos anonimizados nesta passada (que nunca
+    incluiriam pedidos excluídos). Roda em toda passada e é idempotente:
+    registros já zerados não casam com o filtro `detalhes IS NOT NULL`.
+    """
+    result = (
+        supabase.table("audit_log")
+        .update({"detalhes": None})
+        .eq("acao", "pedido.excluir")
+        .lt("created_at", cutoff)
+        .not_.is_("detalhes", "null")
+        .execute()
+    )
+    count = len(result.data or [])
+    if count:
+        logger.info("LGPD: anonimizados %d registro(s) de auditoria com mais de 5 anos", count)
 
 
 @asynccontextmanager
