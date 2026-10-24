@@ -18,9 +18,45 @@ concurrency:
   group: deploy-frontend
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  # workflow_run dispara quando cada CI *termina*, não na ordem dos pushes: se o
+  # CI de um commit antigo terminar depois do de um mais novo, o deploy antigo
+  # sobrescreveria produção. Só segue se o SHA testado ainda é o topo da main.
+  gate:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.tip.outputs.deploy }}
+    steps:
+      - name: Skip stale commit
+        id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$EVENT_NAME" != "workflow_run" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tip="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
+          if [ -z "$tip" ]; then
+            echo "::error::Não foi possível ler o topo da main"
+            exit 1
+          fi
+          if [ "$tip" != "$HEAD_SHA" ]; then
+            echo "::notice::Commit $HEAD_SHA não é mais o topo da main ($tip); deploy ignorado."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: gate
+    if: ${{ needs.gate.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     defaults:
       run:
