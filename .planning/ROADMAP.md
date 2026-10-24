@@ -79,7 +79,7 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 
 - [x] 10-05-PLAN.md — Close prod gaps, baseline migration + seed, archive legacy migrations, local `.env` + integration tests
-- [ ] 10-08-PLAN.md — First manual frontend deploy, Cloudflare Access gate, manual UI pass
+- [x] 10-08-PLAN.md — First manual frontend deploy, Cloudflare Access gate, manual UI pass (Access + UI pass deferred to Phase 14)
 - [x] 10-09-PLAN.md — XFF rate-limit verification behind Render; UptimeRobot 5-min monitor on `/health/db`
 
 **Wave 4** *(blocked on Wave 3 completion)*
@@ -88,7 +88,7 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 10-10-PLAN.md — CI-gated `workflow_run` frontend auto-deploy; final push and smoke
+- [x] 10-10-PLAN.md — CI-gated `workflow_run` frontend auto-deploy; final push and smoke
 
 **Runbook**: `docs/DEPLOY.md` Phases 1–2
 
