@@ -84,7 +84,7 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 10-06-PLAN.md — [BLOCKING] Mark baseline applied on prod; restore-tested backup; transactional test-data cleanup
+- [x] 10-06-PLAN.md — [BLOCKING] Mark baseline applied on prod; restore-tested backup; transactional test-data cleanup (cleanup + backup deferred to Phase 16)
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
@@ -176,6 +176,7 @@ Plans:
   3. Supabase pooler password is new; new accounts must confirm email
   4. Admin stock matches physical stock
   5. Retention policy and refund procedure are written down
+  6. Test data removed from prod with `scripts/sql/limpeza_dados_teste.sql` after a readable backup (carried over from 10-06 Task 3)
 
 **Plans**: TBD
 **Runbook**: `docs/DEPLOY.md` Phase 6

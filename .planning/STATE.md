@@ -4,13 +4,13 @@ milestone: v1.1
 milestone_name: Launch
 status: executing
 stopped_at: 10-06 Task 1 (supabase login/link) paused
-last_updated: "2026-10-13T03:43:38.927Z"
-last_activity: 2026-10-12
+last_updated: "2026-10-24T22:59:15.473Z"
+last_activity: 2026-10-24
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 10
-  completed_plans: 7
+  completed_plans: 8
   percent: 0
 ---
 
@@ -27,9 +27,9 @@ See: .planning/PROJECT.md (updated 2026-10-10)
 
 Milestone: v1.1 Launch
 Phase: 10 (production-deploy) — EXECUTING
-Plan: 6 of 10
+Plan: 2 of 10
 Status: Ready to execute
-Last activity: 2026-10-12
+Last activity: 2026-10-24
 
 Progress: [███░░░░░░░] 30%
 
@@ -59,6 +59,7 @@ Recent decisions affecting current work:
 - [v1.0 Payments]: All payment methods go through Mercado Pago; Sicredi removed
 - [v1.0 Hardening]: Integration tests skip when `backend/.env` is absent (CI uses dummy creds)
 - [Phase 14]: Move JWT to HttpOnly cookie only after the custom domain is live
+- [Phase ?]: D-15 revised: no password manager; regenerate lost secrets in dashboards; 10-06 cleanup + backup deferred to Phase 16
 
 ### Pending Todos
 
