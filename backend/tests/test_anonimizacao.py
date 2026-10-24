@@ -107,3 +107,62 @@ class TestAuditLog:
         cutoff_pedidos = dict(fake.de("pedidos")[0].calls[1:])["lt"]
         cutoff_audit = dict(fake.de("audit_log")[0].calls[1:])["lt"]
         assert cutoff_pedidos == cutoff_audit
+
+
+class TestPagamentos:
+    def test_busca_pelo_estado_persistido_nao_pelos_ids_da_passada(self):
+        fake = _FakeSupabase()
+        _rodar(fake)
+        select = [q for q in fake.de("pagamentos") if q.calls[0][0] == "select"][0]
+        metodos = select.metodos()
+        assert "in_" not in metodos
+        assert ("not_.is_", ("pedidos.anonymized_at", "null")) in select.calls
+        assert "pedidos!inner(anonymized_at)" in select.calls[0][1][0]
+        filtro_or = dict(select.calls[1:])["or_"][0]
+        assert "detalhes->>email_pagador.not.is.null" in filtro_or
+        assert "detalhes->>ip_origem.not.is.null" in filtro_or
+
+    def test_remove_so_campos_pii(self):
+        pag = {
+            "id": "p1",
+            "detalhes": {"email_pagador": "a@b.c", "ip_origem": "1.2.3.4", "status_detail": "ok"},
+            "pedidos": {"anonymized_at": "2020-01-01"},
+        }
+        fake = _FakeSupabase({("pagamentos", "select"): [pag]})
+        _rodar(fake)
+        updates = [q for q in fake.de("pagamentos") if q.calls[0][0] == "update"]
+        assert len(updates) == 1
+        assert updates[0].calls[0] == ("update", ({"detalhes": {"status_detail": "ok"}},))
+        assert updates[0].calls[1] == ("eq", ("id", "p1"))
+
+    def test_roda_mesmo_se_update_de_pedidos_falhar(self):
+        def _falha(_q):
+            raise RuntimeError("PostgREST fora")
+
+        pag = {"id": "p1", "detalhes": {"email_pagador": "a@b.c"}}
+        fake = _FakeSupabase({("pedidos", "update"): _falha, ("pagamentos", "select"): [pag]})
+        _rodar(fake)
+        assert any(q.calls[0][0] == "update" for q in fake.de("pagamentos"))
+        assert len(fake.de("audit_log")) == 1
+
+    def test_processa_em_lotes_ate_esvaziar(self):
+        lotes = [
+            [{"id": f"a{i}", "detalhes": {"ip_origem": "x"}} for i in range(main._PAGAMENTO_LOTE)],
+            [{"id": "b0", "detalhes": {"ip_origem": "x"}}],
+        ]
+
+        def _proximo_lote(_q):
+            return lotes.pop(0) if lotes else []
+
+        fake = _FakeSupabase({("pagamentos", "select"): _proximo_lote})
+        _rodar(fake)
+        selects = [q for q in fake.de("pagamentos") if q.calls[0][0] == "select"]
+        updates = [q for q in fake.de("pagamentos") if q.calls[0][0] == "update"]
+        assert len(selects) == 2
+        assert len(updates) == main._PAGAMENTO_LOTE + 1
+
+    def test_lote_cheio_sem_progresso_nao_entra_em_laco(self):
+        lote = [{"id": f"a{i}", "detalhes": {}} for i in range(main._PAGAMENTO_LOTE)]
+        fake = _FakeSupabase({("pagamentos", "select"): lote})
+        _rodar(fake)
+        assert len([q for q in fake.de("pagamentos") if q.calls[0][0] == "select"]) == 1

@@ -75,17 +75,37 @@ async def _anonimizar_dados_loop() -> None:
 
 
 _PAGAMENTO_CAMPOS_PII = ("email_pagador", "ip_origem")
+_PAGAMENTO_LOTE = 200
 
 
 def _anonimizar_pedidos_antigos() -> None:
+    """Varredura LGPD diária. Cada passo deriva o que falta limpar do estado
+    persistido no banco (não dos IDs desta passada), então é idempotente: se
+    um passo falhar, os outros rodam e a próxima passada retoma de onde parou.
+    """
     from datetime import datetime, timedelta, timezone
 
     from app.core.database import supabase
-    from app.core.lgpd import CAMPOS_ANONIMIZAR_PEDIDOS
 
     agora = datetime.now(timezone.utc)
     cutoff = (agora - timedelta(days=5 * 365)).isoformat()
-    campos = {**CAMPOS_ANONIMIZAR_PEDIDOS, "anonymized_at": agora.isoformat()}
+
+    passos = (
+        ("pedidos", lambda: _anonimizar_pedidos(supabase, cutoff, agora.isoformat())),
+        ("pagamentos", lambda: _limpar_pii_pagamentos_anonimizados(supabase)),
+        ("audit_log", lambda: _anonimizar_audit_log_antigo(supabase, cutoff)),
+    )
+    for nome, passo in passos:
+        try:
+            passo()
+        except Exception:
+            logger.exception("LGPD: falha no passo de anonimização de %s", nome)
+
+
+def _anonimizar_pedidos(supabase, cutoff: str, agora_iso: str) -> None:
+    from app.core.lgpd import CAMPOS_ANONIMIZAR_PEDIDOS
+
+    campos = {**CAMPOS_ANONIMIZAR_PEDIDOS, "anonymized_at": agora_iso}
     result = (
         supabase.table("pedidos")
         .update(campos)
@@ -93,29 +113,46 @@ def _anonimizar_pedidos_antigos() -> None:
         .is_("anonymized_at", "null")
         .execute()
     )
-    ids_anonimizados = [r["id"] for r in (result.data or [])]
-    count = len(ids_anonimizados)
+    count = len(result.data or [])
     if count:
         logger.info("LGPD: anonimizados %d pedido(s) com mais de 5 anos", count)
 
-    # Remove PII de pagamentos.detalhes (email_pagador, ip_origem) vinculados
-    # aos pedidos anonimizados. Feito entry-by-entry para só tocar nos campos
-    # identificadores, preservando os dados técnicos do pagamento.
-    if ids_anonimizados:
+
+def _limpar_pii_pagamentos_anonimizados(supabase) -> None:
+    """Remove email_pagador/ip_origem de pagamentos.detalhes de TODO pedido já
+    anonimizado (anonymized_at preenchido — pela varredura de 5 anos ou pela
+    exclusão de conta), em lotes. Só toca nos campos identificadores,
+    preservando os dados técnicos do pagamento. Uma linha limpa deixa de casar
+    com o filtro, então o laço termina e passadas seguintes não refazem nada.
+    """
+    filtro_pii = ",".join(f"detalhes->>{k}.not.is.null" for k in _PAGAMENTO_CAMPOS_PII)
+    total = 0
+    while True:
         pags = (
             supabase.table("pagamentos")
-            .select("id, detalhes")
-            .in_("pedido_id", ids_anonimizados)
+            .select("id, detalhes, pedidos!inner(anonymized_at)")
+            .not_.is_("pedidos.anonymized_at", "null")
+            .or_(filtro_pii)
+            .limit(_PAGAMENTO_LOTE)
             .execute()
         )
-        for pag in (pags.data or []):
+        lote = pags.data or []
+        limpos = 0
+        for pag in lote:
             detalhes = dict(pag.get("detalhes") or {})
-            if any(k in detalhes for k in _PAGAMENTO_CAMPOS_PII):
-                for k in _PAGAMENTO_CAMPOS_PII:
-                    detalhes.pop(k, None)
-                supabase.table("pagamentos").update({"detalhes": detalhes}).eq("id", pag["id"]).execute()
-
-    _anonimizar_audit_log_antigo(supabase, cutoff)
+            if not any(k in detalhes for k in _PAGAMENTO_CAMPOS_PII):
+                continue
+            for k in _PAGAMENTO_CAMPOS_PII:
+                detalhes.pop(k, None)
+            supabase.table("pagamentos").update({"detalhes": detalhes}).eq("id", pag["id"]).execute()
+            limpos += 1
+        total += limpos
+        # Lote incompleto = acabou; lote sem nenhuma limpeza = nada progrediria
+        # (evita laço infinito se o filtro e o dict discordarem).
+        if len(lote) < _PAGAMENTO_LOTE or limpos == 0:
+            break
+    if total:
+        logger.info("LGPD: removida PII de %d pagamento(s) de pedidos anonimizados", total)
 
 
 def _anonimizar_audit_log_antigo(supabase, cutoff: str) -> None:
