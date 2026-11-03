@@ -36,7 +36,7 @@ catalog → checkout → payment → admin order path must work.
 
 <!-- Milestone v1.1 — Launch. See REQUIREMENTS.md for IDs. -->
 
-- [ ] Site and API running in production
+- [ ] Site and API running in production — Phase 10 complete 2026-11-03: API live on Render (smoke OK), frontend Worker published with CI-gated auto-deploy; live UI/WhatsApp pass deferred to Phase 14
 - [ ] Real payments working end to end
 - [ ] Legal pages and seller identification required for Brazilian online stores
 - [ ] Shipping and transactional email active
@@ -57,6 +57,7 @@ catalog → checkout → payment → admin order path must work.
 - **Integrations:** Mercado Pago (PIX/card/boleto), Melhor Envio (quotes), Brevo (email).
 - **History:** Built in sprints tracked in `PENDENCIAS.txt` (Sprints 1–10, Jul–Sep 2026). Go-live runbook in `docs/DEPLOY.md`. Security log in `VULNERABILIDADES.txt`; code audit in `docs/issues.md`.
 - **State on 2026-10-10:** code complete; nothing deployed yet (deploy workflow never run, no GitHub secrets/variables). Domain registered 2026-09-16 but DNS not configured.
+- **State on 2026-11-03:** Phase 10 (Production Deploy) complete. Backend on Render (`/health/db` monitored by UptimeRobot), prod schema baselined under Supabase CLI migrations, frontend auto-deploys after green CI. workers.dev route off on purpose until Phase 14; prod test-data cleanup deferred to Phase 16.
 
 ## Constraints
 
@@ -80,4 +81,4 @@ catalog → checkout → payment → admin order path must work.
 | Domain `carolinaviapiana.com.br` | Registered 2026-09-16 at Registro.br | — Pending DNS |
 
 ---
-*Last updated: 2026-10-10 after GSD bootstrap from PENDENCIAS.txt and launch scan*
+*Last updated: 2026-11-03 after Phase 10 (Production Deploy) completion*
