@@ -7,11 +7,11 @@
 
 ### Deploy
 
-- [ ] **DEPLOY-01**: Backend runs on Render/Railway over HTTPS; `GET /` returns `{"status":"ok"}`
-- [ ] **DEPLOY-02**: Frontend deployed to Cloudflare Workers via the "Deploy Frontend" workflow (`CLOUDFLARE_API_TOKEN` secret, `VITE_API_URL` variable)
-- [ ] **DEPLOY-03**: Production env set: `ALLOWED_ORIGINS`, `PAYMENT_TOKEN_SECRET`, `RATE_LIMIT_TRUSTED_PROXY_HOPS=1`, `ENVIRONMENT=production`
-- [ ] **DEPLOY-04**: All migrations applied in production, including `2026-09-13_mp_pix_constraint.sql`
-- [ ] **DEPLOY-05**: CI green on `main`; frontend deploy triggers on push to `main` after first validated deploy
+- [x] **DEPLOY-01**: Backend runs on Render/Railway over HTTPS; `GET /` returns `{"status":"ok"}`
+- [x] **DEPLOY-02**: Frontend deployed to Cloudflare Workers via the "Deploy Frontend" workflow (`CLOUDFLARE_API_TOKEN` secret, `VITE_API_URL` variable)
+- [x] **DEPLOY-03**: Production env set: `ALLOWED_ORIGINS`, `PAYMENT_TOKEN_SECRET`, `RATE_LIMIT_TRUSTED_PROXY_HOPS=1`, `ENVIRONMENT=production`
+- [x] **DEPLOY-04**: All migrations applied in production, including `2026-09-13_mp_pix_constraint.sql`
+- [x] **DEPLOY-05**: CI green on `main`; frontend deploy triggers on push to `main` after first validated deploy
 
 ### Payments
 
@@ -89,11 +89,11 @@ Deferred to after launch. Tracked but not in the current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DEPLOY-01 | Phase 10 | Pending |
-| DEPLOY-02 | Phase 10 | Pending |
-| DEPLOY-03 | Phase 10 | Pending |
-| DEPLOY-04 | Phase 10 | Pending |
-| DEPLOY-05 | Phase 10 | Pending |
+| DEPLOY-01 | Phase 10 | Complete |
+| DEPLOY-02 | Phase 10 | Complete |
+| DEPLOY-03 | Phase 10 | Complete |
+| DEPLOY-04 | Phase 10 | Complete |
+| DEPLOY-05 | Phase 10 | Complete |
 | PAY-01 | Phase 11 | Pending |
 | PAY-02 | Phase 11 | Pending |
 | PAY-03 | Phase 11 | Pending |

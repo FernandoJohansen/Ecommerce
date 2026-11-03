@@ -41,7 +41,7 @@ Built before GSD was adopted; details in `PENDENCIAS.txt` and git history. No PL
 
 **Milestone Goal:** The store is live at carolinaviapiana.com.br taking real orders and payments, legally compliant, monitored and backed up.
 
-- [ ] **Phase 10: Production Deploy** - Backend and frontend running in production on default URLs
+- [x] **Phase 10: Production Deploy** - Backend and frontend running in production on default URLs (completed 2026-11-03)
 - [ ] **Phase 11: Payments Go-Live** - Mercado Pago production credentials and real end-to-end payments
 - [ ] **Phase 12: Legal & Trust Pages** - Seller ID, policies, consent and WhatsApp contact
 - [ ] **Phase 13: Shipping & Email Activation** - Melhor Envio quotes and Brevo transactional email live
@@ -205,7 +205,7 @@ Plans:
 | 7. Shipping Quotes & Tracking | v1.0 | pre-GSD | Complete | 2026-07-18 |
 | 8. Order Management | v1.0 | pre-GSD | Complete | 2026-08-16 |
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
-| 10. Production Deploy | v1.1 | 7/10 | In Progress|  |
+| 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
 | 11. Payments Go-Live | v1.1 | 0/TBD | Not started | - |
 | 12. Legal & Trust Pages | v1.1 | 0/TBD | Not started | - |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
