@@ -108,8 +108,8 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 11-01-PLAN.md — Wave 0 tests: webhook fail-closed 503/401, webhook dedupe, 1h expiry sweep skipping payable orders
-- [ ] 11-02-PLAN.md — Docs (criterion 4 -> 1h, DEPLOY.md Fase 3 runbook + local test-purchase approach), public-key CI guard, `scripts/verify_webhook.sh`
+- [x] 11-01-PLAN.md — Wave 0 tests: webhook fail-closed 503/401, webhook dedupe, 1h expiry sweep skipping payable orders
+- [x] 11-02-PLAN.md — Docs (criterion 4 -> 1h, DEPLOY.md Fase 3 runbook + local test-purchase approach), public-key CI guard, `scripts/verify_webhook.sh`
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -228,7 +228,7 @@ Plans:
 | 8. Order Management | v1.0 | pre-GSD | Complete | 2026-08-16 |
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
 | 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
-| 11. Payments Go-Live | v1.1 | 0/TBD | Not started | - |
+| 11. Payments Go-Live | v1.1 | 2/6 | In Progress|  |
 | 12. Legal & Trust Pages | v1.1 | 0/TBD | Not started | - |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
