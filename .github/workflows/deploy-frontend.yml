@@ -88,6 +88,14 @@ jobs:
           echo "::error::Configure a variável de repositório VITE_API_URL (Settings > Secrets and variables > Actions > Variables) com a URL pública do backend, ex.: https://api.seudominio.com.br"
           exit 1
 
+      # Sem a Public Key do Mercado Pago o bundle sobe com a aba Cartão
+      # mostrando "método indisponível" (D-06).
+      - name: Fail if VITE_MERCADO_PAGO_PUBLIC_KEY is missing
+        if: ${{ vars.VITE_MERCADO_PAGO_PUBLIC_KEY == '' }}
+        run: |
+          echo "::error::Configure a variável de repositório VITE_MERCADO_PAGO_PUBLIC_KEY (Settings > Secrets and variables > Actions > Variables) com a Public Key de produção do Mercado Pago; sem ela a aba Cartão mostra 'método indisponível'."
+          exit 1
+
       - name: Build
         env:
           # Valores públicos, embutidos no bundle e na CSP do worker no build.
