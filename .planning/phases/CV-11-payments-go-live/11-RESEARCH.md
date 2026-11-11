@@ -214,10 +214,13 @@ Block level high: replay and forgery are mitigated in code; the planner must inc
 | A5 | Production Access Token/Public Key prefixed `APP_USR-` | Cosmetic |
 | A6 | Boleto compensation takes 1-2 business days | Async verification timing |
 
-## Open Questions
+## Open Questions (RESOLVED)
 1. Will Carolina/Fernando actually pay the R$ 8 boleto? (affects whether criterion 2 can fully close in this phase.) Recommend yes.
+   RESOLVED: yes. The boleto is generated and paid in 11-05 Task 3; payment reconciliation is confirmed in 11-06 Task 3.
 2. Is the Cloudflare Access app from Phase 10 D-16 still configured? Check before choosing Option B.
+   RESOLVED: moot. Option A (local production build on localhost:8787) was chosen in 11-05; Cloudflare Access was never configured in Phase 10 (Zero Trust declined).
 3. Should the idempotency-ordering edge (gap 2) be fixed? Recommendation: leave, document.
+   RESOLVED: leave as is; the behavior is documented by a test in 11-01.
 
 ## Sources
 ### Primary (HIGH)
