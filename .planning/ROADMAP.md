@@ -104,7 +104,29 @@ Plans:
   3. Webhook calls without a valid signature are rejected; valid ones are processed once
   4. Unpaid `novo` orders expire after 24h and return stock
 
-**Plans**: TBD
+**Plans**: 6 plans
+Plans:
+**Wave 1**
+
+- [ ] 11-01-PLAN.md — Wave 0 tests: webhook fail-closed 503/401, webhook dedupe, 1h expiry sweep skipping payable orders
+- [ ] 11-02-PLAN.md — Docs (criterion 4 -> 1h, DEPLOY.md Fase 3 runbook + local test-purchase approach), public-key CI guard, `scripts/verify_webhook.sh`
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 11-03-PLAN.md — MP app/credentials/webhook in Carolina's account; Render env vars (+ temporary localhost origin); prod checks
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 11-04-PLAN.md — Signed webhook processed once (Simular + replay); public key variable, push, Deploy Frontend, site-still-offline curl
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 11-05-PLAN.md — Real PIX, card and boleto purchases from a local production build; refunds; 1h expiry observed
+
+**Wave 5** *(blocked on Wave 4 completion)*
+
+- [ ] 11-06-PLAN.md — Remove temporary origin, verify site offline and no secrets, boleto reconciled to `pago`
+
 **Runbook**: `docs/DEPLOY.md` Phase 3
 
 ### Phase 12: Legal & Trust Pages
