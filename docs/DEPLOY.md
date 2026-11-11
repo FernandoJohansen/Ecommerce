@@ -131,8 +131,9 @@ ligar o Access.
    - **Variable** `VITE_API_URL` — URL pública do backend no Render (Fase 1).
      Entra no bundle e na CSP em tempo de build; mudar exige novo deploy. O
      workflow **falha de propósito** sem ela.
-   - **Variable** `VITE_MERCADO_PAGO_PUBLIC_KEY` — pode ficar vazia até a
-     Fase 3 (sem ela a aba Cartão mostra "método indisponível").
+   - **Variable** `VITE_MERCADO_PAGO_PUBLIC_KEY` — Public Key de produção do
+     Mercado Pago. Desde a Fase 3 o workflow **falha de propósito** sem ela
+     (sem a key a aba Cartão mostra "método indisponível").
 2. Rodar o workflow. A URL sai como `https://viapianastore.<subdominio>.workers.dev`.
 3. Voltar ao Render e ajustar `ALLOWED_ORIGINS` e `FRONTEND_URL` para essa
    origem (sem barra no final).
@@ -163,30 +164,101 @@ workers.dev → **Enable Cloudflare Access** → Manage Cloudflare Access:
   for ligada, com Access habilitado).
 
 Por quê (D-10): o WhatsApp é só para dúvidas/FAQ, nunca para pedido ou
-pagamento. O checkout atual ainda termina numa mensagem de WhatsApp, então o
-site fica privado até o fallback ser removido (Fase 12) e os pagamentos
-funcionarem. O gate é removido no fim da Fase 11. O fallback de WhatsApp do
-checkout nunca pode chegar a clientes.
+pagamento. O fallback de WhatsApp do checkout nunca pode chegar a clientes.
+
+O Access **não foi configurado** na Fase 10 (10-08): o Zero Trust Free exige
+cartão e o Fernando recusou. As instruções acima ficam como opção para a
+Fase 14. Enquanto isso o site fica **offline**: o `wrangler.jsonc` fixa
+`"workers_dev": false` e `"preview_urls": false`, até o domínio próprio da
+Fase 14. Todo deploy pode religar a rota workers.dev, então **depois de cada
+deploy do frontend** rode:
+
+```bash
+curl -sI https://viapianastore.paradoxxnoob.workers.dev
+```
+
+Esperado: 404 / erro 1042. Se voltar 200 com o app, desative o workers.dev em
+Workers & Pages → viapianastore → Settings → Domains & Routes imediatamente.
+As compras de teste da Fase 11 usam um build local (subseção abaixo).
 
 ## Fase 3 — Pagamentos: PIX, cartão e boleto (Mercado Pago)
 
-Detalhes: `PENDENCIAS.txt` → Sprint 6b. Resumo:
+Detalhes: `PENDENCIAS.txt` → Sprint 6b. Passo a passo (decisões D-01 a D-11 da
+Fase 11):
 
-1. Criar aplicação (CheckoutBricks) na conta vendedor da Carolina.
-2. `MERCADO_PAGO_ACCESS_TOKEN` (token de produção da aplicação) no backend;
-   Public Key → variable `VITE_MERCADO_PAGO_PUBLIC_KEY` no GitHub + **rodar o
-   workflow de deploy do frontend de novo** (a key entra no build).
-3. `MERCADO_PAGO_WEBHOOK_URL=https://SEU-BACKEND/api/pagamento/webhook/mercadopago`.
-4. Configurar o webhook no painel MP (evento "Pagamentos") só para obter o
-   secret → `MERCADO_PAGO_WEBHOOK_SECRET` e então **`WEBHOOK_REQUIRE_SIGNATURE=true`**
-   (fail-closed; sem o secret configurado deixe `false`).
-5. Teste ponta a ponta: PIX, cartão e boleto num pedido barato (Varetas,
-   R$ 8,00). O PIX também passa pelo Mercado Pago desde 13/09/2026 — não há
-   mais certificado nem credencial Sicredi.
+1. **Conta:** aplicação CheckoutBricks na conta vendedor da Carolina (D-01,
+   exceção ao D-06 da Fase 10), criada pelo Fernando logado com o login dela,
+   com ajuda dela no 2FA (D-02). Credenciais de produção direto, sem rodada de
+   teste (D-03). Access Token e Public Key da mesma aplicação, ambos de
+   produção (prefixo `APP_USR-`).
+2. **Webhook no painel MP:** URL
+   `https://ecommerce-vdmm.onrender.com/api/pagamento/webhook/mercadopago`,
+   evento "Pagamentos"; copie a assinatura secreta. Na Fase 14 só a URL muda
+   para o subdomínio `api.`; o secret continua (D-04).
+3. **Render → Environment** (valores exatos):
 
-**Atenção:** com o Mercado Pago ativo, pedido `novo` sem pagamento expira em
-24h com devolução de estoque (`PEDIDO_EXPIRA_HORAS`). Pedido negociado por
-WhatsApp deve ir para "Em andamento" no admin.
+   | Variável | Valor |
+   | --- | --- |
+   | `MERCADO_PAGO_ACCESS_TOKEN` | token de produção |
+   | `MERCADO_PAGO_WEBHOOK_URL` | `https://ecommerce-vdmm.onrender.com/api/pagamento/webhook/mercadopago` |
+   | `MERCADO_PAGO_WEBHOOK_SECRET` | assinatura secreta do painel |
+   | `WEBHOOK_REQUIRE_SIGNATURE` | `true` (D-05) |
+   | `PEDIDO_EXPIRA_HORAS` | `1` (explícito, D-08) |
+   | `MERCADO_PAGO_MAX_PARCELAS` | `12` (D-09) |
+
+   Segredos só no Render, nunca em chat, commits ou logs. Se vazar, regenere
+   no painel MP e atualize o Render (os dois precisam bater, senão todo
+   webhook recebe 401).
+4. **GitHub:** variable `VITE_MERCADO_PAGO_PUBLIC_KEY` = Public Key; depois
+   rode o Deploy Frontend de novo a partir da `main` (a key entra no build,
+   D-06) e então o `curl` de "Site privado".
+5. **Parcelamento:** até 12x; juros pagos pelo cliente (padrão do MP), sem
+   parcelamento sem juros no painel (D-10). PIX, cartão e boleto entram
+   juntos (D-11).
+6. **Conferências:**
+   - `curl https://ecommerce-vdmm.onrender.com/api/pagamento/metodos` →
+     `pix`, `cartao`, `boleto` true e `max_parcelas` 12.
+   - Log do Render sem o aviso "MERCADO_PAGO_WEBHOOK_SECRET não configurado".
+   - `scripts/verify_webhook.sh https://ecommerce-vdmm.onrender.com` (401 sem
+     assinatura e com assinatura inválida).
+   - Com o secret exportado num terminal separado (nunca colado no chat):
+     `MP_WEBHOOK_SECRET=... scripts/verify_webhook.sh https://ecommerce-vdmm.onrender.com --replay`
+     e confirme no log do Render `webhook.received` seguido de
+     `webhook.duplicate`.
+   - Painel MP → "Simular" notificação retorna 200.
+7. **Compras de teste sem publicar o site** (abaixo).
+
+### Compras de teste sem publicar o site
+
+O site fica offline até a Fase 14, então as compras de teste rodam de um build
+local de produção contra a API de produção. Em `frontend/`:
+
+```bash
+VITE_API_URL=https://ecommerce-vdmm.onrender.com \
+VITE_MERCADO_PAGO_PUBLIC_KEY=<public key> bun run build
+bunx wrangler dev -c dist/server/wrangler.json --port 8787
+```
+
+1. No Render, adicione `http://localhost:8787` ao `ALLOWED_ORIGINS`
+   **temporariamente** (separado por vírgula, mantendo a origem workers.dev).
+2. Compre Varetas (R$ 8,00) com PIX, cartão e boleto como convidado (ou com
+   login e-mail/senha, que é chamada de API).
+3. O comprador não pode ser a conta vendedor da Carolina: use banco/cartão do
+   próprio Fernando.
+4. Marque os pedidos de teste com nome do cliente começando por `TESTE F11`
+   para a limpeza da Fase 16 encontrá-los.
+5. Estorne PIX e cartão no painel MP; pague o boleto e espere a compensação em
+   1-2 dias úteis.
+6. Ao terminar, **remova `http://localhost:8787` do `ALLOWED_ORIGINS`**.
+
+Se o Card Brick falhar em localhost, pare e decida (o Access no workers.dev
+exige Zero Trust Free com cartão, recusado na Fase 10).
+
+**Atenção:** com o Mercado Pago ativo, pedido `novo` sem pagamento pagável
+expira em 1h (`PEDIDO_EXPIRA_HORAS=1`) com devolução de estoque. PIX vigente
+(24h), boleto antes do vencimento (3 dias) ou cartão em análise mantêm o pedido
+até aquele pagamento caducar; pagamento aprovado nunca expira o pedido (vira
+`pago`).
 
 ## Fase 4 — Frete (Melhor Envio)
 

@@ -102,7 +102,7 @@ Plans:
   1. A real PIX purchase (Varetas, R$ 8,00) shows a QR code and flips the order to `pago`
   2. A real card purchase and a boleto are created and reconciled
   3. Webhook calls without a valid signature are rejected; valid ones are processed once
-  4. Unpaid `novo` orders expire after 24h and return stock
+  4. Unpaid `novo` orders with no payment started expire after 1h and return stock (a vigent PIX, a boleto before its due date or a card in review keeps the order alive)
 
 **Plans**: 6 plans
 Plans:
