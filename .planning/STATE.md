@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Launch
-status: executing
-stopped_at: Phase 11 context gathered
-last_updated: "2026-11-11T01:43:10.054Z"
-last_activity: 2026-11-11 -- Phase 11 execution started
+status: paused
+stopped_at: "Phase 11 paused at 11-03 Task 1 (MP credentials) until December 2026"
+last_updated: "2026-11-11T16:17:23.952Z"
+last_activity: 2026-11-27 -- Phase 11 paused; credential/ops plans 11-03..11-06 deferred to December
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 16
-  completed_plans: 10
+  completed_plans: 12
   percent: 14
 ---
 
@@ -27,9 +27,9 @@ See: .planning/PROJECT.md (updated 2026-10-10)
 
 Milestone: v1.1 Launch
 Phase: 11 (payments-go-live) — EXECUTING
-Plan: 1 of 6
-Status: Executing Phase 11
-Last activity: 2026-11-11 -- Phase 11 execution started
+Plan: 3 of 6 (11-01, 11-02 done; 11-03..11-06 are dashboard/ops only, no code)
+Status: Paused — Mercado Pago credentials and Render env deferred to December 2026; resume with /gsd-execute-phase 11
+Last activity: 2026-11-27 -- Phase 11 paused at 11-03 Task 1
 
 Progress: [██████████] 100% of Phase 10 plans
 
