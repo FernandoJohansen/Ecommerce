@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Launch
 status: paused
-stopped_at: "Phase 11 paused at 11-03 Task 1 (MP credentials) until December 2026"
-last_updated: "2026-11-11T16:17:23.952Z"
-last_activity: 2026-11-27 -- Phase 11 paused; credential/ops plans 11-03..11-06 deferred to December
+stopped_at: Phase 12 context gathered
+last_updated: "2026-11-27T15:42:10.290Z"
+last_activity: 2026-11-27 -- Phase 11 paused at 11-03 Task 1
 progress:
   total_phases: 7
   completed_phases: 1
@@ -82,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-11T01:21:07.831Z
-Stopped at: Phase 11 context gathered
-Resume file: .planning/phases/CV-11-payments-go-live/11-CONTEXT.md
+Last session: 2026-11-27T15:42:10.267Z
+Stopped at: Phase 12 context gathered
+Resume file: .planning/phases/CV-12-legal-trust-pages/12-CONTEXT.md
