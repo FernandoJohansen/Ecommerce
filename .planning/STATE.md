@@ -4,8 +4,8 @@ milestone: v1.1
 milestone_name: Launch
 status: executing
 stopped_at: Phase 12 context gathered
-last_updated: "2026-12-17T19:27:48.007Z"
-last_activity: 2026-12-17 -- Phase 12 planning complete
+last_updated: "2026-12-17T19:29:29.305Z"
+last_activity: 2026-12-17 -- Phase 12 execution started
 progress:
   total_phases: 7
   completed_phases: 1
@@ -21,15 +21,15 @@ progress:
 See: .planning/PROJECT.md (updated 2026-10-10)
 
 **Core value:** A customer can find a product, pay for it online, and receive it — and Carolina can see and fulfil that order in the admin.
-**Current focus:** Phase 11 — payments-go-live
+**Current focus:** Phase 12 — legal-trust-pages
 
 ## Current Position
 
 Milestone: v1.1 Launch
-Phase: 11 (payments-go-live) — EXECUTING
-Plan: 3 of 6 (11-01, 11-02 done; 11-03..11-06 are dashboard/ops only, no code)
-Status: Ready to execute
-Last activity: 2026-12-17 -- Phase 12 planning complete
+Phase: 12 (legal-trust-pages) — EXECUTING
+Plan: 1 of 9
+Status: Executing Phase 12
+Last activity: 2026-12-17 -- Phase 12 execution started
 
 Progress: [██████████] 100% of Phase 10 plans
 

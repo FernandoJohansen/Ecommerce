@@ -145,8 +145,8 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 12-01-PLAN.md — `lib/loja.ts` seller data + `whatsappLink` (bun tests), `WhatsAppLink`, CI bun test, opt-in placeholder guard, DEPLOY.md launch blockers
-- [ ] 12-02-PLAN.md — Backend consent contract (`core/politicas.py`, StrictBool on DadosCliente/SignupRequest, 422 tests) + consent migration applied locally
+- [x] 12-01-PLAN.md — `lib/loja.ts` seller data + `whatsappLink` (bun tests), `WhatsAppLink`, CI bun test, opt-in placeholder guard, DEPLOY.md launch blockers
+- [x] 12-02-PLAN.md — Backend consent contract (`core/politicas.py`, StrictBool on DadosCliente/SignupRequest, 422 tests) + consent migration applied locally
 
 **Wave 2**
 
@@ -251,7 +251,7 @@ Plans:
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
 | 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
 | 11. Payments Go-Live | v1.1 | 2/6 | In Progress|  |
-| 12. Legal & Trust Pages | v1.1 | 0/TBD | Not started | - |
+| 12. Legal & Trust Pages | v1.1 | 2/9 | In Progress|  |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
 | 15. QA, SEO & Polish | v1.1 | 0/TBD | Not started | - |
