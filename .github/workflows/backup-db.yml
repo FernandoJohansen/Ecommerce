@@ -1,0 +1,80 @@
+# Backup diário do banco de produção (OPS-01, Fase 16).
+#
+# Roda scripts/backup_db.sh e guarda o dump CIFRADO com age como artefato
+# privado do GitHub Actions (30 dias). Para ligar, configure em
+# Settings > Secrets and variables > Actions:
+#   - secret   SUPABASE_DB_URL       connection string do session pooler
+#   - variable BACKUP_AGE_RECIPIENT  chave pública age (age1...); a chave
+#                                     privada fica só com o Fernando
+# Sem os dois, o job só avisa e termina sem erro. Nunca sobe dump em claro.
+# Restauração: docs/DEPLOY.md ("Backups") e o cabeçalho de scripts/backup_db.sh.
+name: Backup DB
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # 03:17 em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: backup-db
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$AGE_RECIPIENT" ]; then
+            echo "::warning::Backup desligado: configure o secret SUPABASE_DB_URL e a variável BACKUP_AGE_RECIPIENT."
+            echo "ativo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ativo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ativo == 'true'
+        with:
+          persist-credentials: false
+
+      # pg_dump precisa ser da mesma versão major do servidor (ou mais nova):
+      # instala o cliente 17 do repositório oficial do PostgreSQL.
+      - name: Install pg_dump 17 and age
+        if: steps.cfg.outputs.ativo == 'true'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 age
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+
+      - name: Run backup (encrypted with age)
+        if: steps.cfg.outputs.ativo == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+          BACKUP_DIR: ${{ runner.temp }}/backups
+        run: |
+          pg_dump --version
+          scripts/backup_db.sh
+          # Garante que só sobe arquivo cifrado
+          if ls "$BACKUP_DIR" | grep -vq '\.age$'; then
+            echo "::error::Arquivo não cifrado em $BACKUP_DIR; abortando o upload."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.ativo == 'true'
+        with:
+          name: db-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backups/*.age
+          retention-days: 30
+          if-no-files-found: error

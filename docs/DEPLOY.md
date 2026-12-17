@@ -354,16 +354,18 @@ Pendências já mapeadas, fora do código:
   (Authentication → Providers → Email).
 - [x] Supabase: **rotacionar a senha do session pooler** — feito na Fase 10
   (D-30). `SUPABASE_DB_URL` só no shell ao rodar o backup.
-- [ ] Backups: rodar `scripts/backup_db.sh` uma vez, conferir o `.dump` e
-  agendar diário (exemplo de systemd user timer no cabeçalho do script).
-  Testar restauração num projeto Supabase de teste.
+- [ ] Backups: o workflow `.github/workflows/backup-db.yml` roda todo dia
+  quando existem o secret `SUPABASE_DB_URL` e a variável
+  `BACKUP_AGE_RECIPIENT` (chave pública age; gere com `age-keygen`). Rodar uma
+  vez pelo Actions, baixar o artefato e testar a restauração num projeto
+  Supabase de teste (`docs/OPERACAO.md`).
 - [ ] Ajustar o **estoque real** pela aba Estoque do admin (seed deixou 20
   para tudo).
-- [ ] Estorno/chargeback NÃO reverte pedido automaticamente — tratar
-  manualmente no admin quando o pagamento aparecer refunded/charged_back.
+- [ ] Estorno/chargeback NÃO reverte pedido automaticamente — seguir o
+  procedimento de `docs/OPERACAO.md` (Reembolso e estorno).
 - [x] Monitor UptimeRobot do backend (`/health/db`, 5 min) — feito na Fase 10.
-- [ ] Monitor UptimeRobot do frontend — pendente até remover o gate do Access
-  (D-18).
+- [ ] Monitor UptimeRobot do frontend — o site é público desde 2026-12-17;
+  criar o monitor HTTP para a URL do site (D-18).
 
 ## Checklist rápido de smoke test (depois de cada fase)
 
