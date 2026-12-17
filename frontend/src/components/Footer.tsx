@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { LOJA } from "@/lib/loja";
 
 export function Footer() {
   return (
     <footer className="bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-6 py-20 md:px-12">
-        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <img src={logo} alt="" width={36} height={36} className="invert" />
@@ -34,27 +36,66 @@ export function Footer() {
           </div>
           <div>
             <span className="text-[10px] uppercase tracking-[0.3em] text-background/50">
+              Políticas
+            </span>
+            <nav className="mt-5 flex flex-col gap-3 text-sm text-background/80">
+              <Link to="/privacidade" className="w-fit transition-colors hover:text-background">
+                Política de privacidade
+              </Link>
+              <Link to="/termos" className="w-fit transition-colors hover:text-background">
+                Termos de uso
+              </Link>
+              <Link
+                to="/trocas-e-devolucoes"
+                className="w-fit transition-colors hover:text-background"
+              >
+                Trocas e devoluções
+              </Link>
+            </nav>
+          </div>
+          <div>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-background/50">
               Contato
             </span>
             <div className="mt-5 flex flex-col gap-3 text-sm text-background/80">
               <p>
-                Bonifácio Vilela, 1633
+                {LOJA.endereco.logradouro}
                 <br />
-                Ponta Grossa, PR · 84015-460
+                {LOJA.endereco.cidade}, {LOJA.endereco.uf} · {LOJA.endereco.cep}
               </p>
               <a
-                href="https://instagram.com/carolinaviapiana"
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${LOJA.email}`}
                 className="w-fit transition-colors hover:text-background"
               >
-                @carolinaviapiana
+                {LOJA.email}
+              </a>
+              <p>{LOJA.telefone}</p>
+              <WhatsAppLink
+                mensagem="Olá! Vim pelo site da Carolina Viapiana."
+                className="w-fit transition-colors hover:text-background"
+              >
+                WhatsApp
+              </WhatsAppLink>
+              <a
+                href={`https://instagram.com/${LOJA.instagram}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit transition-colors hover:text-background"
+              >
+                @{LOJA.instagram}
               </a>
             </div>
           </div>
         </div>
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-background/10 pt-8 text-xs text-background/50 md:flex-row">
-          <p>© {new Date().getFullYear()} Carolina Viapiana. Todos os direitos reservados.</p>
+          <div className="flex flex-col gap-1 text-center md:text-left">
+            <p>
+              © {new Date().getFullYear()} {LOJA.nomeFantasia}. Todos os direitos reservados.
+            </p>
+            <p>
+              {LOJA.razaoSocial} · CNPJ/CPF {LOJA.documento} · {LOJA.email} · {LOJA.telefone}
+            </p>
+          </div>
           <p className="uppercase tracking-[0.25em]">Entregas para todo o Brasil</p>
         </div>
       </div>

@@ -8,7 +8,6 @@ import { normalizarBusca, slugify, supabaseSrcSet } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/produtos")({
   component: ProdutosPage,
@@ -210,7 +209,6 @@ function ProdutosPage() {
           </div>
         </section>
       </div>
-      <Footer />
     </main>
   );
 }

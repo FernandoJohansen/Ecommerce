@@ -4,10 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 
+import { Footer } from "@/components/Footer";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -115,10 +117,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      {!pathname.startsWith("/admin") && <Footer />}
     </QueryClientProvider>
   );
 }

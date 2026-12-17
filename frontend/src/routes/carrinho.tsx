@@ -5,7 +5,6 @@ import { apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { formatarPreco } from "@/lib/precos";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -356,7 +355,6 @@ function CarrinhoPage() {
           </div>
         </section>
       </div>
-      <Footer />
     </main>
   );
 }
