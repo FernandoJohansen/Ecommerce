@@ -1,5 +1,6 @@
 """Persistência do aceite das políticas (D-07, D-08, D-09, D-10)."""
 
+import logging
 import os
 
 os.environ.setdefault("SUPABASE_URL", "https://test-project.supabase.co")
@@ -149,9 +150,10 @@ BODY = {
 class TestRegistroCadastro:
     def _post(self, identities, registrar_side_effect=None):
         client = TestClient(app)
+        self.auth = _sign_up(identities)
         with (
             patch("app.api.v1.auth.senha_vazada", return_value=False),
-            patch("app.api.v1.auth.supabase_auth", _sign_up(identities)),
+            patch("app.api.v1.auth.supabase_auth", self.auth),
             patch("app.api.v1.auth.registrar_consentimento", side_effect=registrar_side_effect) as reg,
         ):
             resp = client.post("/api/auth/signup", json=BODY)
@@ -170,7 +172,15 @@ class TestRegistroCadastro:
         assert existente.json() == novo.json()
         assert existente.json()["needs_confirmation"] is True
 
-    def test_falha_ao_registrar_nao_quebra_signup(self):
-        resp, reg = self._post([{"id": "x"}], registrar_side_effect=RuntimeError("db"))
+    def test_falha_ao_registrar_nao_quebra_signup(self, caplog):
+        with caplog.at_level(logging.ERROR, logger="app.api.v1.auth"):
+            resp, reg = self._post([{"id": "x"}], registrar_side_effect=RuntimeError("db"))
         assert resp.status_code == 201
         reg.assert_called_once()
+        assert any(r.levelno >= logging.ERROR for r in caplog.records)
+
+    def test_aceite_gravado_no_user_metadata_do_sign_up(self):
+        self._post([{"id": "x"}])
+        data = self.auth.auth.sign_up.call_args.args[0]["options"]["data"]
+        assert data["politicas_versao"] == VERSAO
+        assert datetime.fromisoformat(data["politicas_aceitas_em"]).tzinfo is not None

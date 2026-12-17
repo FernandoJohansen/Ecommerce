@@ -100,7 +100,17 @@ def signup(request: Request, body: SignupRequest):
             {
                 "email": body.email,
                 "password": body.password,
-                "options": {"data": {"name": body.name, "phone": body.phone}},
+                # Cópia do aceite gravada junto com a conta (atômica): se o
+                # insert em consentimentos falhar abaixo, ainda há prova de
+                # qual versão foi aceita e quando (LGPD art. 8 §2).
+                "options": {
+                    "data": {
+                        "name": body.name,
+                        "phone": body.phone,
+                        "politicas_versao": body.politicas_versao,
+                        "politicas_aceitas_em": datetime.now(timezone.utc).isoformat(),
+                    }
+                },
             }
         )
     except AuthApiError as e:
@@ -124,8 +134,12 @@ def signup(request: Request, body: SignupRequest):
         try:
             registrar_consentimento(response.user.id, body.politicas_versao, tipo="cadastro")
         except Exception:
-            logger.warning(
-                "Falha ao registrar consentimento de %s", response.user.id, exc_info=True
+            # Nível error para alertar o monitoramento: a conta existe e o
+            # aceite está só em user_metadata até a linha ser reinserida.
+            logger.exception(
+                "Falha ao registrar consentimento de %s (versão %s); aceite salvo em user_metadata",
+                response.user.id,
+                body.politicas_versao,
             )
     if response.session:
         return SignupResponse(
