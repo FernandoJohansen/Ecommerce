@@ -336,6 +336,17 @@ D-11, D-12, D-23, D-27.
 - **Proibido em produção:** `db push --include-seed`, `db reset --linked` e
   editar `supabase_migrations` à mão (use `supabase migration repair`).
 
+## Lançamento: dados da loja e revisão jurídica
+
+Bloqueadores de lançamento (D-02, D-03). O site pode ficar no ar em modo privado com os placeholders, mas **não deve ser divulgado** enquanto houver itens abertos.
+
+- [ ] Preencher cada campo `TODO_CAROLINA` em `frontend/src/lib/loja.ts`: razão social, CNPJ/CPF, e-mail, telefone e WhatsApp (formato `55` + DDD + número, somente dígitos).
+- [ ] Confirmar o endereço (Bonifácio Vilela, 1633, Ponta Grossa, PR, 84015-460).
+- [ ] Carolina ou um advogado revisa os textos de `/privacidade`, `/termos` e `/trocas-e-devolucoes` (`frontend/src/routes/privacidade.tsx`, `termos.tsx`, `trocas-e-devolucoes.tsx`).
+- [ ] Se algum texto mudar, atualizar `POLITICAS_VERSAO` e `POLITICAS_ATUALIZADA_EM` em `loja.ts` e adicionar o novo valor em `POLITICAS_VERSOES_ACEITAS` (`backend/app/core/politicas.py`). Fazer deploy do backend primeiro.
+- [ ] Verificar: `grep -rn TODO_CAROLINA frontend/src` deve mostrar apenas comentários.
+- [ ] Ativar o guard do deploy: `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`. A partir daí o deploy do frontend falha se restar `TODO_CAROLINA` em `loja.ts`.
+
 ## Fase 6 — Pós-go-live (operação)
 
 Pendências já mapeadas, fora do código:
