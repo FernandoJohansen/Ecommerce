@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,8 +15,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import logo from "@/assets/logo.png";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
+import { POLITICAS_VERSAO } from "@/lib/loja";
 import { formatarPreco, precoUnitario, type ProdutoApi } from "@/lib/precos";
 import { lerItemDireto, limparItemDireto, type ItemDireto } from "@/lib/checkout";
 import { salvarTokenPagamento } from "@/lib/pagamento-token";
@@ -214,6 +217,7 @@ function CheckoutPage() {
   const [cidade, setCidade] = useState("");
   const [estado, setEstado] = useState("PR");
   const [obs, setObs] = useState("");
+  const [aceite, setAceite] = useState(false);
   const [erros, setErros] = useState<Record<string, string>>({});
 
   const [buscandoCep, setBuscandoCep] = useState(false);
@@ -321,6 +325,8 @@ function CheckoutPage() {
     if (bairro.trim().length < 2) novos.bairro = "Informe o bairro";
     if (cidade.trim().length < 2) novos.cidade = "Informe a cidade";
     if (!UFS.includes(estado)) novos.estado = "UF inválida";
+    if (!aceite)
+      novos.aceite = "Aceite os Termos de uso e as políticas da loja para finalizar o pedido.";
     setErros(novos);
     return Object.keys(novos).length === 0;
   };
@@ -341,6 +347,8 @@ function CheckoutPage() {
     },
     observacoes: obs.trim() || null,
     frete: freteSelecionado ? { servico_id: freteSelecionado.servico_id } : null,
+    aceite_politicas: aceite,
+    politicas_versao: POLITICAS_VERSAO,
   });
 
   const enviar = useMutation({
@@ -577,8 +585,11 @@ function CheckoutPage() {
                   )}
                   {freteIndisponivel && (
                     <p className="text-sm text-muted-foreground">
-                      Cálculo de frete indisponível no momento — combinaremos a entrega pelo
-                      WhatsApp.
+                      Cálculo de frete indisponível no momento — combinaremos a entrega pelo{" "}
+                      <WhatsAppLink mensagem="Olá! Quero combinar a entrega de um pedido.">
+                        WhatsApp
+                      </WhatsAppLink>
+                      .
                     </p>
                   )}
                   {cotacao.isError && !freteIndisponivel && (
@@ -676,12 +687,60 @@ function CheckoutPage() {
                   </p>
                 )}
 
+                <div className="mt-6 flex items-start gap-3">
+                  <Checkbox
+                    id="aceite-politicas-checkout"
+                    checked={aceite}
+                    onCheckedChange={(v) => setAceite(v === true)}
+                    required
+                  />
+                  <Label
+                    htmlFor="aceite-politicas-checkout"
+                    className="text-sm font-light leading-relaxed"
+                  >
+                    <span>
+                      Li e aceito os{" "}
+                      <a
+                        href="/termos"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4"
+                      >
+                        Termos de uso
+                      </a>
+                      , a{" "}
+                      <a
+                        href="/trocas-e-devolucoes"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4"
+                      >
+                        Política de trocas e devoluções
+                      </a>{" "}
+                      e a{" "}
+                      <a
+                        href="/privacidade"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4"
+                      >
+                        Política de privacidade
+                      </a>
+                    </span>
+                  </Label>
+                </div>
+                {erros.aceite && <p className="mt-2 text-sm text-destructive">{erros.aceite}</p>}
+
                 <Button
                   onClick={submeter}
                   disabled={
-                    enviar.isPending || carregandoPrecos || temItemSemPreco || aguardandoFrete
+                    enviar.isPending ||
+                    carregandoPrecos ||
+                    temItemSemPreco ||
+                    aguardandoFrete ||
+                    !aceite
                   }
-                  className="mt-6 w-full rounded-none bg-foreground py-6 text-xs uppercase tracking-[0.3em] text-background hover:bg-foreground/90 disabled:opacity-50"
+                  className="mt-4 w-full rounded-none bg-foreground py-6 text-xs uppercase tracking-[0.3em] text-background hover:bg-foreground/90 disabled:opacity-50"
                 >
                   {enviar.isPending ? "Confirmando…" : "Confirmar pedido"}
                 </Button>
