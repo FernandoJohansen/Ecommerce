@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Unit tests (bun test)
+        run: bun test
+
       - name: Lint
         run: bun run lint
 
