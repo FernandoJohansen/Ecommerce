@@ -2,7 +2,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, StrictBool, StringConstraints, model_validator
 
-from app.core.politicas import exigir_aceite
+from app.core.politicas import PoliticasVersao, exigir_aceite
 
 
 class LoginRequest(BaseModel):
@@ -28,7 +28,7 @@ class SignupRequest(BaseModel):
     password: Annotated[str, StringConstraints(min_length=8, max_length=72)]
     # Aceite dos Termos/políticas (D-09): obrigatório, sem default
     aceite_politicas: StrictBool
-    politicas_versao: Annotated[str, StringConstraints(strip_whitespace=True, max_length=20)]
+    politicas_versao: PoliticasVersao
 
     @model_validator(mode="after")
     def valida_aceite(self):

@@ -122,7 +122,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
-      {!pathname.startsWith("/admin") && <Footer />}
+      {!(pathname === "/admin" || pathname.startsWith("/admin/")) && <Footer />}
     </QueryClientProvider>
   );
 }

@@ -24,3 +24,14 @@ def test_versao_do_frontend_e_aceita_pelo_backend():
         f"POLITICAS_VERSAO={m.group(1)!r} do frontend não está em "
         "POLITICAS_VERSOES_ACEITAS (backend/app/core/politicas.py)"
     )
+
+
+def test_endpoint_versoes_lista_as_aceitas():
+    from fastapi.testclient import TestClient
+
+    from app.core.politicas import POLITICAS_VERSOES_ACEITAS
+    from app.main import app
+
+    r = TestClient(app).get("/api/politicas/versoes")
+    assert r.status_code == 200
+    assert set(r.json()["versoes"]) == set(POLITICAS_VERSOES_ACEITAS)

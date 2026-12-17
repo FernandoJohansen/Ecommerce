@@ -106,8 +106,8 @@ def criar_pedido(
         )
 
     # Frete: recotado no servidor (falha aqui aborta antes de mexer no
-    # estoque). Com a integração desligada, o pedido segue sem frete e a
-    # entrega é combinada pelo WhatsApp, como antes do Sprint 7.
+    # estoque). Com a integração desligada a API nem chega aqui
+    # (exigir_compras_online responde 503).
     frete_centavos = 0
     frete_servico = None
     frete_prazo_dias = None

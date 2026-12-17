@@ -2,7 +2,7 @@ import re
 
 from pydantic import BaseModel, Field, StrictBool, field_validator, model_validator
 
-from app.core.politicas import exigir_aceite
+from app.core.politicas import PoliticasVersao, exigir_aceite
 from app.schemas.frete import FreteEscolhido
 
 UFS = {
@@ -86,12 +86,12 @@ class DadosCliente(BaseModel):
     email_cliente: str | None = Field(default=None, max_length=254)
     endereco: EnderecoEntrega
     observacoes: str | None = Field(default=None, max_length=500)
-    # Opção de frete escolhida no checkout; recotada no servidor. None quando
-    # a integração de frete está desligada (entrega combinada pelo WhatsApp).
+    # Opção de frete escolhida no checkout; recotada no servidor. Obrigatória
+    # na prática: sem integração de frete o pedido é recusado (503).
     frete: FreteEscolhido | None = None
     # Aceite dos Termos/políticas (D-09): obrigatório, sem default, só bool real.
     aceite_politicas: StrictBool
-    politicas_versao: str = Field(max_length=20)
+    politicas_versao: PoliticasVersao
 
     @model_validator(mode="after")
     def valida_aceite(self):

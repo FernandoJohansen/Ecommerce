@@ -57,8 +57,8 @@ describe("campoPendente", () => {
 });
 
 describe("temWhatsapp", () => {
-  test("so e true com 12 ou 13 digitos em LOJA.whatsapp", () => {
-    expect(temWhatsapp()).toBe(/^\d{12,13}$/.test(numero));
+  test("segue whatsappValido para o numero de LOJA", () => {
+    expect(temWhatsapp()).toBe(whatsappValido(LOJA.whatsapp));
   });
 });
 

@@ -112,6 +112,25 @@ jobs:
             exit 1
           fi
 
+      # O backend publica pelo Render depois do CI, em paralelo com este job.
+      # Se este commit mudou POLITICAS_VERSAO, publicar o frontend antes do
+      # backend faria signup e checkout darem 422. Espera (até ~10 min) o
+      # backend em produção aceitar a versão que este build vai enviar.
+      - name: Wait for backend to accept the policy version
+        env:
+          API: ${{ vars.VITE_API_URL }}
+        run: |
+          versao="$(bun -e 'import { POLITICAS_VERSAO } from "./src/lib/loja"; console.log(POLITICAS_VERSAO)')"
+          for _ in $(seq 1 40); do
+            if curl -fsS --max-time 30 "$API/api/politicas/versoes" | grep -q "\"$versao\""; then
+              echo "Backend aceita a versão $versao das políticas."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::O backend em $API não aceita a versão $versao das políticas (GET /api/politicas/versoes). Publique o backend com a versão em POLITICAS_VERSOES_ACEITAS antes do frontend."
+          exit 1
+
       - name: Build
         env:
           # Valores públicos, embutidos no bundle e na CSP do worker no build.

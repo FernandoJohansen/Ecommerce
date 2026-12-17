@@ -15,7 +15,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import logo from "@/assets/logo.png";
-import { ContatoLoja } from "@/components/ContatoLoja";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { POLITICAS_VERSAO } from "@/lib/loja";
@@ -268,8 +267,8 @@ function CheckoutPage() {
   }, [cepDigitos]);
 
   // Cotação de frete: dispara quando o CEP fica completo e os itens têm
-  // preço. 503 = integração desligada → o pedido segue sem frete (entrega
-  // combinada pelo WhatsApp), como antes do Sprint 7.
+  // preço. 503 = integração desligada → o backend recusa o pedido, então o
+  // checkout bloqueia (a entrega nunca é combinada pelo WhatsApp, D-10).
   const itensFrete = itens.map((item) => ({
     produto_nome: item.produto_nome,
     tamanho: item.tamanho,
@@ -320,10 +319,11 @@ function CheckoutPage() {
     staleTime: Infinity,
   });
   const comprasIndisponiveis =
-    metodosPagamento.data !== undefined &&
-    !metodosPagamento.data.pix &&
-    !metodosPagamento.data.cartao &&
-    !metodosPagamento.data.boleto;
+    freteIndisponivel ||
+    (metodosPagamento.data !== undefined &&
+      !metodosPagamento.data.pix &&
+      !metodosPagamento.data.cartao &&
+      !metodosPagamento.data.boleto);
 
   const validar = () => {
     const novos: Record<string, string> = {};
@@ -598,9 +598,7 @@ function CheckoutPage() {
                   )}
                   {freteIndisponivel && (
                     <p className="text-sm text-muted-foreground">
-                      Cálculo de frete indisponível no momento — fale conosco{" "}
-                      <ContatoLoja mensagem="Olá! Quero combinar a entrega de um pedido." /> para
-                      combinar a entrega.
+                      Cálculo de frete indisponível no momento.
                     </p>
                   )}
                   {cotacao.isError && !freteIndisponivel && (

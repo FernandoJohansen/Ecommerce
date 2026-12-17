@@ -43,8 +43,8 @@ WEBHOOK_REQUIRE_SIGNATURE: bool = os.getenv("WEBHOOK_REQUIRE_SIGNATURE", "true")
     "on",
 )
 
-# Melhor Envio (cálculo de frete). Sem token, POST /api/frete/cotacao responde
-# 503 e o checkout segue sem frete (frete combinado pelo WhatsApp).
+# Melhor Envio (cálculo de frete). Sem token, POST /api/frete/cotacao e a
+# criação de pedidos respondem 503 (o WhatsApp é só para dúvidas).
 MELHOR_ENVIO_BASE_URL: str = os.getenv("MELHOR_ENVIO_BASE_URL", "https://melhorenvio.com.br")
 MELHOR_ENVIO_TOKEN: str = os.getenv("MELHOR_ENVIO_TOKEN", "")
 # E-mail de contato técnico exigido pelo Melhor Envio no header User-Agent

@@ -17,6 +17,7 @@ from app.api.v1 import (
     frete,
     orders,
     payments,
+    politicas,
     products,
     users,
 )
@@ -196,7 +197,8 @@ async def lifespan(_app: FastAPI):
                 "Sprint 6b passo 4)."
             )
     # Sem PSP configurado nenhum pedido novo é aceito (503 em POST /pedidos e
-    # /carrinho/finalizar), então não há o que expirar nem sincronizar.
+    # /carrinho/finalizar, exigir_compras_online), então não há o que expirar
+    # nem sincronizar.
     psp_ativo = MERCADO_PAGO_ENABLED
     tasks = []
     if psp_ativo:
@@ -278,6 +280,7 @@ api_router.include_router(payments.router)
 api_router.include_router(users.router)
 api_router.include_router(frete.router)
 api_router.include_router(audit.router)
+api_router.include_router(politicas.router)
 
 app.include_router(api_router)
 

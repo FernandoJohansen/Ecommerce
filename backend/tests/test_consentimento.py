@@ -140,4 +140,11 @@ class TestEndpoints:
             patch("app.api.v1.auth.senha_vazada", return_value=True),
         ):
             r = client.post("/api/auth/signup", json=_signup(**_consent()))
-        assert r.status_code != 422
+        # Passou da validação e parou na checagem de senha vazada (400)
+        assert r.status_code == 400
+
+    def test_versao_com_espacos_aceita_em_signup_e_pedido(self):
+        # IN-01: mesma normalização nos dois fluxos
+        versao = f" {VERSAO} "
+        assert SignupRequest(**_signup(**_consent(politicas_versao=versao))).politicas_versao == VERSAO
+        assert PedidoCreate(**_pedido(**_consent(politicas_versao=versao))).politicas_versao == VERSAO

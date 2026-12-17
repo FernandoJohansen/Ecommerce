@@ -14,7 +14,7 @@ from app.services.order_service import (
     remove_pedido,
     update_pedido_status,
 )
-from app.services.payment_service import exigir_pagamento_online
+from app.services.payment_service import exigir_compras_online
 
 router = APIRouter()
 
@@ -25,7 +25,7 @@ router = APIRouter()
 @limiter.limit("5/minute;30/hour")
 def post_pedido(request: Request, pedido: PedidoCreate, user=Depends(get_optional_user)):
     # Dentro do handler (não como Depends) para a validação 422 vir antes
-    exigir_pagamento_online()
+    exigir_compras_online()
     criado = create_pedido(pedido, user_id=user.id if user else None)
     # Credencial dos endpoints de pagamento — convidado não tem outra forma
     # de provar que o pedido é dele (o UUID sozinho não dá acesso)

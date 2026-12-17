@@ -1,5 +1,6 @@
-"""Sem forma de pagamento online, nenhum pedido novo é aceito (D-10 da Fase 10):
-o WhatsApp é só para dúvidas, nunca para fechar pedido ou pagamento."""
+"""Sem pagamento online ou sem cálculo de frete, nenhum pedido novo é aceito
+(D-10 da Fase 10): o WhatsApp é só para dúvidas, nunca para pedido, pagamento
+ou entrega."""
 
 import os
 
@@ -84,10 +85,34 @@ class TestSemPagamentoOnline:
         assert r.status_code == 422
 
 
-class TestComPagamentoOnline:
+class TestSemFrete:
+    def test_post_pedidos_503_sem_melhor_envio(self):
+        with (
+            patch("app.services.payment_service.MERCADO_PAGO_ENABLED", True),
+            patch("app.services.payment_service.MELHOR_ENVIO_ENABLED", False),
+            patch("app.api.v1.orders.create_pedido") as svc,
+        ):
+            r = client.post("/api/pedidos", json=PEDIDO)
+        assert r.status_code == 503
+        assert r.json()["detail"] == MENSAGEM_COMPRAS_INDISPONIVEIS
+        svc.assert_not_called()
+
+    def test_finalizar_carrinho_503_sem_melhor_envio(self, logado):
+        with (
+            patch("app.services.payment_service.MERCADO_PAGO_ENABLED", True),
+            patch("app.services.payment_service.MELHOR_ENVIO_ENABLED", False),
+            patch("app.api.v1.cart.checkout_cart") as svc,
+        ):
+            r = client.post("/api/carrinho/finalizar", json=DADOS)
+        assert r.status_code == 503
+        svc.assert_not_called()
+
+
+class TestComPagamentoEFrete:
     def test_post_pedidos_cria(self):
         with (
             patch("app.services.payment_service.MERCADO_PAGO_ENABLED", True),
+            patch("app.services.payment_service.MELHOR_ENVIO_ENABLED", True),
             patch("app.api.v1.orders.create_pedido", return_value=CRIADO) as svc,
             patch("app.api.v1.orders.gerar_token_pagamento", return_value="tok"),
         ):
@@ -98,6 +123,7 @@ class TestComPagamentoOnline:
     def test_finalizar_carrinho_cria(self, logado):
         with (
             patch("app.services.payment_service.MERCADO_PAGO_ENABLED", True),
+            patch("app.services.payment_service.MELHOR_ENVIO_ENABLED", True),
             patch("app.api.v1.cart.checkout_cart", return_value=CRIADO) as svc,
             patch("app.api.v1.cart.gerar_token_pagamento", return_value="tok"),
         ):
