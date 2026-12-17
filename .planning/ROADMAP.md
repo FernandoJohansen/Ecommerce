@@ -150,9 +150,9 @@ Plans:
 
 **Wave 2**
 
-- [ ] 12-03-PLAN.md — Persist consent: `pedidos.politicas_*` on both order paths, `consentimentos` row at signup (no enumeration)
-- [ ] 12-04-PLAN.md — `/privacidade`, `/termos`, `/trocas-e-devolucoes` with `PoliticaLayout`
-- [ ] 12-08-PLAN.md — Atendimento "Enviar pedido pelo WhatsApp" via `CompraProduto.renderAcoesExtras`
+- [x] 12-03-PLAN.md — Persist consent: `pedidos.politicas_*` on both order paths, `consentimentos` row at signup (no enumeration)
+- [x] 12-04-PLAN.md — `/privacidade`, `/termos`, `/trocas-e-devolucoes` with `PoliticaLayout`
+- [x] 12-08-PLAN.md — Atendimento "Enviar pedido pelo WhatsApp" via `CompraProduto.renderAcoesExtras`
 
 **Wave 3**
 
@@ -251,7 +251,7 @@ Plans:
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
 | 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
 | 11. Payments Go-Live | v1.1 | 2/6 | In Progress|  |
-| 12. Legal & Trust Pages | v1.1 | 2/9 | In Progress|  |
+| 12. Legal & Trust Pages | v1.1 | 5/9 | In Progress|  |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
 | 15. QA, SEO & Polish | v1.1 | 0/TBD | Not started | - |
