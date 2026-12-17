@@ -238,10 +238,10 @@ Nothing version-sensitive. LGPD (Lei 13.709/2018) art. 8 requires consent to be 
 | A5 | Failing the consent insert after signup should log, not fail signup | Where to store | missing proof for a user; alternative is fail-closed |
 | A6 | Order expiry window (15-min loop interval is verified; the expiry age itself was not read) | Pitfall 6 | wrong claim in terms; read `expiracao_service.py` before drafting |
 
-## Open Questions
-1. Should `/trocas-e-devolucoes` mention that Carolina may issue the return shipping label? Unknown; ask her or keep generic ("combinamos pelo canal de contato").
-2. Is `backend/schema.sql` still maintained alongside migrations? Check before editing.
-3. Does `CompraProduto` expose its selection? Read it in the plan's first task.
+## Open Questions (RESOLVED)
+1. Should `/trocas-e-devolucoes` mention that Carolina may issue the return shipping label? Unknown; ask her or keep generic ("combinamos pelo canal de contato"). RESOLVED: 12-04 keeps the wording generic (return shipping arranged through the contact channel, at no cost to the customer).
+2. Is `backend/schema.sql` still maintained alongside migrations? Check before editing. RESOLVED: 12-02 treats the baseline migration as the source of truth and leaves `schema.sql` alone unless a post-baseline migration updated it.
+3. Does `CompraProduto` expose its selection? Read it in the plan's first task. RESOLVED: it does not; 12-08 Task 1 adds an optional `renderAcoesExtras(item, podeComprar)` prop and exports `ItemAtual`.
 
 ## Environment Availability
 All work is code-only on existing toolchain (bun, uv, pytest, Supabase CLI via `bunx supabase@2.120.0`). The Supabase CLI local `db reset` needs Docker; not probed. If Docker is unavailable, migration verification falls back to applying the SQL review manually / on a throwaway Supabase project. Phase 11 credentials work is deferred and unrelated.
