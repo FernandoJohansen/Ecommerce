@@ -141,7 +141,29 @@ Plans:
   3. Signup and checkout reference the policies before submission
   4. "WhatsApp" mentions open a working `wa.me` chat with the store
 
-**Plans**: TBD
+**Plans**: 9 plans
+Plans:
+**Wave 1**
+
+- [ ] 12-01-PLAN.md — `lib/loja.ts` seller data + `whatsappLink` (bun tests), `WhatsAppLink`, CI bun test, opt-in placeholder guard, DEPLOY.md launch blockers
+- [ ] 12-02-PLAN.md — Backend consent contract (`core/politicas.py`, StrictBool on DadosCliente/SignupRequest, 422 tests) + consent migration applied locally
+
+**Wave 2**
+
+- [ ] 12-03-PLAN.md — Persist consent: `pedidos.politicas_*` on both order paths, `consentimentos` row at signup (no enumeration)
+- [ ] 12-04-PLAN.md — `/privacidade`, `/termos`, `/trocas-e-devolucoes` with `PoliticaLayout`
+- [ ] 12-08-PLAN.md — Atendimento "Enviar pedido pelo WhatsApp" via `CompraProduto.renderAcoesExtras`
+
+**Wave 3**
+
+- [ ] 12-05-PLAN.md — Footer with legal identity, policy links, WhatsApp; rendered once from `__root.tsx` (not on /admin)
+- [ ] 12-06-PLAN.md — Consent checkboxes on cadastro and checkout (guest + logged in); checkout WhatsApp link
+- [ ] 12-09-PLAN.md — [BLOCKING] Push consent migration to production (human confirmation)
+
+**Wave 4**
+
+- [ ] 12-07-PLAN.md — wa.me links with order prefill on rastreio, pedidos, pagamento and payment views
+
 **Needs from Carolina**: legal name, CNPJ, contact email/phone, WhatsApp number, returns policy terms
 
 ### Phase 13: Shipping & Email Activation
