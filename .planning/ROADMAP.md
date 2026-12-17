@@ -162,7 +162,7 @@ Plans:
 
 **Wave 4**
 
-- [ ] 12-07-PLAN.md — wa.me links with order prefill on rastreio, pedidos, pagamento and payment views
+- [x] 12-07-PLAN.md — wa.me links with order prefill on rastreio, pedidos, pagamento and payment views
 
 **Needs from Carolina**: legal name, CNPJ, contact email/phone, WhatsApp number, returns policy terms
 
@@ -251,7 +251,7 @@ Plans:
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
 | 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
 | 11. Payments Go-Live | v1.1 | 2/6 | In Progress|  |
-| 12. Legal & Trust Pages | v1.1 | 7/9 | In Progress|  |
+| 12. Legal & Trust Pages | v1.1 | 8/9 | In Progress|  |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
 | 15. QA, SEO & Polish | v1.1 | 0/TBD | Not started | - |
