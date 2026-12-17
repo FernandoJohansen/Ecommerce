@@ -65,7 +65,7 @@ export function BoletoView({ pedidoId, temDocumento }: Props) {
   }
 
   if (boleto?.situacao === "aprovado") {
-    return <PagamentoConfirmado valorCentavos={boleto.valor_centavos} />;
+    return <PagamentoConfirmado valorCentavos={boleto.valor_centavos} pedidoId={pedidoId} />;
   }
 
   if (boleto && boleto.situacao !== "pendente") {

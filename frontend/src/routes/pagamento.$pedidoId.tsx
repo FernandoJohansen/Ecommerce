@@ -1,4 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { mensagemPedido } from "@/lib/loja";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -132,7 +134,7 @@ function PagamentoPage() {
           )}
 
           {!pedidoNaoEncontrado && resumo?.status === "pago" && (
-            <PagamentoConfirmado valorCentavos={resumo.total_centavos} />
+            <PagamentoConfirmado valorCentavos={resumo.total_centavos} pedidoId={pedidoId} />
           )}
 
           {!pedidoNaoEncontrado && resumo?.status !== "pago" && (
@@ -142,7 +144,9 @@ function PagamentoPage() {
                   <p className="serif mb-4 text-2xl">Pedido confirmado!</p>
                   <p className="mb-8 text-sm text-muted-foreground">
                     O pagamento online está indisponível no momento. Recebemos o seu pedido e
-                    entraremos em contato pelo WhatsApp para combinar o pagamento e a entrega.
+                    entraremos em contato pelo{" "}
+                    <WhatsAppLink mensagem={mensagemPedido(pedidoId)}>WhatsApp</WhatsAppLink> para
+                    combinar o pagamento e a entrega.
                   </p>
                   <Button
                     asChild
