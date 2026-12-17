@@ -1,11 +1,13 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import logo from "@/assets/logo.png";
 import { ApiError, apiFetch } from "@/lib/api";
 import { setToken } from "@/lib/auth";
+import { POLITICAS_VERSAO } from "@/lib/loja";
 
 export const Route = createFileRoute("/cadastro")({
   component: CadastroPage,
@@ -28,12 +30,17 @@ function CadastroPage() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [error, setError] = useState("");
+  const [aceite, setAceite] = useState(false);
   const [loading, setLoading] = useState(false);
   const [aguardandoConfirmacao, setAguardandoConfirmacao] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (!aceite) {
+      setError("Aceite os Termos de uso e a Política de privacidade para continuar.");
+      return;
+    }
     setLoading(true);
     try {
       const data = await apiFetch<SignupResponse>("/auth/signup", {
@@ -44,6 +51,8 @@ function CadastroPage() {
           phone: celular.trim(),
           email: email.trim(),
           password: senha,
+          aceite_politicas: aceite,
+          politicas_versao: POLITICAS_VERSAO,
         }),
       });
       if (data.access_token) {
@@ -154,11 +163,42 @@ function CadastroPage() {
             <p className="text-xs text-muted-foreground">Mínimo de 8 caracteres.</p>
           </div>
 
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id="aceite-politicas"
+              checked={aceite}
+              onCheckedChange={(v) => setAceite(v === true)}
+              required
+            />
+            <Label htmlFor="aceite-politicas" className="text-sm font-light leading-relaxed">
+              <span>
+                Li e aceito os{" "}
+                <a
+                  href="/termos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Termos de uso
+                </a>{" "}
+                e a{" "}
+                <a
+                  href="/privacidade"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Política de privacidade
+                </a>
+              </span>
+            </Label>
+          </div>
+
           {error && <p className="text-sm text-destructive">{error}</p>}
 
           <Button
             type="submit"
-            disabled={loading}
+            disabled={loading || !aceite}
             className="w-full rounded-none bg-foreground py-6 text-xs uppercase tracking-[0.3em] text-background hover:bg-foreground/90 disabled:opacity-50"
           >
             {loading ? "Criando conta…" : "Criar conta"}
