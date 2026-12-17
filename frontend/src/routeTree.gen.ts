@@ -19,9 +19,12 @@ import { Route as EsqueciSenhaRouteImport } from './routes/esqueci-senha'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PedidosRouteImport } from './routes/pedidos'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as TrocasEDevolucoesRouteImport } from './routes/trocas-e-devolucoes'
 import { Route as PagamentoPedidoIdRouteImport } from './routes/pagamento.$pedidoId'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
 import { Route as RastreioPedidoIdRouteImport } from './routes/rastreio.$pedidoId'
@@ -76,6 +79,11 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdutosRoute = ProdutosRouteImport.update({
   id: '/produtos',
   path: '/produtos',
@@ -89,6 +97,16 @@ const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrocasEDevolucoesRoute = TrocasEDevolucoesRouteImport.update({
+  id: '/trocas-e-devolucoes',
+  path: '/trocas-e-devolucoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagamentoPedidoIdRoute = PagamentoPedidoIdRouteImport.update({
@@ -118,9 +136,12 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pedidos': typeof PedidosRoute
   '/perfil': typeof PerfilRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/pagamento/$pedidoId': typeof PagamentoPedidoIdRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/rastreio/$pedidoId': typeof RastreioPedidoIdRoute
@@ -136,9 +157,12 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pedidos': typeof PedidosRoute
   '/perfil': typeof PerfilRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/pagamento/$pedidoId': typeof PagamentoPedidoIdRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/rastreio/$pedidoId': typeof RastreioPedidoIdRoute
@@ -155,9 +179,12 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/pedidos': typeof PedidosRoute
   '/perfil': typeof PerfilRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/pagamento/$pedidoId': typeof PagamentoPedidoIdRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/rastreio/$pedidoId': typeof RastreioPedidoIdRoute
@@ -175,9 +202,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/pedidos'
     | '/perfil'
+    | '/privacidade'
     | '/produtos'
     | '/redefinir-senha'
     | '/sobre'
+    | '/termos'
+    | '/trocas-e-devolucoes'
     | '/pagamento/$pedidoId'
     | '/produto/$slug'
     | '/rastreio/$pedidoId'
@@ -193,9 +223,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/pedidos'
     | '/perfil'
+    | '/privacidade'
     | '/produtos'
     | '/redefinir-senha'
     | '/sobre'
+    | '/termos'
+    | '/trocas-e-devolucoes'
     | '/pagamento/$pedidoId'
     | '/produto/$slug'
     | '/rastreio/$pedidoId'
@@ -211,9 +244,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/pedidos'
     | '/perfil'
+    | '/privacidade'
     | '/produtos'
     | '/redefinir-senha'
     | '/sobre'
+    | '/termos'
+    | '/trocas-e-devolucoes'
     | '/pagamento/$pedidoId'
     | '/produto/$slug'
     | '/rastreio/$pedidoId'
@@ -230,9 +266,12 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PedidosRoute: typeof PedidosRoute
   PerfilRoute: typeof PerfilRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   ProdutosRoute: typeof ProdutosRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SobreRoute: typeof SobreRoute
+  TermosRoute: typeof TermosRoute
+  TrocasEDevolucoesRoute: typeof TrocasEDevolucoesRoute
   PagamentoPedidoIdRoute: typeof PagamentoPedidoIdRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
   RastreioPedidoIdRoute: typeof RastreioPedidoIdRoute
@@ -310,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produtos': {
       id: '/produtos'
       path: '/produtos'
@@ -329,6 +375,20 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trocas-e-devolucoes': {
+      id: '/trocas-e-devolucoes'
+      path: '/trocas-e-devolucoes'
+      fullPath: '/trocas-e-devolucoes'
+      preLoaderRoute: typeof TrocasEDevolucoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pagamento/$pedidoId': {
@@ -366,9 +426,12 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PedidosRoute: PedidosRoute,
   PerfilRoute: PerfilRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   ProdutosRoute: ProdutosRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SobreRoute: SobreRoute,
+  TermosRoute: TermosRoute,
+  TrocasEDevolucoesRoute: TrocasEDevolucoesRoute,
   PagamentoPedidoIdRoute: PagamentoPedidoIdRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
   RastreioPedidoIdRoute: RastreioPedidoIdRoute,
