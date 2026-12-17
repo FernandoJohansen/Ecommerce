@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import logo from "@/assets/logo.png";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { ContatoLoja } from "@/components/ContatoLoja";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { POLITICAS_VERSAO } from "@/lib/loja";
@@ -585,11 +585,9 @@ function CheckoutPage() {
                   )}
                   {freteIndisponivel && (
                     <p className="text-sm text-muted-foreground">
-                      Cálculo de frete indisponível no momento — combinaremos a entrega pelo{" "}
-                      <WhatsAppLink mensagem="Olá! Quero combinar a entrega de um pedido.">
-                        WhatsApp
-                      </WhatsAppLink>
-                      .
+                      Cálculo de frete indisponível no momento — fale conosco{" "}
+                      <ContatoLoja mensagem="Olá! Quero combinar a entrega de um pedido." /> para
+                      combinar a entrega.
                     </p>
                   )}
                   {cotacao.isError && !freteIndisponivel && (

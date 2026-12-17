@@ -8,7 +8,7 @@ import { statusPedidoLabel } from "@/lib/pedido-status";
 import { formatarPreco } from "@/lib/precos";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { ContatoLoja } from "@/components/ContatoLoja";
 
 export const Route = createFileRoute("/pedidos")({
   component: PedidosPage,
@@ -175,8 +175,8 @@ function PedidosPage() {
                 </div>
 
                 <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                  Pedidos feitos sem estar logado não aparecem aqui — em caso de dúvida, fale pelo{" "}
-                  <WhatsAppLink>WhatsApp</WhatsAppLink>.
+                  Pedidos feitos sem estar logado não aparecem aqui — em caso de dúvida, fale
+                  conosco <ContatoLoja />.
                 </p>
               </>
             )}

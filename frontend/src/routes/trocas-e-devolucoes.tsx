@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { LOJA } from "@/lib/loja";
+import { ContatoLoja } from "@/components/ContatoLoja";
 
 export const Route = createFileRoute("/trocas-e-devolucoes")({
   component: TrocasPage,
@@ -29,11 +28,9 @@ function TrocasPage() {
 
       <h2>Como exercer</h2>
       <p>
-        Avise-nos pelo e-mail {LOJA.email} ou pelo{" "}
-        <WhatsAppLink mensagem="Olá! Quero exercer o direito de arrependimento do pedido #">
-          WhatsApp
-        </WhatsAppLink>
-        . Confirmaremos o recebimento do seu pedido de arrependimento imediatamente.
+        Avise-nos{" "}
+        <ContatoLoja mensagem="Olá! Quero exercer o direito de arrependimento do pedido #" />.
+        Confirmaremos o recebimento do seu pedido de arrependimento imediatamente.
       </p>
       <ul>
         <li>O envio de volta é combinado pelo mesmo canal, sem custo para você.</li>

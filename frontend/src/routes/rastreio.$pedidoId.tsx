@@ -7,6 +7,7 @@ import logo from "@/assets/logo.png";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { ContatoLoja } from "@/components/ContatoLoja";
 import { mensagemPedido } from "@/lib/loja";
 import { formatarPreco } from "@/lib/precos";
 import { statusPedidoLabel } from "@/lib/pedido-status";
@@ -176,15 +177,15 @@ function RastreioPage() {
 
 const MENSAGEM_TERMINAL: Record<string, { antes: string; depois: string }> = {
   cancelado: {
-    antes: "Este pedido foi cancelado. Em caso de dúvida, fale com a gente pelo",
+    antes: "Este pedido foi cancelado. Em caso de dúvida, fale com a gente",
     depois: ".",
   },
   expirado: {
-    antes: "Este pedido expirou por falta de pagamento. Fale com a gente pelo",
+    antes: "Este pedido expirou por falta de pagamento. Fale com a gente",
     depois: "para fazer um novo pedido.",
   },
   reembolsado: {
-    antes: "O reembolso deste pedido foi processado. Em caso de dúvidas, fale com a gente pelo",
+    antes: "O reembolso deste pedido foi processado. Em caso de dúvidas, fale com a gente",
     depois: ".",
   },
 };
@@ -222,8 +223,7 @@ function Rastreio({ pedido }: { pedido: Pedido }) {
 
         {mensagemTerminal ? (
           <p className="text-sm text-muted-foreground">
-            {mensagemTerminal.antes}{" "}
-            <WhatsAppLink mensagem={mensagemPedido(pedido.id)}>WhatsApp</WhatsAppLink>
+            {mensagemTerminal.antes} <ContatoLoja mensagem={mensagemPedido(pedido.id)} />
             {mensagemTerminal.depois.startsWith(".") ? "" : " "}
             {mensagemTerminal.depois}
           </p>

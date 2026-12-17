@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { ContatoLoja } from "@/components/ContatoLoja";
 import { LOJA } from "@/lib/loja";
 
 export const Route = createFileRoute("/privacidade")({
@@ -25,11 +25,8 @@ function PrivacidadePage() {
       <p>
         O controlador dos seus dados pessoais é {LOJA.razaoSocial} ({LOJA.nomeFantasia}), inscrito
         sob o documento {LOJA.documento}, com endereço em {end.logradouro}, {end.cidade}/{end.uf},
-        CEP {end.cep}. Contato: {LOJA.email} ou{" "}
-        <WhatsAppLink mensagem="Olá! Tenho uma dúvida sobre privacidade e meus dados.">
-          WhatsApp
-        </WhatsAppLink>
-        .
+        CEP {end.cep}. Fale conosco{" "}
+        <ContatoLoja mensagem="Olá! Tenho uma dúvida sobre privacidade e meus dados." />.
       </p>
 
       <h2>2. Dados que coletamos</h2>
@@ -95,12 +92,10 @@ function PrivacidadePage() {
       <p>
         Nos termos do art. 18 da LGPD, você pode solicitar: confirmação da existência de tratamento,
         acesso, correção, anonimização ou eliminação, portabilidade, informação sobre
-        compartilhamento e revogação do consentimento. Para exercer qualquer desses direitos,
-        escreva para {LOJA.email} ou fale conosco pelo{" "}
-        <WhatsAppLink mensagem="Olá! Quero exercer meus direitos de titular de dados (LGPD).">
-          WhatsApp
-        </WhatsAppLink>
-        . Responderemos dentro do prazo estabelecido pela legislação.
+        compartilhamento e revogação do consentimento. Para exercer qualquer desses direitos, fale
+        conosco{" "}
+        <ContatoLoja mensagem="Olá! Quero exercer meus direitos de titular de dados (LGPD)." />.
+        Responderemos dentro do prazo estabelecido pela legislação.
       </p>
 
       <h2>9. Alterações</h2>

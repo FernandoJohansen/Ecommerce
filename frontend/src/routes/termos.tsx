@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { ContatoLoja } from "@/components/ContatoLoja";
 import { LOJA } from "@/lib/loja";
 
 export const Route = createFileRoute("/termos")({
@@ -79,9 +79,8 @@ function TermosPage() {
 
       <h2>8. Atendimento</h2>
       <p>
-        Fale conosco pelo e-mail {LOJA.email} ou pelo{" "}
-        <WhatsAppLink mensagem="Olá! Preciso de atendimento.">WhatsApp</WhatsAppLink>. Respondemos
-        em até 5 dias.
+        Fale conosco <ContatoLoja mensagem="Olá! Preciso de atendimento." />. Respondemos em até 5
+        dias.
       </p>
 
       <h2>9. Legislação e foro</h2>
