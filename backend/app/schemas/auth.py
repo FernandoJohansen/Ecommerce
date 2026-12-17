@@ -1,6 +1,8 @@
 from typing import Annotated
 
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel, StrictBool, StringConstraints, model_validator
+
+from app.core.politicas import exigir_aceite
 
 
 class LoginRequest(BaseModel):
@@ -24,6 +26,14 @@ class SignupRequest(BaseModel):
     # Mínimo 8 (NIST 800-63B); sem regras de composição — o que barra senha
     # fraca de verdade é a checagem de vazamento no signup (core/senha.py)
     password: Annotated[str, StringConstraints(min_length=8, max_length=72)]
+    # Aceite dos Termos/políticas (D-09): obrigatório, sem default
+    aceite_politicas: StrictBool
+    politicas_versao: Annotated[str, StringConstraints(strip_whitespace=True, max_length=20)]
+
+    @model_validator(mode="after")
+    def valida_aceite(self):
+        exigir_aceite(self.aceite_politicas, self.politicas_versao)
+        return self
 
 
 class SignupResponse(BaseModel):
