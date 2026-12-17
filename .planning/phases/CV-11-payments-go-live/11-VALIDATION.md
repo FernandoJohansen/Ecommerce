@@ -49,12 +49,12 @@ created: 2026-11-10
 | 11-03-T3 | 03 | 2 | PAY-01, PAY-02 | T-11-12, T-11-14 | metodos all true + 12x; unsigned/bad webhook -> 401; foreign origin blocked | smoke | `scripts/verify_webhook.sh https://ecommerce-vdmm.onrender.com` | after 11-02 | ⬜ pending |
 | 11-04-T1 | 04 | 3 | PAY-02 | T-11-16, T-11-17 | Signed webhook accepted; replay logged as duplicate | manual | `MP_WEBHOOK_SECRET=... scripts/verify_webhook.sh <API> --replay` (Fernando's terminal) | after 11-02 | ⬜ pending |
 | 11-04-T2 | 04 | 3 | PAY-01 | T-11-19, T-11-20 | Public key variable set before push; push approved | cli | `gh variable list \| grep VITE_MERCADO_PAGO_PUBLIC_KEY` | n/a | ⬜ pending |
-| 11-04-T3 | 04 | 3 | PAY-01 | T-11-18 | Deploy green; workers.dev still non-200 | smoke | `curl -s -o /dev/null -w '%{http_code}' https://viapianastore.paradoxxnoob.workers.dev/` | n/a | ⬜ pending |
+| 11-04-T3 | 04 | 3 | PAY-01 | T-11-18 | Deploy green; workers.dev returns 200 with the app | smoke | `curl -s -o /dev/null -w '%{http_code}' https://viapianastore.paradoxxnoob.workers.dev/` | n/a | ⬜ pending |
 | 11-05-T1 | 05 | 4 | PAY-01 | T-11-21, T-11-26 | Local prod build on :8787, wrangler.jsonc untouched | smoke | `curl -sI http://localhost:8787/ \| grep -i content-security-policy` | n/a | ⬜ pending |
 | 11-05-T2 | 05 | 4 | PAY-03 | T-11-22..25 | Real PIX + card -> pago once, refunded | manual E2E | — (real money) | n/a | ⬜ pending |
 | 11-05-T3 | 05 | 4 | PAY-03 | T-11-24 | Boleto survives 1h sweep; unpaid order expires + stock back | manual E2E | — (real money, 80 min wait) | n/a | ⬜ pending |
 | 11-06-T1 | 06 | 5 | PAY-02 | T-11-27 | Temporary origin removed | smoke | preflight from http://localhost:8787 has no allow-origin | n/a | ⬜ pending |
-| 11-06-T2 | 06 | 5 | PAY-02, PAY-03 | T-11-27..30 | CORS closed, site offline, no secrets in git, webhook fail-closed | smoke | `scripts/verify_webhook.sh https://ecommerce-vdmm.onrender.com && scripts/smoke.sh https://ecommerce-vdmm.onrender.com` | after 11-02 | ⬜ pending |
+| 11-06-T2 | 06 | 5 | PAY-02, PAY-03 | T-11-27..30 | CORS closed, site public, no secrets in git, webhook fail-closed | smoke | `scripts/verify_webhook.sh https://ecommerce-vdmm.onrender.com && scripts/smoke.sh https://ecommerce-vdmm.onrender.com` | after 11-02 | ⬜ pending |
 | 11-06-T3 | 06 | 5 | PAY-03 | T-11-23 | Boleto reconciled to pago (async, 1-2 business days) | manual | — | n/a | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*

@@ -34,8 +34,14 @@ Not in this phase: custom domain or api subdomain (Phase 14), removing the Whats
 - WhatsApp is never used for orders or payment (Phase 10 D-10). Once MP is configured, the checkout uses the MP flow; the WhatsApp fallback code itself is removed in Phase 12.
 - Production directly, no staging (Phase 10 D-09). Secrets live only in Render/GitHub and are regenerated in the dashboard if lost (Phase 10 D-15 revised).
 
+### Update 2026-12-17: site is public
+- Fernando decided the frontend at https://viapianastore.paradoxxnoob.workers.dev is **public**. `frontend/wrangler.jsonc` now has `"workers_dev": true` (commit c4a85d5); `"preview_urls": false` stays. This supersedes the "offline until Phase 14" rule (Phase 10 D-16, commit 10b92e3) and the "must not become public" constraint below.
+- Consequence: the Deploy Frontend run in 11-04 that bakes in the production public key makes payments live for real customers on the public site. That deploy is effectively the go-live. The Phase 12 seller-data guard (`LOJA_DADOS_OBRIGATORIOS=true`) should be on before it.
+- After every frontend deploy, curl the workers.dev URL and expect **200 with the app** (memory rule, updated).
+- The local-build test approach in 11-05 (Option A) still works; with the site public, the test purchases may instead run on the deployed site after 11-04, which makes the temporary localhost CORS entry (11-03 / 11-06) unnecessary.
+
 ### Claude's Discretion
-- **How the real test purchases reach the frontend.** The site is offline on purpose (`frontend/wrangler.jsonc` `"workers_dev": false`, commit 10b92e3, "offline until Phase 14"), and Phase 10 D-16 said to remove the Access gate at the end of Phase 11. The planner picks the approach (e.g. temporarily turning workers.dev back on behind the Cloudflare Access gate limited to Fernando's email, or running the frontend locally against the prod API with the origin temporarily in `ALLOWED_ORIGINS`) and states it in the plan. The site must **not** become public to customers in this phase. The memory rule applies: keep `workers_dev: false` in the committed config and curl the site after every frontend deploy.
+- **How the real test purchases reach the frontend.** *(Original constraint, superseded 2026-12-17, see above.)* The site was offline on purpose (`frontend/wrangler.jsonc` `"workers_dev": false`, commit 10b92e3, "offline until Phase 14"), and Phase 10 D-16 said to remove the Access gate at the end of Phase 11. The planner picks the approach (e.g. temporarily turning workers.dev back on behind the Cloudflare Access gate limited to Fernando's email, or running the frontend locally against the prod API with the origin temporarily in `ALLOWED_ORIGINS`) and states it in the plan.
 - **Test purchase details:** which purchases (Varetas, R$ 8,00 by default), whether the boleto is paid or only generated and reconciled through the webhook, refunding the card/PIX tests in the MP panel, and how test orders are marked/cleaned up in the prod DB (cleanup can join the Phase 16 test-data cleanup).
 - How to verify criterion 3 (unsigned webhook rejected, valid one processed only once) in production, e.g. a curl with no signature expecting 401/403 plus checking idempotency in the webhook events table.
 
@@ -61,7 +67,7 @@ Not in this phase: custom domain or api subdomain (Phase 14), removing the Whats
 - `backend/app/services/expiracao_service.py`: expiry sweep rules
 - `backend/app/services/mercadopago_client.py`
 - `frontend/src/routes/pagamento.$pedidoId.tsx`, `frontend/src/components/pagamento/`: Bricks / PIX / boleto views
-- `frontend/wrangler.jsonc`: `workers_dev: false`
+- `frontend/wrangler.jsonc`: `workers_dev: true` (public since 2026-12-17), `preview_urls: false`
 
 </canonical_refs>
 
