@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from fastapi import HTTPException
 
 from app.core.config import MELHOR_ENVIO_ENABLED
@@ -47,6 +49,7 @@ def create_pedido(pedido: PedidoCreate, user_id: str | None = None) -> dict:
         observacoes=pedido.observacoes,
         user_id=user_id,
         frete_servico_id=pedido.frete.servico_id if pedido.frete else None,
+        politicas_versao=pedido.politicas_versao,
     )
 
 
@@ -74,6 +77,7 @@ def criar_pedido(
     user_id: str | None = None,
     frete_servico_id: int | None = None,
     email_cliente: str | None = None,
+    politicas_versao: str | None = None,
 ) -> dict:
     """Valida itens, calcula preços/total no servidor, reserva estoque e grava
     o pedido (cabeçalho + itens). Usado pelo POST /pedidos e pelo checkout do
@@ -138,6 +142,11 @@ def criar_pedido(
                 "frete_centavos": frete_centavos,
                 "frete_servico": frete_servico,
                 "frete_prazo_dias": frete_prazo_dias,
+                "politicas_versao": politicas_versao,
+                # Timestamp sempre do servidor (D-09), nunca do cliente.
+                "politicas_aceitas_em": (
+                    datetime.now(timezone.utc).isoformat() if politicas_versao else None
+                ),
             }
         )
     except Exception:
