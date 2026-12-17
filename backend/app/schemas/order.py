@@ -1,7 +1,8 @@
 import re
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, StrictBool, field_validator, model_validator
 
+from app.core.politicas import exigir_aceite
 from app.schemas.frete import FreteEscolhido
 
 UFS = {
@@ -88,6 +89,14 @@ class DadosCliente(BaseModel):
     # Opção de frete escolhida no checkout; recotada no servidor. None quando
     # a integração de frete está desligada (entrega combinada pelo WhatsApp).
     frete: FreteEscolhido | None = None
+    # Aceite dos Termos/políticas (D-09): obrigatório, sem default, só bool real.
+    aceite_politicas: StrictBool
+    politicas_versao: str = Field(max_length=20)
+
+    @model_validator(mode="after")
+    def valida_aceite(self):
+        exigir_aceite(self.aceite_politicas, self.politicas_versao)
+        return self
 
     @field_validator("nome_cliente")
     @classmethod
