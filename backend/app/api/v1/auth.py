@@ -87,6 +87,23 @@ def login(request: Request, body: LoginRequest):
     )
 
 
+def _registrar_aceite_app_metadata(user_id: str, versao: str, aceito_em: str) -> None:
+    # Fallback quando o insert em consentimentos falha. app_metadata só é
+    # gravável com a service-role key (admin API), então, ao contrário de
+    # user_metadata, o titular não consegue alterar este registro.
+    try:
+        supabase_auth.auth.admin.update_user_by_id(
+            user_id,
+            {"app_metadata": {"politicas_versao": versao, "politicas_aceitas_em": aceito_em}},
+        )
+    except Exception:
+        logger.exception(
+            "Fallback de consentimento em app_metadata também falhou para %s (versão %s)",
+            user_id,
+            versao,
+        )
+
+
 @router.post("/signup", response_model=SignupResponse, status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute;20/hour")
 def signup(request: Request, body: SignupRequest):
@@ -95,20 +112,23 @@ def signup(request: Request, body: SignupRequest):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Esta senha apareceu em vazamentos de dados na internet. Escolha outra senha.",
         )
+    aceito_em = datetime.now(timezone.utc).isoformat()
     try:
         response = supabase_auth.auth.sign_up(
             {
                 "email": body.email,
                 "password": body.password,
-                # Cópia do aceite gravada junto com a conta (atômica): se o
-                # insert em consentimentos falhar abaixo, ainda há prova de
-                # qual versão foi aceita e quando (LGPD art. 8 §2).
+                # Cópia informativa do aceite, gravada junto com a conta. NÃO
+                # serve de prova: user_metadata é editável pelo próprio
+                # usuário (PUT /auth/v1/user com o JWT dele). A prova é a
+                # linha em consentimentos; se ela falhar, o fallback abaixo
+                # grava em app_metadata, que só o service role altera.
                 "options": {
                     "data": {
                         "name": body.name,
                         "phone": body.phone,
                         "politicas_versao": body.politicas_versao,
-                        "politicas_aceitas_em": datetime.now(timezone.utc).isoformat(),
+                        "politicas_aceitas_em": aceito_em,
                     }
                 },
             }
@@ -134,13 +154,15 @@ def signup(request: Request, body: SignupRequest):
         try:
             registrar_consentimento(response.user.id, body.politicas_versao, tipo="cadastro")
         except Exception:
-            # Nível error para alertar o monitoramento: a conta existe e o
-            # aceite está só em user_metadata até a linha ser reinserida.
+            # Nível error para alertar o monitoramento: a conta existe sem a
+            # linha em consentimentos, que precisa ser reinserida à mão.
             logger.exception(
-                "Falha ao registrar consentimento de %s (versão %s); aceite salvo em user_metadata",
+                "Falha ao registrar consentimento de %s (versão %s); reinserir linha em "
+                "consentimentos (fallback em app_metadata)",
                 response.user.id,
                 body.politicas_versao,
             )
+            _registrar_aceite_app_metadata(response.user.id, body.politicas_versao, aceito_em)
     if response.session:
         return SignupResponse(
             access_token=response.session.access_token,

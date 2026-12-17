@@ -179,6 +179,35 @@ class TestRegistroCadastro:
         reg.assert_called_once()
         assert any(r.levelno >= logging.ERROR for r in caplog.records)
 
+    def test_falha_ao_registrar_grava_fallback_em_app_metadata(self):
+        self._post([{"id": "x"}], registrar_side_effect=RuntimeError("db"))
+        self.auth.auth.admin.update_user_by_id.assert_called_once()
+        uid, attrs = self.auth.auth.admin.update_user_by_id.call_args.args
+        assert uid == "u1"
+        meta = attrs["app_metadata"]
+        assert meta["politicas_versao"] == VERSAO
+        sign_up_data = self.auth.auth.sign_up.call_args.args[0]["options"]["data"]
+        assert meta["politicas_aceitas_em"] == sign_up_data["politicas_aceitas_em"]
+        assert "user_metadata" not in attrs
+
+    def test_sucesso_nao_grava_app_metadata(self):
+        self._post([{"id": "x"}])
+        self.auth.auth.admin.update_user_by_id.assert_not_called()
+
+    def test_falha_no_fallback_nao_quebra_signup(self, caplog):
+        client = TestClient(app)
+        auth = _sign_up([{"id": "x"}])
+        auth.auth.admin.update_user_by_id.side_effect = RuntimeError("gotrue")
+        with (
+            caplog.at_level(logging.ERROR, logger="app.api.v1.auth"),
+            patch("app.api.v1.auth.senha_vazada", return_value=False),
+            patch("app.api.v1.auth.supabase_auth", auth),
+            patch("app.api.v1.auth.registrar_consentimento", side_effect=RuntimeError("db")),
+        ):
+            resp = client.post("/api/auth/signup", json=BODY)
+        assert resp.status_code == 201
+        assert sum(r.levelno >= logging.ERROR for r in caplog.records) >= 2
+
     def test_aceite_gravado_no_user_metadata_do_sign_up(self):
         self._post([{"id": "x"}])
         data = self.auth.auth.sign_up.call_args.args[0]["options"]["data"]
