@@ -6,6 +6,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import logo from "@/assets/logo.png";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { mensagemPedido } from "@/lib/loja";
 import { formatarPreco } from "@/lib/precos";
 import { statusPedidoLabel } from "@/lib/pedido-status";
 import { headersPagamento } from "@/lib/pagamento-token";
@@ -172,12 +174,19 @@ function RastreioPage() {
   );
 }
 
-const MENSAGEM_TERMINAL: Record<string, string> = {
-  cancelado: "Este pedido foi cancelado. Em caso de dúvida, fale com a gente pelo WhatsApp.",
-  expirado:
-    "Este pedido expirou por falta de pagamento. Fale com a gente pelo WhatsApp para fazer um novo pedido.",
-  reembolsado:
-    "O reembolso deste pedido foi processado. Em caso de dúvidas, fale com a gente pelo WhatsApp.",
+const MENSAGEM_TERMINAL: Record<string, { antes: string; depois: string }> = {
+  cancelado: {
+    antes: "Este pedido foi cancelado. Em caso de dúvida, fale com a gente pelo",
+    depois: ".",
+  },
+  expirado: {
+    antes: "Este pedido expirou por falta de pagamento. Fale com a gente pelo",
+    depois: "para fazer um novo pedido.",
+  },
+  reembolsado: {
+    antes: "O reembolso deste pedido foi processado. Em caso de dúvidas, fale com a gente pelo",
+    depois: ".",
+  },
 };
 
 function Rastreio({ pedido }: { pedido: Pedido }) {
@@ -212,7 +221,12 @@ function Rastreio({ pedido }: { pedido: Pedido }) {
         </div>
 
         {mensagemTerminal ? (
-          <p className="text-sm text-muted-foreground">{mensagemTerminal}</p>
+          <p className="text-sm text-muted-foreground">
+            {mensagemTerminal.antes}{" "}
+            <WhatsAppLink mensagem={mensagemPedido(pedido.id)}>WhatsApp</WhatsAppLink>
+            {mensagemTerminal.depois.startsWith(".") ? "" : " "}
+            {mensagemTerminal.depois}
+          </p>
         ) : (
           <ol className="space-y-0">
             {ETAPAS.map((etapa, i) => {
@@ -247,7 +261,8 @@ function Rastreio({ pedido }: { pedido: Pedido }) {
                     )}
                     {etapa.chave === "recebido" && pedido.status === "em_andamento" && (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Pedido em andamento — combinamos os detalhes pelo WhatsApp.
+                        Pedido em andamento — combinamos os detalhes pelo{" "}
+                        <WhatsAppLink mensagem={mensagemPedido(pedido.id)}>WhatsApp</WhatsAppLink>.
                       </p>
                     )}
                     {etapa.chave === "enviado" &&

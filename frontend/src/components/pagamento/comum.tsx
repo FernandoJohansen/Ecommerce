@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { mensagemPedido } from "@/lib/loja";
 import { Button } from "@/components/ui/button";
 import { formatarPreco } from "@/lib/precos";
 
@@ -18,7 +20,13 @@ export type PagamentoMp = {
   boleto_vencimento: string | null;
 };
 
-export function PagamentoConfirmado({ valorCentavos }: { valorCentavos?: number }) {
+export function PagamentoConfirmado({
+  valorCentavos,
+  pedidoId,
+}: {
+  valorCentavos?: number;
+  pedidoId?: string;
+}) {
   return (
     <>
       <p className="serif mb-4 text-2xl">Pagamento confirmado!</p>
@@ -26,7 +34,11 @@ export function PagamentoConfirmado({ valorCentavos }: { valorCentavos?: number 
         <p className="mb-2 text-sm text-muted-foreground">Total: {formatarPreco(valorCentavos)}</p>
       )}
       <p className="mb-8 text-sm text-muted-foreground">
-        Recebemos o seu pagamento. Entraremos em contato pelo WhatsApp para combinar a entrega.
+        Recebemos o seu pagamento. Entraremos em contato pelo{" "}
+        <WhatsAppLink mensagem={pedidoId ? mensagemPedido(pedidoId) : undefined}>
+          WhatsApp
+        </WhatsAppLink>{" "}
+        para combinar a entrega.
       </p>
       <Button
         asChild

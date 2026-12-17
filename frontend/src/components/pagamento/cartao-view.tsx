@@ -55,7 +55,7 @@ export function CartaoView({ pedidoId, totalCentavos, maxParcelas }: Props) {
   }
 
   if (atual?.situacao === "aprovado") {
-    return <PagamentoConfirmado valorCentavos={atual.valor_centavos} />;
+    return <PagamentoConfirmado valorCentavos={atual.valor_centavos} pedidoId={pedidoId} />;
   }
 
   if (atual?.situacao === "pendente") {
