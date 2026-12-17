@@ -5,10 +5,10 @@
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
-  // Site fora do ar até o domínio próprio (Fase 14) ou o Cloudflare Access:
-  // sem esta chave o wrangler deploy religa a rota workers.dev e o site fica
-  // público. Preview URLs (<versão>-viapianastore.<sub>.workers.dev) têm toggle
-  // próprio e também ficam desligadas explicitamente.
-  "workers_dev": false,
+  // Site público na rota workers.dev (decisão de 2026-12-17). Cada wrangler
+  // deploy aplica este valor: false tiraria o site do ar. Preview URLs
+  // (<versão>-viapianastore.<sub>.workers.dev) têm toggle próprio e continuam
+  // desligadas.
+  "workers_dev": true,
   "preview_urls": false,
 }

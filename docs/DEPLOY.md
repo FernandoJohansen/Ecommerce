@@ -168,18 +168,16 @@ pagamento. O fallback de WhatsApp do checkout nunca pode chegar a clientes.
 
 O Access **não foi configurado** na Fase 10 (10-08): o Zero Trust Free exige
 cartão e o Fernando recusou. As instruções acima ficam como opção para a
-Fase 14. Enquanto isso o site fica **offline**: o `wrangler.jsonc` fixa
-`"workers_dev": false` e `"preview_urls": false`, até o domínio próprio da
-Fase 14. Todo deploy pode religar a rota workers.dev, então **depois de cada
-deploy do frontend** rode:
+Fase 14. Desde 2026-12-17 o site é **público** na rota workers.dev: o
+`wrangler.jsonc` fixa `"workers_dev": true` e `"preview_urls": false`. Cada
+deploy aplica esses valores (`false` tiraria o site do ar), então **depois de
+cada deploy do frontend** rode:
 
 ```bash
 curl -sI https://viapianastore.paradoxxnoob.workers.dev
 ```
 
-Esperado: 404 / erro 1042. Se voltar 200 com o app, desative o workers.dev em
-Workers & Pages → viapianastore → Settings → Domains & Routes imediatamente.
-As compras de teste da Fase 11 usam um build local (subseção abaixo).
+Esperado: 200 com o app. As Preview URLs continuam desligadas.
 
 ## Fase 3 — Pagamentos: PIX, cartão e boleto (Mercado Pago)
 
