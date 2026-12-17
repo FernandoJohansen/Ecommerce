@@ -3,10 +3,13 @@ import {
   LOJA,
   PLACEHOLDER,
   campoPendente,
+  dadosLojaCompletos,
+  lojaCompleta,
   mensagemPedido,
   possuiPlaceholders,
   temWhatsapp,
   whatsappLink,
+  whatsappValido,
 } from "./loja";
 
 const numero = LOJA.whatsapp.replace(/\D/g, "");
@@ -63,5 +66,52 @@ describe("possuiPlaceholders", () => {
   test("reflete a presenca de PLACEHOLDER em LOJA", () => {
     const tem = JSON.stringify(LOJA).includes(PLACEHOLDER);
     expect(possuiPlaceholders()).toBe(tem);
+  });
+});
+
+describe("whatsappValido", () => {
+  test("aceita 55 + DDD + numero, com ou sem mascara", () => {
+    expect(whatsappValido("5542999999999")).toBe(true);
+    expect(whatsappValido("554232220000")).toBe(true);
+    expect(whatsappValido("+55 (42) 99999-9999")).toBe(true);
+  });
+
+  test("rejeita numero sem 55, vazio e placeholder", () => {
+    expect(whatsappValido("42999999999")).toBe(false);
+    expect(whatsappValido("")).toBe(false);
+    expect(whatsappValido(PLACEHOLDER)).toBe(false);
+  });
+});
+
+describe("dadosLojaCompletos", () => {
+  const completa = {
+    razaoSocial: "Loja Exemplo LTDA",
+    documento: "00.000.000/0001-00",
+    email: "contato@exemplo.com",
+    telefone: "(42) 99999-9999",
+    whatsapp: "5542999999999",
+    endereco: { logradouro: "Rua A, 1", cidade: "Ponta Grossa", uf: "PR", cep: "84000-000" },
+  };
+
+  test("true com todos os campos preenchidos e WhatsApp valido", () => {
+    expect(dadosLojaCompletos(completa)).toBe(true);
+  });
+
+  test("false com WhatsApp sem o 55 (guard e runtime usam a mesma regra)", () => {
+    expect(dadosLojaCompletos({ ...completa, whatsapp: "42999999999" })).toBe(false);
+  });
+
+  test("false com campo vazio ou placeholder", () => {
+    expect(dadosLojaCompletos({ ...completa, email: "" })).toBe(false);
+    expect(dadosLojaCompletos({ ...completa, documento: "  " })).toBe(false);
+    expect(dadosLojaCompletos({ ...completa, razaoSocial: PLACEHOLDER })).toBe(false);
+    expect(dadosLojaCompletos({ ...completa, endereco: { ...completa.endereco, cep: "" } })).toBe(
+      false,
+    );
+  });
+
+  test("lojaCompleta e mais estrita que possuiPlaceholders", () => {
+    if (possuiPlaceholders()) expect(lojaCompleta()).toBe(false);
+    if (lojaCompleta()) expect(temWhatsapp()).toBe(true);
   });
 });

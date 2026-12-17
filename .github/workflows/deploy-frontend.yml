@@ -99,14 +99,16 @@ jobs:
       # Opt-in (D-02): ative com `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`
       # no lançamento. Enquanto Carolina não enviar os dados, o site privado
       # continua sendo publicado.
-      # Verifica os valores de LOJA (possuiPlaceholders), não o texto do
+      # Verifica os valores de LOJA com lojaCompleta(), não o texto do
       # arquivo: a constante PLACEHOLDER = "TODO_CAROLINA" é código e
-      # sempre casaria com um grep.
-      - name: Fail if seller placeholders remain
+      # sempre casaria com um grep. lojaCompleta() usa as mesmas regras do
+      # runtime (campo vazio/TODO_CAROLINA, WhatsApp com 55 + DDD), então
+      # nenhum contato fica oculto no site depois que o guard passa.
+      - name: Fail if seller data is incomplete
         if: ${{ vars.LOJA_DADOS_OBRIGATORIOS == 'true' }}
         run: |
-          if ! bun -e 'import { possuiPlaceholders } from "./src/lib/loja"; process.exit(possuiPlaceholders() ? 1 : 0)'; then
-            echo "::error::frontend/src/lib/loja.ts ainda contém TODO_CAROLINA. Preencha os dados da loja (docs/DEPLOY.md, 'Lançamento: dados da loja e revisão jurídica')."
+          if ! bun -e 'import { lojaCompleta } from "./src/lib/loja"; process.exit(lojaCompleta() ? 0 : 1)'; then
+            echo "::error::frontend/src/lib/loja.ts tem dados da loja pendentes (TODO_CAROLINA, campo vazio ou WhatsApp sem 55 + DDD). Preencha os dados (docs/DEPLOY.md, 'Lançamento: dados da loja e revisão jurídica')."
             exit 1
           fi
 
