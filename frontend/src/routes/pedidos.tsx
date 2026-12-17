@@ -7,7 +7,6 @@ import { isAuthenticated } from "@/lib/auth";
 import { statusPedidoLabel } from "@/lib/pedido-status";
 import { formatarPreco } from "@/lib/precos";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/pedidos")({
@@ -183,7 +182,6 @@ function PedidosPage() {
           </div>
         </section>
       </div>
-      <Footer />
     </main>
   );
 }

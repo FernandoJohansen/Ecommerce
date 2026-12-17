@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AtendimentoForm } from "@/components/AtendimentoForm";
 import { Reveal } from "@/components/Reveal";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/atendimento")({
   component: AtendimentoPage,
@@ -41,7 +40,6 @@ function AtendimentoPage() {
           </div>
         </section>
       </div>
-      <Footer />
     </main>
   );
 }

@@ -3,7 +3,6 @@ import hero from "@/assets/products/difusor_vidro3.jpeg";
 import heroWebp from "@/assets/products/difusor_vidro3.webp";
 import heroAvif from "@/assets/products/difusor_vidro3.avif";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -131,8 +130,6 @@ function Index() {
           ))}
         </div>
       </section>
-
-      <Footer />
     </main>
   );
 }

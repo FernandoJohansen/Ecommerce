@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/sobre")({
   component: SobrePage,
@@ -68,7 +67,6 @@ function SobrePage() {
           </div>
         </section>
       </div>
-      <Footer />
     </main>
   );
 }
