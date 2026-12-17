@@ -94,6 +94,7 @@ def checkout_cart(user, dados: CartCheckoutRequest) -> dict:
         observacoes=dados.observacoes,
         user_id=user.id,
         frete_servico_id=dados.frete.servico_id if dados.frete else None,
+        politicas_versao=dados.politicas_versao,
     )
     try:
         clear_items(user.id)
