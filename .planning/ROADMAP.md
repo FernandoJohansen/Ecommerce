@@ -156,8 +156,8 @@ Plans:
 
 **Wave 3**
 
-- [ ] 12-05-PLAN.md — Footer with legal identity, policy links, WhatsApp; rendered once from `__root.tsx` (not on /admin)
-- [ ] 12-06-PLAN.md — Consent checkboxes on cadastro and checkout (guest + logged in); checkout WhatsApp link
+- [x] 12-05-PLAN.md — Footer with legal identity, policy links, WhatsApp; rendered once from `__root.tsx` (not on /admin)
+- [x] 12-06-PLAN.md — Consent checkboxes on cadastro and checkout (guest + logged in); checkout WhatsApp link
 - [ ] 12-09-PLAN.md — [BLOCKING] Push consent migration to production (human confirmation)
 
 **Wave 4**
@@ -251,7 +251,7 @@ Plans:
 | 9. Operational Hardening | v1.0 | pre-GSD | Complete | 2026-10-10 |
 | 10. Production Deploy | v1.1 | 10/10 | Complete    | 2026-11-03 |
 | 11. Payments Go-Live | v1.1 | 2/6 | In Progress|  |
-| 12. Legal & Trust Pages | v1.1 | 5/9 | In Progress|  |
+| 12. Legal & Trust Pages | v1.1 | 7/9 | In Progress|  |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
 | 15. QA, SEO & Polish | v1.1 | 0/TBD | Not started | - |
