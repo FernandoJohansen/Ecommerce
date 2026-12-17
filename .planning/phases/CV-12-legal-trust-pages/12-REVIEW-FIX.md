@@ -1,63 +1,68 @@
 ---
 phase: CV-12-legal-trust-pages
-fixed_at: 2026-12-17T20:07:07Z
+fixed_at: 2026-12-17T21:00:00Z
 review_path: .planning/phases/CV-12-legal-trust-pages/12-REVIEW.md
-iteration: 1
-findings_in_scope: 5
-fixed: 4
+iteration: 2
+findings_in_scope: 4
+fixed: 3
 skipped: 1
 status: partial
 ---
 
 # Phase CV-12: Code Review Fix Report
 
-**Fixed at:** 2026-12-17T20:07:07Z
+**Fixed at:** 2026-12-17T21:00:00Z
 **Source review:** .planning/phases/CV-12-legal-trust-pages/12-REVIEW.md
-**Iteration:** 1
+**Iteration:** 2
 
 **Summary:**
-- Findings in scope: 5 (critical + warning)
-- Fixed: 4
+- Findings in scope: 4 (critical + warning; IN-01..IN-05 out of scope)
+- Fixed: 3
 - Skipped: 1
 
 ## Fixed Issues
 
-### CR-01: The deploy guard always fails once enabled, because the `PLACEHOLDER` constant contains `TODO_CAROLINA`
+### WR-02: The deploy guard only checks that fields are not `TODO_CAROLINA`, while the runtime checks are stricter
 
-**Files modified:** `.github/workflows/deploy-frontend.yml`, `docs/DEPLOY.md`
-**Commit:** b5703b7
-**Applied fix:** The guard step now runs `bun -e 'import { possuiPlaceholders } from "./src/lib/loja"; process.exit(possuiPlaceholders() ? 1 : 0)'`, so it checks the `LOJA` values instead of grepping the file text. The step's working-directory is `frontend`. Run locally, it exits 1 while the placeholders remain. The DEPLOY.md "Verificar" item now uses the same command and says not to use grep.
+**Files modified:** `frontend/src/lib/loja.ts`, `frontend/src/lib/loja.test.ts`, `.github/workflows/deploy-frontend.yml`, `docs/DEPLOY.md`
+**Commit:** 416d0d5
+**Applied fix:** Added the pure helpers `whatsappValido(valor)` and `dadosLojaCompletos(dados)`, plus `lojaCompleta()`, which runs `dadosLojaCompletos` on `LOJA`. `dadosLojaCompletos` requires razão social, documento, e-mail, telefone and every endereço field to pass `campoPendente`, and requires the WhatsApp number to pass `whatsappValido`. `temWhatsapp()` now delegates to `whatsappValido`, so the guard and the runtime use the same rule. The workflow step ("Fail if seller data is incomplete") and the DEPLOY.md check now call `lojaCompleta()`. New tests cover `"42999999999"` (rejected), masked numbers, an empty or whitespace e-mail or documento, an empty CEP, and `PLACEHOLDER`. Checks: `bun test` 14 pass, eslint and prettier clean, the workflow YAML parses, and the guard still exits 1 on the current placeholders. The new helper also covers most of IN-04.
 
-### WR-01: Placeholder seller data and number-less WhatsApp links render on the live site
+### WR-03: Pages that send customers to WhatsApp or e-mail still show no usable contact
 
-**Files modified:** `frontend/src/lib/loja.ts`, `frontend/src/lib/loja.test.ts`, `frontend/src/components/WhatsAppLink.tsx`, `frontend/src/components/Footer.tsx`, `frontend/src/components/AtendimentoForm.tsx`
-**Commit:** 3119de3
-**Applied fix:** Added `campoPendente(valor)` and `temWhatsapp()` (valid only with 12-13 digits) to `loja.ts`, with tests. When there is no number, `WhatsAppLink` renders its children as plain text. The footer leaves out the e-mail/mailto, phone and WhatsApp entries, and drops placeholder fields from the legal line. The homepage "Enviar pedido pelo WhatsApp" button is hidden when there is no number. Checks: `bun test src/lib/loja.test.ts` (8 pass), eslint clean, prettier clean, tsc shows no new errors in the touched files. The `bun:test` type error in loja.test.ts already existed.
-**Not covered (needs human):** `/privacidade` and `/termos` still show `TODO_CAROLINA` as the data controller's name, document and e-mail. Hiding these fields would make the legal text incomplete, so they are left for the launch checklist and the fixed deploy guard (CR-01).
+**Files modified:** `frontend/src/components/ContatoLoja.tsx` (new), `frontend/src/routes/trocas-e-devolucoes.tsx`, `frontend/src/routes/privacidade.tsx`, `frontend/src/routes/termos.tsx`, `frontend/src/routes/pedidos.tsx`, `frontend/src/routes/checkout.tsx`, `frontend/src/routes/rastreio.$pedidoId.tsx`, `docs/DEPLOY.md`
+**Commit:** 028f6a0
+**Applied fix:** Added a new `ContatoLoja` component. It renders only channels that work, using `campoPendente` and `temWhatsapp`: "pelo e-mail <mailto> ou pelo WhatsApp". When both e-mail and WhatsApp are pending, it falls back to "pelo Instagram @carolinaviapiana" (the Instagram handle is filled in). It replaces the sentences that ask the customer to get in touch:
+- `/trocas-e-devolucoes` "Como exercer" (the CDC art. 49 channel)
+- `/privacidade` §1 contact and §8 data-subject rights channel
+- `/termos` §8
+- the `/pedidos` footnote
+- the checkout no-shipping-quote message
+- the `/rastreio` cancelled, expired and refunded messages
 
-### WR-02: If the signup consent write fails, the account is created anyway with no proof of consent
+No contact data was invented. I added a DEPLOY.md checklist item that lists these pages, including `/trocas-e-devolucoes`, and says the guard (`lojaCompleta()`) must be on before the site is promoted. All of these pages read from `LOJA`, so the guard covers them. Checks: eslint and prettier clean, tsc shows no new errors (the only error is the existing `bun:test` types one), and `bun test` passes.
+**Not covered (needs real data):**
+- `/termos` §1 (seller identification: razão social, documento, e-mail, telefone) and `/privacidade` §1 (controller name and documento) still show `TODO_CAROLINA`. Hiding them would leave the legal identification incomplete, and they can only be fixed with Carolina's real data. Until then, the deploy guard (`LOJA_DADOS_OBRIGATORIOS=true`, option (a)) is the safeguard.
+- I left the "entraremos em contato pelo WhatsApp" sentences in `comum.tsx`, `pix-view.tsx` and `pagamento.$pedidoId.tsx` unchanged, along with "combinamos os detalhes pelo WhatsApp" in `rastreio`. They describe the store contacting the customer, not the customer contacting the store.
+- The wording of the policy pages changed slightly ("Fale conosco pelo ..."), but the substance is the same, so `POLITICAS_VERSAO` was not bumped. The legal review on the launch checklist should cover the new wording.
+
+### WR-04: The `user_metadata` consent copy is described as "atomic proof", but the user can overwrite it
 
 **Files modified:** `backend/app/api/v1/auth.py`, `backend/tests/test_consentimento_registro.py`
-**Commit:** 1033471
-**Applied fix:** The `sign_up` call now also writes `politicas_versao` and `politicas_aceitas_em` (server UTC time) into `options.data`, so this copy is saved atomically with the account. A failed `consentimentos` insert is now logged with `logger.exception` (ERROR level) and includes the version. Tests assert the ERROR log and the metadata fields. 37 consent tests pass and ruff is clean.
-**Caveat (requires human verification):** Users can change their own `user_metadata` with their JWT (12-RESEARCH.md). The metadata copy therefore only supports the evidence; the `consentimentos` row is still the primary proof. A backfill or sweep job was not added.
-
-### WR-03: The frontend and backend policy versions are synced by hand, with no automated check
-
-**Files modified:** `backend/tests/test_politicas_versao_sync.py` (new file)
-**Commit:** 43ca6f7
-**Applied fix:** Added a new pytest that parses `POLITICAS_VERSAO` from `frontend/src/lib/loja.ts` and asserts it is in `POLITICAS_VERSOES_ACEITAS`. CI checks out the full repo, so the test runs there. It skips only when `frontend/` is missing, for example in a backend-only image. To confirm it catches drift, I temporarily changed the frontend version: the test failed, and I restored the file.
+**Commit:** 720af26
+**Applied fix:** Took the safer option. When the `consentimentos` insert fails, a new helper, `_registrar_aceite_app_metadata`, writes `{politicas_versao, politicas_aceitas_em}` to `app_metadata` through `supabase_auth.auth.admin.update_user_by_id`. This is the service-role admin API, the same one `delete_user` already uses. If that write also fails, the error is logged with `logger.exception` and signup still returns 201. The same `aceito_em` timestamp is now used for the `user_metadata` copy and the fallback. I reworded the comments and the ERROR log: `user_metadata` is now described as an informational copy the user can edit, and the log says "reinserir linha em consentimentos (fallback em app_metadata)". No backfill job was added. Three new tests cover: the fallback is called with the right uid, version and timestamp and never touches `user_metadata`; no fallback runs on success; and a failed fallback still returns 201 and logs two ERRORs. Checks: ruff clean, consent tests 41 pass, full backend suite 154 pass / 14 skipped.
+**Requires human verification:** This was checked against mocks only. Confirm against a real Supabase project that `update_user_by_id` with `app_metadata` works with the service-role key in production.
 
 ## Skipped Issues
 
-### WR-04: Consent records are cascade-deleted with the account, destroying the evidence of consent
+### WR-01: Consent records are cascade-deleted with the account
 
 **File:** `supabase/migrations/20261217000000_consentimento_politicas.sql:15`
-**Reason:** This needs a legal/product decision, not a code fix. `ON DELETE CASCADE` was a deliberate, documented choice: see the migration header, 12-02-PLAN.md and 12-RESEARCH.md ("consistent with erasure"). The published privacy policy (§7) also says the account is deleted on request. Keeping consent rows means updating the policy text and deciding which identifier to keep. With `SET NULL` and nothing else, a row holds only a version and a timestamp, which proves nothing about who consented. If keeping the evidence is chosen, the change has to go in a new dated migration, because this one is already applied in production. Record the decision in an ADR.
-**Original issue:** `ON DELETE CASCADE` on `consentimentos.user_id` means `DELETE /auth/meus-dados` erases every signup consent record for that user, so the store cannot later show which terms were accepted.
+**Reason:** Awaiting a legal/product decision from the user, not a code fix. If the decision is to keep the evidence, the change needs a new dated migration (the existing one is already applied), a stored pseudonymous identifier, an update to §7 of `/privacidade`, and an ADR. The new `app_metadata` fallback from WR-04 is also deleted with the `auth.users` row.
+**Original issue:** `ON DELETE CASCADE` on `consentimentos.user_id` means `DELETE /auth/meus-dados` erases every signup consent record, along with the `user_metadata` copy, so no evidence remains of which terms were accepted.
 
 ---
 
-_Fixed: 2026-12-17T20:07:07Z_
+_Fixed: 2026-12-17T21:00:00Z_
 _Fixer: Claude (gsd-code-fixer)_
-_Iteration: 1_
+_Iteration: 2_
