@@ -16,6 +16,7 @@ from app.core.roles import ROLE_ADMIN
 from app.core.security import bearer_scheme
 from app.core.senha import senha_vazada
 from app.dependencies.auth import get_current_user, resolve_role
+from app.repositories.consent_repository import registrar_consentimento
 from app.schemas.auth import (
     LoginRequest,
     LoginResponse,
@@ -117,6 +118,15 @@ def signup(request: Request, body: SignupRequest):
     # já está cadastrado e confirmado. A resposta aqui é IGUAL à de um cadastro
     # novo pendente de confirmação — um 409 distinto permitiria enumerar quais
     # e-mails têm conta. O dono do e-mail simplesmente não recebe novo link.
+    # O consentimento só é gravado para contas realmente novas (identities
+    # preenchido); o timestamp vem do default do banco (D-09).
+    if response.user.identities:
+        try:
+            registrar_consentimento(response.user.id, body.politicas_versao, tipo="cadastro")
+        except Exception:
+            logger.warning(
+                "Falha ao registrar consentimento de %s", response.user.id, exc_info=True
+            )
     if response.session:
         return SignupResponse(
             access_token=response.session.access_token,
