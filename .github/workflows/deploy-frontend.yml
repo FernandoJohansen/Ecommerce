@@ -99,10 +99,13 @@ jobs:
       # Opt-in (D-02): ative com `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`
       # no lançamento. Enquanto Carolina não enviar os dados, o site privado
       # continua sendo publicado.
+      # Verifica os valores de LOJA (possuiPlaceholders), não o texto do
+      # arquivo: a constante PLACEHOLDER = "TODO_CAROLINA" é código e
+      # sempre casaria com um grep.
       - name: Fail if seller placeholders remain
         if: ${{ vars.LOJA_DADOS_OBRIGATORIOS == 'true' }}
         run: |
-          if grep -v '^\s*//' src/lib/loja.ts | grep -q TODO_CAROLINA; then
+          if ! bun -e 'import { possuiPlaceholders } from "./src/lib/loja"; process.exit(possuiPlaceholders() ? 1 : 0)'; then
             echo "::error::frontend/src/lib/loja.ts ainda contém TODO_CAROLINA. Preencha os dados da loja (docs/DEPLOY.md, 'Lançamento: dados da loja e revisão jurídica')."
             exit 1
           fi

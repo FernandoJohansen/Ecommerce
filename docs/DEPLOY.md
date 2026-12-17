@@ -344,8 +344,8 @@ Bloqueadores de lançamento (D-02, D-03). O site pode ficar no ar em modo privad
 - [ ] Confirmar o endereço (Bonifácio Vilela, 1633, Ponta Grossa, PR, 84015-460).
 - [ ] Carolina ou um advogado revisa os textos de `/privacidade`, `/termos` e `/trocas-e-devolucoes` (`frontend/src/routes/privacidade.tsx`, `termos.tsx`, `trocas-e-devolucoes.tsx`).
 - [ ] Se algum texto mudar, atualizar `POLITICAS_VERSAO` e `POLITICAS_ATUALIZADA_EM` em `loja.ts` e adicionar o novo valor em `POLITICAS_VERSOES_ACEITAS` (`backend/app/core/politicas.py`). Fazer deploy do backend primeiro.
-- [ ] Verificar: `grep -rn TODO_CAROLINA frontend/src` deve mostrar apenas comentários.
-- [ ] Ativar o guard do deploy: `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`. A partir daí o deploy do frontend falha se restar `TODO_CAROLINA` em `loja.ts`.
+- [ ] Verificar (em `frontend/`): `bun -e 'import { possuiPlaceholders } from "./src/lib/loja"; process.exit(possuiPlaceholders() ? 1 : 0)' && echo OK` deve imprimir `OK`. (Um `grep TODO_CAROLINA` sempre acha a constante `PLACEHOLDER` e os comentários; não use grep para essa verificação.)
+- [ ] Ativar o guard do deploy: `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`. A partir daí o deploy do frontend falha se algum campo de `LOJA` em `loja.ts` ainda for `TODO_CAROLINA`.
 
 ## Fase 6 — Pós-go-live (operação)
 
