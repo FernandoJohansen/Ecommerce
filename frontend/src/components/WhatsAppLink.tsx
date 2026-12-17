@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { whatsappLink } from "@/lib/loja";
+import { temWhatsapp, whatsappLink } from "@/lib/loja";
 
 export function WhatsAppLink({
   mensagem,
@@ -10,6 +10,9 @@ export function WhatsAppLink({
   className?: string;
   children: ReactNode;
 }) {
+  // Sem número configurado o link wa.me não tem destinatário; mostra só o texto.
+  if (!temWhatsapp()) return <>{children}</>;
+
   return (
     <a
       href={whatsappLink(mensagem)}

@@ -1,9 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { LOJA } from "@/lib/loja";
+import { LOJA, campoPendente, temWhatsapp } from "@/lib/loja";
 
 export function Footer() {
+  // Campos ainda pendentes (TODO_CAROLINA) são omitidos em vez de exibidos.
+  const dadosLegais = [
+    LOJA.razaoSocial,
+    campoPendente(LOJA.documento) ? LOJA.documento : `CNPJ/CPF ${LOJA.documento}`,
+    LOJA.email,
+    LOJA.telefone,
+  ].filter((v) => !campoPendente(v));
+
   return (
     <footer className="bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-6 py-20 md:px-12">
@@ -63,19 +71,23 @@ export function Footer() {
                 <br />
                 {LOJA.endereco.cidade}, {LOJA.endereco.uf} · {LOJA.endereco.cep}
               </p>
-              <a
-                href={`mailto:${LOJA.email}`}
-                className="w-fit transition-colors hover:text-background"
-              >
-                {LOJA.email}
-              </a>
-              <p>{LOJA.telefone}</p>
-              <WhatsAppLink
-                mensagem="Olá! Vim pelo site da Carolina Viapiana."
-                className="w-fit transition-colors hover:text-background"
-              >
-                WhatsApp
-              </WhatsAppLink>
+              {!campoPendente(LOJA.email) && (
+                <a
+                  href={`mailto:${LOJA.email}`}
+                  className="w-fit transition-colors hover:text-background"
+                >
+                  {LOJA.email}
+                </a>
+              )}
+              {!campoPendente(LOJA.telefone) && <p>{LOJA.telefone}</p>}
+              {temWhatsapp() && (
+                <WhatsAppLink
+                  mensagem="Olá! Vim pelo site da Carolina Viapiana."
+                  className="w-fit transition-colors hover:text-background"
+                >
+                  WhatsApp
+                </WhatsAppLink>
+              )}
               <a
                 href={`https://instagram.com/${LOJA.instagram}`}
                 target="_blank"
@@ -92,9 +104,7 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} {LOJA.nomeFantasia}. Todos os direitos reservados.
             </p>
-            <p>
-              {LOJA.razaoSocial} · CNPJ/CPF {LOJA.documento} · {LOJA.email} · {LOJA.telefone}
-            </p>
+            {dadosLegais.length > 0 && <p>{dadosLegais.join(" · ")}</p>}
           </div>
           <p className="uppercase tracking-[0.25em]">Entregas para todo o Brasil</p>
         </div>

@@ -1,5 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { LOJA, PLACEHOLDER, mensagemPedido, possuiPlaceholders, whatsappLink } from "./loja";
+import {
+  LOJA,
+  PLACEHOLDER,
+  campoPendente,
+  mensagemPedido,
+  possuiPlaceholders,
+  temWhatsapp,
+  whatsappLink,
+} from "./loja";
 
 const numero = LOJA.whatsapp.replace(/\D/g, "");
 
@@ -34,6 +42,20 @@ describe("mensagemPedido", () => {
     const m = mensagemPedido("abcdef12-3456-7890-abcd-ef1234567890");
     expect(m).toContain("Olá! Sobre o pedido #ABCDEF12");
     expect(m).not.toContain("3456");
+  });
+});
+
+describe("campoPendente", () => {
+  test("placeholder e vazio sao pendentes", () => {
+    expect(campoPendente(PLACEHOLDER)).toBe(true);
+    expect(campoPendente("  ")).toBe(true);
+    expect(campoPendente("contato@exemplo.com")).toBe(false);
+  });
+});
+
+describe("temWhatsapp", () => {
+  test("so e true com 12 ou 13 digitos em LOJA.whatsapp", () => {
+    expect(temWhatsapp()).toBe(/^\d{12,13}$/.test(numero));
   });
 });
 

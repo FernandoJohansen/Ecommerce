@@ -34,6 +34,18 @@ export const POLITICAS_ATUALIZADA_EM = "17/12/2026";
 
 const WA_BASE = "https://wa.me/";
 
+// Campo de LOJA ainda não preenchido (TODO_CAROLINA ou vazio). Usado para
+// omitir em runtime dados que ainda não existem.
+export function campoPendente(valor: string): boolean {
+  return valor.trim() === "" || valor === PLACEHOLDER;
+}
+
+// true só quando LOJA.whatsapp é um número válido (55 + DDD + número).
+// Sem isso, whatsappLink() gera https://wa.me/ sem destinatário.
+export function temWhatsapp(): boolean {
+  return /^\d{12,13}$/.test(LOJA.whatsapp.replace(/\D/g, ""));
+}
+
 export function whatsappLink(mensagem?: string): string {
   const numero = LOJA.whatsapp.replace(/\D/g, "");
   const base = WA_BASE + numero;
