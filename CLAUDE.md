@@ -94,7 +94,7 @@ Routes live in `src/routes/`. TanStack Router generates `src/routeTree.gen.ts` a
 - Products and scents come from the API (`GET /api/produtos`, `GET /api/aromas`) — nothing is hardcoded in the frontend anymore.
 - `src/components/AtendimentoForm.tsx` — Homepage order section; renders the catalog with the shared `CompraProduto` purchase controls.
 - Routes: `index`, `produto.$slug`, `carrinho`, `checkout`, `pagamento.$pedidoId`, `pedidos`, `rastreio.$pedidoId`, `perfil`, `login`, `cadastro`, `esqueci-senha`, `redefinir-senha`, `admin`
-- Full checkout flow (address, shipping quote, PIX/card/boleto) in `checkout.tsx` → `pagamento.$pedidoId.tsx`. Without payment credentials configured, orders fall back to WhatsApp.
+- Full checkout flow (address, shipping quote, PIX/card/boleto) in `checkout.tsx` → `pagamento.$pedidoId.tsx`. Without payment credentials configured, the backend refuses new orders (503) and checkout shows that online purchases are unavailable. WhatsApp is only for questions/FAQ, never for orders or payment.
 
 ## Backend
 
