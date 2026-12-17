@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,14 @@ export interface Aroma {
   nome: string;
 }
 
+export interface ItemAtual {
+  produto_nome: string;
+  tamanho: string;
+  aroma: string;
+  refil: boolean;
+  quantidade: number;
+}
+
 // Controles de compra (tamanho, aroma, refil, quantidade, total e botões de
 // comprar/adicionar ao carrinho) de um produto. Usado no formulário de
 // atendimento da home e na página de detalhe do produto.
@@ -29,10 +37,12 @@ export function CompraProduto({
   produto,
   produtos,
   aromas,
+  renderAcoesExtras,
 }: {
   produto: ProdutoApi;
   produtos: ProdutoApi[];
   aromas: Aroma[];
+  renderAcoesExtras?: (item: ItemAtual, podeComprar: boolean) => ReactNode;
 }) {
   const navigate = useNavigate();
 
@@ -70,7 +80,7 @@ export function CompraProduto({
   // no servidor — não deixa começar
   const podeComprar = Boolean(effectiveAroma && precoAtual !== null);
 
-  const itemAtual = () => ({
+  const itemAtual = (): ItemAtual => ({
     produto_nome: produto.nome,
     tamanho: effectiveTamanho,
     aroma: effectiveAroma,
@@ -200,6 +210,7 @@ export function CompraProduto({
           {addindoCarrinho ? "Adicionando…" : "Adicionar ao carrinho"}
         </Button>
       )}
+      {renderAcoesExtras?.(itemAtual(), podeComprar)}
 
       {addedCarrinho &&
         typeof document !== "undefined" &&
