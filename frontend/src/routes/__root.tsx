@@ -68,6 +68,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+// Origem pública do site, sem barra final (ex.: https://carolinaviapiana.com.br).
+// Vazia em dev: a og:image fica relativa.
+const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/+$/, "");
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -86,6 +90,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Difusores artesanais, home sprays e refis. Aromas exclusivos para perfumar seu ambiente.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: "Carolina Viapiana" },
+      // Prévia ao compartilhar no WhatsApp/Instagram/Facebook: a imagem
+      // precisa de URL absoluta (VITE_SITE_URL, definida no deploy)
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Difusor de varetas Carolina Viapiana" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

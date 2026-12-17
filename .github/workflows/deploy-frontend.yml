@@ -136,6 +136,9 @@ jobs:
           # Valores públicos, embutidos no bundle e na CSP do worker no build.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_MERCADO_PAGO_PUBLIC_KEY: ${{ vars.VITE_MERCADO_PAGO_PUBLIC_KEY }}
+          # Origem pública do site (og:image absoluta). Na Fase 14, defina a
+          # variável de repositório VITE_SITE_URL com o domínio próprio.
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://viapianastore.paradoxxnoob.workers.dev' }}
         run: bun run build
 
       - name: Deploy to Cloudflare Workers

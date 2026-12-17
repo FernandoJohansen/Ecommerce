@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { robotsTxt, sitemapXml } from "./lib/seo";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -121,9 +122,49 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   return brandedErrorResponse();
 }
 
+// Nomes dos produtos ativos para o sitemap; falha do backend (ex.: Render
+// acordando) não derruba o sitemap, só deixa de fora as páginas de produto.
+async function nomesDosProdutos(): Promise<string[]> {
+  if (!API_ORIGIN) return [];
+  try {
+    const res = await fetch(`${API_ORIGIN}/api/produtos`, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return [];
+    const produtos = (await res.json()) as { nome?: unknown }[];
+    return produtos.map((p) => p.nome).filter((n): n is string => typeof n === "string");
+  } catch {
+    return [];
+  }
+}
+
+// robots.txt e sitemap.xml com a origem da requisição (workers.dev hoje,
+// domínio próprio na Fase 14) — null para qualquer outra rota.
+async function rotaSeo(request: Request): Promise<Response | null> {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  if (url.pathname === "/robots.txt") {
+    return new Response(robotsTxt(url.origin), {
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+  if (url.pathname === "/sitemap.xml") {
+    return new Response(sitemapXml(url.origin, await nomesDosProdutos()), {
+      headers: {
+        "content-type": "application/xml; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+      },
+    });
+  }
+  return null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const seo = await rotaSeo(request);
+      if (seo) return withSecurityHeaders(seo);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
