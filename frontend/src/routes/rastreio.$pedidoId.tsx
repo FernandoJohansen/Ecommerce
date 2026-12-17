@@ -6,7 +6,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import logo from "@/assets/logo.png";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { ContatoLoja } from "@/components/ContatoLoja";
 import { mensagemPedido } from "@/lib/loja";
 import { formatarPreco } from "@/lib/precos";
@@ -260,10 +259,7 @@ function Rastreio({ pedido }: { pedido: Pedido }) {
                       <p className="mt-1 text-sm text-muted-foreground">Aguardando pagamento.</p>
                     )}
                     {etapa.chave === "recebido" && pedido.status === "em_andamento" && (
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        Pedido em andamento — combinamos os detalhes pelo{" "}
-                        <WhatsAppLink mensagem={mensagemPedido(pedido.id)}>WhatsApp</WhatsAppLink>.
-                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">Pedido em andamento.</p>
                     )}
                     {etapa.chave === "enviado" &&
                       pedido.status === "enviado" &&

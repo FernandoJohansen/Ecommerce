@@ -13,7 +13,8 @@ ALLOWED_ORIGINS: list[str] = [
 ]
 FRONTEND_URL: str = os.getenv("FRONTEND_URL", ALLOWED_ORIGINS[0] if ALLOWED_ORIGINS else "http://localhost:5173")
 # Mercado Pago (PIX, cartão de crédito e boleto). Sem access token, os
-# endpoints de pagamento respondem 503 e o pedido segue pelo WhatsApp.
+# endpoints de pagamento e a criação de pedidos respondem 503 (o WhatsApp é
+# só para dúvidas, nunca para pedido ou pagamento).
 MERCADO_PAGO_BASE_URL: str = os.getenv("MERCADO_PAGO_BASE_URL", "https://api.mercadopago.com")
 MERCADO_PAGO_ACCESS_TOKEN: str = os.getenv("MERCADO_PAGO_ACCESS_TOKEN", "")
 # Assinatura secreta da tela de Webhooks do painel MP (opcional; habilita a

@@ -1,6 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { mensagemPedido } from "@/lib/loja";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -141,12 +139,10 @@ function PagamentoPage() {
             <>
               {disponiveis.length === 0 && (
                 <>
-                  <p className="serif mb-4 text-2xl">Pedido confirmado!</p>
+                  <p className="serif mb-4 text-2xl">Pagamento indisponível</p>
                   <p className="mb-8 text-sm text-muted-foreground">
-                    O pagamento online está indisponível no momento. Recebemos o seu pedido e
-                    entraremos em contato pelo{" "}
-                    <WhatsAppLink mensagem={mensagemPedido(pedidoId)}>WhatsApp</WhatsAppLink> para
-                    combinar o pagamento e a entrega.
+                    O pagamento online está indisponível no momento. Tente novamente em alguns
+                    minutos nesta mesma página.
                   </p>
                   <Button
                     asChild

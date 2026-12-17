@@ -195,8 +195,8 @@ async def lifespan(_app: FastAPI):
                 "WEBHOOK_REQUIRE_SIGNATURE=true em produção — ver PENDENCIAS.txt, "
                 "Sprint 6b passo 4)."
             )
-    # Sem PSP configurado, todo pedido é negociado manualmente pelo WhatsApp e
-    # não deve expirar (comportamento de antes do Sprint 6).
+    # Sem PSP configurado nenhum pedido novo é aceito (503 em POST /pedidos e
+    # /carrinho/finalizar), então não há o que expirar nem sincronizar.
     psp_ativo = MERCADO_PAGO_ENABLED
     tasks = []
     if psp_ativo:

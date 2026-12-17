@@ -5,13 +5,8 @@ import { apiFetch } from "@/lib/api";
 import { type ProdutoApi } from "@/lib/precos";
 import { imagensDoProduto } from "@/lib/produto-imagens";
 import { supabaseSrcSet } from "@/lib/utils";
-import { temWhatsapp, whatsappLink } from "@/lib/loja";
-import { CompraProduto, type Aroma, type ItemAtual } from "@/components/CompraProduto";
+import { CompraProduto, type Aroma } from "@/components/CompraProduto";
 import { Skeleton } from "@/components/ui/skeleton";
-
-function mensagemItem(item: ItemAtual): string {
-  return `Olá! Quero fazer um pedido: ${item.quantidade}x ${item.produto_nome} (${item.tamanho}), aroma ${item.aroma}${item.refil ? ", com refil" : ""}.`;
-}
 
 export function AtendimentoForm() {
   const { data: produtos = [], isLoading: loadingProdutos } = useQuery<ProdutoApi[]>({
@@ -158,27 +153,7 @@ export function AtendimentoForm() {
         )}
 
         {effectiveProduto && (
-          <CompraProduto
-            produto={effectiveProduto}
-            produtos={produtos}
-            aromas={aromas}
-            renderAcoesExtras={(item, podeComprar) =>
-              // Sem número de WhatsApp configurado o botão levaria a wa.me sem destinatário.
-              temWhatsapp() && (
-                <a
-                  href={podeComprar ? whatsappLink(mensagemItem(item)) : undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-disabled={!podeComprar}
-                  className={`flex w-full items-center justify-center rounded-none border border-foreground py-4 text-xs uppercase tracking-[0.3em] transition-colors hover:bg-foreground hover:text-background ${
-                    podeComprar ? "" : "pointer-events-none opacity-50"
-                  }`}
-                >
-                  Enviar pedido pelo WhatsApp
-                </a>
-              )
-            }
-          />
+          <CompraProduto produto={effectiveProduto} produtos={produtos} aromas={aromas} />
         )}
       </div>
     </div>

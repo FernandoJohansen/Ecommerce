@@ -1,6 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { mensagemPedido } from "@/lib/loja";
 import { Button } from "@/components/ui/button";
 import { formatarPreco } from "@/lib/precos";
 
@@ -34,11 +32,21 @@ export function PagamentoConfirmado({
         <p className="mb-2 text-sm text-muted-foreground">Total: {formatarPreco(valorCentavos)}</p>
       )}
       <p className="mb-8 text-sm text-muted-foreground">
-        Recebemos o seu pagamento. Entraremos em contato pelo{" "}
-        <WhatsAppLink mensagem={pedidoId ? mensagemPedido(pedidoId) : undefined}>
-          WhatsApp
-        </WhatsAppLink>{" "}
-        para combinar a entrega.
+        Recebemos o seu pagamento e vamos preparar o envio.
+        {pedidoId && (
+          <>
+            {" "}
+            Acompanhe o status em{" "}
+            <Link
+              to="/rastreio/$pedidoId"
+              params={{ pedidoId }}
+              className="underline underline-offset-4"
+            >
+              acompanhar pedido
+            </Link>
+            .
+          </>
+        )}
       </p>
       <Button
         asChild

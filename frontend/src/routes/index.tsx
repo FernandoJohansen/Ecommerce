@@ -35,7 +35,7 @@ const navCards = [
     to: "/atendimento" as const,
     num: "03",
     title: "Atendimento",
-    desc: "Monte e envie seu pedido",
+    desc: "Monte seu pedido",
   },
 ];
 

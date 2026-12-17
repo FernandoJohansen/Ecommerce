@@ -11,7 +11,7 @@ export const Route = createFileRoute("/atendimento")({
       {
         name: "description",
         content:
-          "Monte seu pedido e envie direto para o WhatsApp da loja. Escolha o produto, o tamanho e o aroma.",
+          "Monte seu pedido: escolha o produto, o tamanho e o aroma e finalize a compra no site.",
       },
     ],
   }),
@@ -30,8 +30,8 @@ function AtendimentoPage() {
               </span>
               <h1 className="serif mt-3 text-5xl md:text-6xl">Monte seu pedido</h1>
               <p className="mt-4 max-w-xl text-muted-foreground">
-                Escolha o produto, o tamanho, o aroma e nós cuidamos do resto. Seu pedido será
-                enviado direto para o WhatsApp da loja.
+                Escolha o produto, o tamanho e o aroma e finalize a compra aqui mesmo no site. Nós
+                cuidamos do resto.
               </p>
             </Reveal>
             <Reveal delay={150}>

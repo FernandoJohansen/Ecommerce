@@ -18,6 +18,7 @@ from app.services.cart_service import (
     remove_cart_item,
     update_cart_item,
 )
+from app.services.payment_service import exigir_pagamento_online
 
 router = APIRouter(prefix="/carrinho", tags=["carrinho"])
 
@@ -52,6 +53,7 @@ def delete_cart(user=Depends(get_current_user)):
 @router.post("/finalizar", response_model=PedidoResponse, status_code=201)
 @limiter.limit("5/minute;30/hour")
 def finalize_cart(request: Request, body: CartCheckoutRequest, user=Depends(get_current_user)):
+    exigir_pagamento_online()
     criado = checkout_cart(user, body)
     # Mesmo logado, o token deixa a tela de pagamento funcionar se a sessão
     # expirar no meio do fluxo

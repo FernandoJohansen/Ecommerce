@@ -1,6 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { mensagemPedido } from "@/lib/loja";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -76,11 +74,10 @@ export function PixView({ pedidoId }: { pedidoId: string }) {
 
       {indisponivel && (
         <>
-          <p className="serif mb-4 text-2xl">Pedido confirmado!</p>
+          <p className="serif mb-4 text-2xl">PIX indisponível</p>
           <p className="mb-8 text-sm text-muted-foreground">
-            O pagamento por PIX está indisponível no momento. Recebemos o seu pedido e entraremos em
-            contato pelo <WhatsAppLink mensagem={mensagemPedido(pedidoId)}>WhatsApp</WhatsAppLink>{" "}
-            para combinar o pagamento e a entrega.
+            O pagamento por PIX está indisponível no momento. Tente novamente em alguns minutos ou
+            escolha outra forma de pagamento.
           </p>
           <Button
             asChild

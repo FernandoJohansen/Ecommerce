@@ -228,6 +228,16 @@ def consultar_pagamento(mp_id: str, user, token_pagamento: str | None) -> dict:
 # ── Mercado Pago (PIX + cartão de crédito + boleto) ─────────────────────────
 
 
+MENSAGEM_COMPRAS_INDISPONIVEIS = "As compras online estão indisponíveis no momento. Volte em breve."
+
+
+def exigir_pagamento_online() -> None:
+    """Recusa criar pedido sem forma de pagamento online (D-10 da Fase 10):
+    o WhatsApp é só para dúvidas, nunca para fechar pedido ou pagamento."""
+    if not MERCADO_PAGO_ENABLED:
+        raise HTTPException(status_code=503, detail=MENSAGEM_COMPRAS_INDISPONIVEIS)
+
+
 def listar_metodos() -> dict:
     return {
         "pix": MERCADO_PAGO_ENABLED,

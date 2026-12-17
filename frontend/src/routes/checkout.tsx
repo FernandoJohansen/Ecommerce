@@ -312,6 +312,19 @@ function CheckoutPage() {
   // ativo por lá, devolve o erro real
   const aguardandoFrete = cotacao.isFetching || (opcoesFrete.length > 0 && !freteSelecionado);
 
+  // Sem nenhuma forma de pagamento online o backend recusa o pedido (503):
+  // o WhatsApp é só para dúvidas, nunca para fechar pedido (D-10).
+  const metodosPagamento = useQuery<{ pix: boolean; cartao: boolean; boleto: boolean }>({
+    queryKey: ["pagamento-metodos"],
+    queryFn: () => apiFetch("/pagamento/metodos"),
+    staleTime: Infinity,
+  });
+  const comprasIndisponiveis =
+    metodosPagamento.data !== undefined &&
+    !metodosPagamento.data.pix &&
+    !metodosPagamento.data.cartao &&
+    !metodosPagamento.data.boleto;
+
   const validar = () => {
     const novos: Record<string, string> = {};
     if (nome.trim().length < 2) novos.nome = "Informe o nome completo";
@@ -677,6 +690,12 @@ function CheckoutPage() {
                   </p>
                 )}
 
+                {comprasIndisponiveis && (
+                  <p className="mt-4 text-sm text-destructive">
+                    As compras online estão indisponíveis no momento. Volte em breve.
+                  </p>
+                )}
+
                 {enviar.isError && (
                   <p className="mt-4 text-sm text-destructive">
                     {enviar.error instanceof ApiError && enviar.error.detail
@@ -733,6 +752,7 @@ function CheckoutPage() {
                   onClick={submeter}
                   disabled={
                     enviar.isPending ||
+                    comprasIndisponiveis ||
                     carregandoPrecos ||
                     temItemSemPreco ||
                     aguardandoFrete ||
