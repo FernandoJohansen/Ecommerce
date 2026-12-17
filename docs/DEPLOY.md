@@ -132,8 +132,8 @@ ligar o Access.
      Entra no bundle e na CSP em tempo de build; mudar exige novo deploy. O
      workflow **falha de propósito** sem ela.
    - **Variable** `VITE_MERCADO_PAGO_PUBLIC_KEY` — Public Key de produção do
-     Mercado Pago. Desde a Fase 3 o workflow **falha de propósito** sem ela
-     (sem a key a aba Cartão mostra "método indisponível").
+     Mercado Pago. É **opcional**: sem ela o workflow só emite um aviso e
+     publica assim mesmo, com a aba Cartão mostrando "método indisponível".
 2. Rodar o workflow. A URL sai como `https://viapianastore.<subdominio>.workers.dev`.
 3. Voltar ao Render e ajustar `ALLOWED_ORIGINS` e `FRONTEND_URL` para essa
    origem (sem barra no final).
