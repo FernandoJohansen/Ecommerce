@@ -442,7 +442,7 @@ function CheckoutPage() {
           </Button>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1fr)_320px]">
           <div className="border border-border p-8">
             <h2 className="serif mb-8 text-2xl">Dados de entrega</h2>
             <div className="space-y-6">
@@ -468,7 +468,7 @@ function CheckoutPage() {
                   placeholder: "000.000.000-00",
                 })}
               </div>
-              <div className="grid gap-6 sm:grid-cols-[140px_1fr_100px]">
+              <div className="grid gap-6 sm:grid-cols-[140px_minmax(0,1fr)_100px]">
                 <div className="space-y-2">
                   <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     CEP
@@ -496,7 +496,7 @@ function CheckoutPage() {
                 {campo("Complemento (opcional)", complemento, setComplemento, "complemento")}
                 {campo("Bairro", bairro, setBairro, "bairro")}
               </div>
-              <div className="grid gap-6 sm:grid-cols-[1fr_120px]">
+              <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_120px]">
                 {campo("Cidade", cidade, setCidade, "cidade")}
                 <div className="space-y-2">
                   <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -573,7 +573,7 @@ function CheckoutPage() {
                 <ul className="divide-y divide-border">
                   {itens.map((item, i) => (
                     <li key={i} className="py-4">
-                      <p className="serif text-lg">{item.produto_nome}</p>
+                      <p className="serif break-words text-lg">{item.produto_nome}</p>
                       <p className="text-xs uppercase tracking-widest text-muted-foreground">
                         {item.tamanho} · {item.aroma}
                         {item.refil ? " · com refil" : ""} · {item.quantidade}x
