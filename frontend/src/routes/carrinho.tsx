@@ -151,7 +151,7 @@ function CarrinhoPage() {
 
             {/* Cart items */}
             {itens.length > 0 && (
-              <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
                 {/* Item list */}
                 <div>
                   <ul>
@@ -160,7 +160,9 @@ function CarrinhoPage() {
                         <li className="flex items-center gap-6 py-8">
                           {/* Info */}
                           <div className="min-w-0 flex-1">
-                            <p className="serif text-2xl leading-tight">{item.produto_nome}</p>
+                            <p className="serif break-words text-2xl leading-tight">
+                              {item.produto_nome}
+                            </p>
                             <p className="mt-1 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
                               {item.tamanho} · {item.aroma}
                               {item.refil ? " · com refil" : ""}

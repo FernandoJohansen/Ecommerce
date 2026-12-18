@@ -90,7 +90,7 @@ function Index() {
             >
               Perfumando ambientes desde sempre
             </span>
-            <h1 className="serif animate-fade-up text-5xl leading-[1.05] md:text-7xl lg:text-8xl">
+            <h1 className="serif text-5xl leading-[1.05] md:text-7xl lg:text-8xl">
               A assinatura
               <br />
               olfativa da

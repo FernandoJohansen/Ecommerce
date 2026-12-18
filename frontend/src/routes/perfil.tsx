@@ -101,12 +101,12 @@ function PerfilPage() {
   return (
     <main id="conteudo" className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-2xl">
-        <div className="mb-12 flex items-center justify-between">
+        <div className="mb-12 flex flex-wrap items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="Carolina Viapiana" width={40} height={40} />
             <span className="serif text-xl">Meu perfil</span>
           </Link>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               asChild
               variant="outline"
