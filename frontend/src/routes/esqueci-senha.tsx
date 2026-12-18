@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,8 @@ import logo from "@/assets/logo.png";
 import { apiFetch } from "@/lib/api";
 
 export const Route = createFileRoute("/esqueci-senha")({
+  head: () =>
+    paginaMeta({ titulo: "Esqueci minha senha", caminho: "/esqueci-senha", noindex: true }),
   component: EsqueciSenhaPage,
 });
 
@@ -35,7 +38,10 @@ function EsqueciSenhaPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main
+      id="conteudo"
+      className="flex min-h-screen items-center justify-center bg-background px-4"
+    >
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-10 flex flex-col items-center gap-3">
           <img src={logo} alt="Carolina Viapiana" width={48} height={48} />
@@ -65,10 +71,14 @@ function EsqueciSenhaPage() {
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                <Label
+                  htmlFor="email"
+                  className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
+                >
                   E-mail
                 </Label>
                 <Input
+                  id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -78,7 +88,11 @@ function EsqueciSenhaPage() {
                 />
               </div>
 
-              {error && <p className="text-sm text-destructive">{error}</p>}
+              {error && (
+                <p role="alert" className="text-sm text-destructive">
+                  {error}
+                </p>
+              )}
 
               <Button
                 type="submit"
@@ -98,6 +112,6 @@ function EsqueciSenhaPage() {
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 }

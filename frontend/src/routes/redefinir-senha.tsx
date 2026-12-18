@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import logo from "@/assets/logo.png";
 import { ApiError, apiFetch } from "@/lib/api";
 
 export const Route = createFileRoute("/redefinir-senha")({
+  head: () => paginaMeta({ titulo: "Redefinir senha", caminho: "/redefinir-senha", noindex: true }),
   component: RedefinirSenhaPage,
 });
 
@@ -66,7 +68,10 @@ function RedefinirSenhaPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main
+      id="conteudo"
+      className="flex min-h-screen items-center justify-center bg-background px-4"
+    >
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-10 flex flex-col items-center gap-3">
           <img src={logo} alt="Carolina Viapiana" width={48} height={48} />
@@ -94,10 +99,14 @@ function RedefinirSenhaPage() {
         {tokenValido === true && !concluido && (
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <Label
+                htmlFor="nova-senha"
+                className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
+              >
                 Nova senha
               </Label>
               <Input
+                id="nova-senha"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -109,10 +118,14 @@ function RedefinirSenhaPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <Label
+                htmlFor="confirmar-senha"
+                className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
+              >
                 Confirmar senha
               </Label>
               <Input
+                id="confirmar-senha"
                 type="password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
@@ -123,7 +136,11 @@ function RedefinirSenhaPage() {
               />
             </div>
 
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
 
             <Button
               type="submit"
@@ -149,6 +166,6 @@ function RedefinirSenhaPage() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }
