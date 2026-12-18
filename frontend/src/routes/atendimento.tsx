@@ -2,26 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AtendimentoForm } from "@/components/AtendimentoForm";
 import { Reveal } from "@/components/Reveal";
 import { Header } from "@/components/Header";
+import { paginaMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/atendimento")({
   component: AtendimentoPage,
-  head: () => ({
-    meta: [
-      { title: "Atendimento — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Monte seu pedido: escolha o produto, o tamanho e o aroma e finalize a compra no site.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Atendimento",
+      descricao:
+        "Monte seu pedido: escolha o produto, o tamanho e o aroma e finalize a compra no site.",
+      caminho: "/atendimento",
+    }),
 });
 
 function AtendimentoPage() {
   return (
-    <main>
+    <>
       <Header />
-      <div className="pt-24">
+      <main id="conteudo" className="pt-24">
         <section className="bg-background py-20">
           <div className="mx-auto max-w-7xl px-6 md:px-12">
             <Reveal className="mb-16">
@@ -39,7 +37,7 @@ function AtendimentoPage() {
             </Reveal>
           </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

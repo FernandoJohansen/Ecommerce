@@ -1,20 +1,54 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
 import { apiFetch } from "@/lib/api";
 import { formatarPreco, menorPreco, type ProdutoApi } from "@/lib/precos";
-import { imagensDoProduto } from "@/lib/produto-imagens";
-import { slugify, supabaseSrcSet } from "@/lib/utils";
+import { imagensDoProduto, srcSetDaFoto } from "@/lib/produto-imagens";
+import { slugify } from "@/lib/utils";
+import { paginaMeta, resumirTexto } from "@/lib/seo";
 import { CompraProduto, type Aroma } from "@/components/CompraProduto";
 import { Avaliacoes } from "@/components/Avaliacoes";
 
 export const Route = createFileRoute("/produto/$slug")({
   component: ProdutoPage,
-  head: () => ({
-    meta: [{ title: "Produto — Carolina Viapiana" }],
-  }),
+  // Busca o catálogo no servidor para o HTML já sair com o meta do produto.
+  // Backend fora do ar (ou dormindo no Render): renderiza sem meta próprio e
+  // o componente busca no cliente.
+  loader: async ({ params, context }) => {
+    let produtos: ProdutoApi[];
+    try {
+      produtos = await context.queryClient.ensureQueryData({
+        queryKey: ["produtos"],
+        queryFn: () => apiFetch<ProdutoApi[]>("/produtos", { signal: AbortSignal.timeout(8000) }),
+      });
+    } catch {
+      return { produto: null };
+    }
+    const produto = produtos.find((p) => slugify(p.nome) === params.slug);
+    if (!produto) throw notFound();
+    return {
+      produto: {
+        nome: produto.nome,
+        descricao: produto.descricao ?? null,
+        imagem: imagensDoProduto(produto)[0] ?? null,
+      },
+    };
+  },
+  head: ({ loaderData, params }) => {
+    const produto = loaderData?.produto;
+    if (!produto) return paginaMeta({ titulo: "Produto", caminho: `/produto/${params.slug}` });
+    return paginaMeta({
+      titulo: produto.nome,
+      descricao:
+        resumirTexto(produto.descricao ?? "") ||
+        `${produto.nome} artesanal da Carolina Viapiana, feito em Ponta Grossa-PR.`,
+      caminho: `/produto/${params.slug}`,
+      imagem: produto.imagem ?? undefined,
+      imagemAlt: produto.nome,
+    });
+  },
 });
 
 function ProdutoPage() {
@@ -57,114 +91,118 @@ function ProdutoPage() {
           </Button>
         </div>
 
-        {isLoading && <p className="text-sm text-muted-foreground">Carregando…</p>}
+        <main id="conteudo">
+          {isLoading && <p className="text-sm text-muted-foreground">Carregando…</p>}
 
-        {error != null && (
-          <p className="text-sm text-destructive">Não foi possível carregar o produto.</p>
-        )}
+          {error != null && (
+            <p className="text-sm text-destructive">Não foi possível carregar o produto.</p>
+          )}
 
-        {!isLoading && error == null && !produto && (
-          <div className="py-20 text-center">
-            <h1 className="serif text-4xl">Produto não encontrado</h1>
-            <p className="mt-4 text-muted-foreground">
-              Este produto não existe ou não está mais disponível.
-            </p>
-            <Button
-              asChild
-              className="mt-8 rounded-none bg-foreground px-8 py-6 text-xs uppercase tracking-[0.3em] text-background"
-            >
-              <Link to="/" hash="produtos">
-                Ver todos os produtos
-              </Link>
-            </Button>
-          </div>
-        )}
+          {!isLoading && error == null && !produto && (
+            <div className="py-20 text-center">
+              <h1 className="serif text-4xl">Produto não encontrado</h1>
+              <p className="mt-4 text-muted-foreground">
+                Este produto não existe ou não está mais disponível.
+              </p>
+              <Button
+                asChild
+                className="mt-8 rounded-none bg-foreground px-8 py-6 text-xs uppercase tracking-[0.3em] text-background"
+              >
+                <Link to="/" hash="produtos">
+                  Ver todos os produtos
+                </Link>
+              </Button>
+            </div>
+          )}
 
-        {produto && (
-          <>
-            <div className="grid gap-12 md:grid-cols-2">
-              <div className="space-y-3">
-                {fotoAtual ? (
-                  <div className="overflow-hidden bg-secondary">
-                    <img
-                      key={fotoAtual}
-                      src={fotoAtual}
-                      srcSet={supabaseSrcSet(fotoAtual)}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      alt={produto.nome}
-                      width={800}
-                      height={1000}
-                      className="animate-fade-up h-[28rem] w-full object-contain"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex h-[28rem] items-center justify-center bg-secondary">
-                    <span className="serif text-6xl text-foreground/20">
-                      {produto.nome.charAt(0)}
+          {produto && (
+            <>
+              <div className="grid gap-12 md:grid-cols-2">
+                <div className="space-y-3">
+                  {fotoAtual ? (
+                    <div className="overflow-hidden bg-secondary">
+                      <img
+                        key={fotoAtual}
+                        src={fotoAtual}
+                        srcSet={srcSetDaFoto(fotoAtual)}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        alt={produto.nome}
+                        width={800}
+                        height={1000}
+                        loading="eager"
+                        fetchPriority="high"
+                        className="animate-fade-up h-[28rem] w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex h-[28rem] items-center justify-center bg-secondary">
+                      <span className="serif text-6xl text-foreground/20">
+                        {produto.nome.charAt(0)}
+                      </span>
+                    </div>
+                  )}
+                  {fotos.length > 1 && (
+                    <div className="flex flex-wrap gap-2">
+                      {fotos.map((foto, i) => (
+                        <button
+                          key={foto}
+                          type="button"
+                          onClick={() => setFotoIdx(i)}
+                          aria-label={`Foto ${i + 1} de ${produto.nome}`}
+                          className={`h-16 w-16 overflow-hidden border transition-all duration-300 ${
+                            i === fotoIdx
+                              ? "border-foreground"
+                              : "border-border opacity-60 hover:opacity-100"
+                          }`}
+                        >
+                          <img
+                            src={foto}
+                            srcSet={srcSetDaFoto(foto, [128, 256])}
+                            sizes="128px"
+                            alt=""
+                            width={128}
+                            height={128}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  {produto.tag && (
+                    <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                      {produto.tag}
                     </span>
-                  </div>
-                )}
-                {fotos.length > 1 && (
-                  <div className="flex flex-wrap gap-2">
-                    {fotos.map((foto, i) => (
-                      <button
-                        key={foto}
-                        type="button"
-                        onClick={() => setFotoIdx(i)}
-                        aria-label={`Foto ${i + 1} de ${produto.nome}`}
-                        className={`h-16 w-16 overflow-hidden border transition-all duration-300 ${
-                          i === fotoIdx
-                            ? "border-foreground"
-                            : "border-border opacity-60 hover:opacity-100"
-                        }`}
-                      >
-                        <img
-                          src={foto}
-                          srcSet={supabaseSrcSet(foto, [128, 256])}
-                          sizes="128px"
-                          alt=""
-                          width={128}
-                          height={128}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+                  )}
+                  <h1 className="serif mt-2 text-4xl md:text-5xl">{produto.nome}</h1>
+                  {precoInicial !== null && (
+                    <p className="mt-3 text-sm">
+                      <span className="text-muted-foreground">a partir de </span>
+                      {formatarPreco(precoInicial)}
+                    </p>
+                  )}
+                  {produto.descricao && (
+                    <p className="mt-5 text-muted-foreground">{produto.descricao}</p>
+                  )}
+                  {produto.estoque === 0 && (
+                    <p className="mt-4 text-xs uppercase tracking-[0.2em] text-destructive">
+                      Esgotado
+                    </p>
+                  )}
 
-              <div>
-                {produto.tag && (
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                    {produto.tag}
-                  </span>
-                )}
-                <h1 className="serif mt-2 text-4xl md:text-5xl">{produto.nome}</h1>
-                {precoInicial !== null && (
-                  <p className="mt-3 text-sm">
-                    <span className="text-muted-foreground">a partir de </span>
-                    {formatarPreco(precoInicial)}
-                  </p>
-                )}
-                {produto.descricao && (
-                  <p className="mt-5 text-muted-foreground">{produto.descricao}</p>
-                )}
-                {produto.estoque === 0 && (
-                  <p className="mt-4 text-xs uppercase tracking-[0.2em] text-destructive">
-                    Esgotado
-                  </p>
-                )}
-
-                <div className="mt-8 border-t border-border pt-8">
-                  <CompraProduto produto={produto} produtos={produtos} aromas={aromas} />
+                  <div className="mt-8 border-t border-border pt-8">
+                    <CompraProduto produto={produto} produtos={produtos} aromas={aromas} />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <Avaliacoes produtoId={produto.id} />
-          </>
-        )}
+              <Avaliacoes produtoId={produto.id} />
+            </>
+          )}
+        </main>
       </div>
     </div>
   );
