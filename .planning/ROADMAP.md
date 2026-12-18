@@ -210,9 +210,9 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 15-01-PLAN.md — paginaMeta, CSP builder and Cloudflare beacon helper (tested); deploy variable VITE_CF_ANALYTICS_TOKEN
-- [ ] 15-02-PLAN.md — Responsive image variants (hero + 15 product photos) and srcSetDaFoto helper
-- [ ] 15-03-PLAN.md — Global a11y (focus, reduced motion, mobile menu) and zero-dependency QA scripts (overflow, Lighthouse)
+- [x] 15-01-PLAN.md — paginaMeta, CSP builder and Cloudflare beacon helper (tested); deploy variable VITE_CF_ANALYTICS_TOKEN
+- [x] 15-02-PLAN.md — Responsive image variants (hero + 15 product photos) and srcSetDaFoto helper
+- [x] 15-03-PLAN.md — Global a11y (focus, reduced motion, mobile menu) and zero-dependency QA scripts (overflow, Lighthouse)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -278,7 +278,7 @@ Plans:
 | 12. Legal & Trust Pages | v1.1 | 9/9 | Complete   | 2026-12-17 |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
-| 15. QA, SEO & Polish | v1.1 | 0/TBD | Not started | - |
+| 15. QA, SEO & Polish | v1.1 | 3/9 | In Progress|  |
 | 16. Operations Readiness | v1.1 | 0/TBD | Not started | - |
 | 17. NF-e Issuance | v2.0 | 0/TBD | Not started | - |
 | 18. Fulfilment Automation | v2.0 | 0/TBD | Not started | - |
