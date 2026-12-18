@@ -1,9 +1,9 @@
 ---
 phase: 15
 slug: qa-seo-polish
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-12-17
 ---
 
@@ -40,14 +40,14 @@ Filled by the planner/executor per task (see each PLAN.md `<verify>` blocks).
 
 | Requirement | Behavior | Test Type | Automated Command | File Exists |
 |-------------|----------|-----------|-------------------|-------------|
-| QA-02 | `paginaMeta` emits title/desc/canonical/og:url; `noindex` for private | unit | `bun test src/lib/seo.test.ts` | extend |
-| QA-02 | Sitemap lists public routes only | unit | `bun test src/lib/seo.test.ts` | extend |
-| QA-02 | SSR HTML has noindex on private routes | smoke | curl against built worker | ❌ W0 |
-| QA-05 | CSP includes beacon hosts only when token set | unit | `bun test src/lib/csp.test.ts` | ❌ W0 |
-| QA-01 | No horizontal overflow at 360/768/1280 on every route | e2e gate | `bun scripts/qa-overflow.ts` | ❌ W0 |
-| QA-03 | Lighthouse a11y ≥ 90 home | gate | `bunx --bun lighthouse ...` | n/a |
-| QA-04 | Lighthouse mobile LCP < 2.5 s home | gate | `bunx --bun lighthouse ...` | n/a |
-| QA-04 | srcset helper returns widths | unit | `bun test src/lib` | ❌ W0 |
+| QA-02 | `paginaMeta` emits title/desc/canonical/og:url; `noindex` for private | unit | `bun test src/lib/seo.test.ts` | ✅ green |
+| QA-02 | Sitemap lists public routes only | unit | `bun test src/lib/seo.test.ts` | ✅ green |
+| QA-02 | SSR HTML has noindex on private routes | smoke | curl against built worker (20 routes, 15-08) | ✅ green |
+| QA-05 | CSP includes beacon hosts only when token set | unit | `bun test src/lib/csp.test.ts` | ✅ green |
+| QA-01 | No horizontal overflow at 360/768/1280 on every route | e2e gate | `bun run qa:overflow` (80/80 OK at 360/412/768/1280) | ✅ green |
+| QA-03 | Lighthouse a11y ≥ 90 home | gate | `bun run qa:lighthouse` | ✅ green |
+| QA-04 | Lighthouse mobile LCP < 2.5 s home | gate | `bun run qa:lighthouse` | ✅ green |
+| QA-04 | srcset helper returns widths | unit | `bun test src/lib` | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -55,10 +55,10 @@ Filled by the planner/executor per task (see each PLAN.md `<verify>` blocks).
 
 ## Wave 0 Requirements
 
-- [ ] `src/lib/csp.ts` + `csp.test.ts`
-- [ ] `paginaMeta` in `src/lib/seo.ts` + tests
-- [ ] `frontend/scripts/qa-overflow.ts`
-- [ ] Image variant generation + srcset helper tests
+- [x] `src/lib/csp.ts` + `csp.test.ts`
+- [x] `paginaMeta` in `src/lib/seo.ts` + tests
+- [x] `frontend/scripts/qa-overflow.ts`
+- [x] Image variant generation + srcset helper tests
 
 ---
 
@@ -73,11 +73,14 @@ Filled by the planner/executor per task (see each PLAN.md `<verify>` blocks).
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 120s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 120s
+- [x] `nyquist_compliant: true` set in frontmatter
 
 **Approval:** pending
+
+
+Results 15-08: a11y 100 on all 10 measured routes; home median LCP 1789 ms (3 runs, was 3082 ms); overflow clean; SEO smoke green on 20 routes. Manual rows (CF analytics dashboard, link preview) remain pending.
