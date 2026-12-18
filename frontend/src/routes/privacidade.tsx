@@ -1,20 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
 import { ContatoLoja } from "@/components/ContatoLoja";
 import { LOJA } from "@/lib/loja";
 
 export const Route = createFileRoute("/privacidade")({
   component: PrivacidadePage,
-  head: () => ({
-    meta: [
-      { title: "Política de privacidade — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Como a Carolina Viapiana coleta, usa, compartilha e protege seus dados pessoais, e como exercer seus direitos previstos na LGPD.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Política de privacidade",
+      descricao:
+        "Como a Carolina Viapiana coleta, usa, compartilha e protege seus dados pessoais, e como exercer seus direitos previstos na LGPD.",
+      caminho: "/privacidade",
+    }),
 });
 
 function PrivacidadePage() {
@@ -65,14 +63,19 @@ function PrivacidadePage() {
         <li>Mercado Pago: processamento de pagamentos;</li>
         <li>Melhor Envio: cotação de frete e etiquetas de envio;</li>
         <li>Brevo: envio de e-mails;</li>
-        <li>Cloudflare e Render: hospedagem do site e da aplicação.</li>
+        <li>
+          Cloudflare e Render: hospedagem do site e da aplicação, e estatísticas de visitas sem
+          cookies (Cloudflare Web Analytics).
+        </li>
       </ul>
       <p>Não vendemos seus dados pessoais.</p>
 
       <h2>5. Armazenamento no navegador</h2>
       <p>
         Guardamos o token da sua sessão no armazenamento local (localStorage) do navegador para
-        mantê-lo conectado. Não usamos cookies de publicidade.
+        mantê-lo conectado. Não usamos cookies de publicidade. Para contar visitas às páginas usamos
+        o Cloudflare Web Analytics, que não usa cookies, não guarda dados no seu navegador e não
+        identifica você individualmente.
       </p>
 
       <h2>6. Segurança</h2>
