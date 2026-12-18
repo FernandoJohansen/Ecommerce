@@ -255,7 +255,9 @@ Not a rename/refactor phase: omitted. (Note: Cloudflare Web Analytics site/token
 | A9 | 404 returns HTTP 404 via TanStack | QA-02 | Soft 404 indexable |
 | A10 | Analytics should be mentioned in privacy policy | State of the Art | Legal gap; user/Phase 12 decision |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+> Resolved by the planner (2026-12-17): no Playwright/axe deps (CDP script + bunx lighthouse); unknown slug -> notFound() when backend answered; privacy sentence only if POLITICAS_VERSAO unchanged, no bump; meta override verified in TanStack headContentUtils (deepest match wins).
 
 1. **Add Playwright/axe as devDependencies or keep verification as a manual script?**
    - Known: CI runs `bun test`, lint, build only; chromium is cached locally; no e2e infra exists.

@@ -206,7 +206,31 @@ Plans:
   3. Lighthouse accessibility ≥ 90 and LCP < 2.5s on the home page (mobile)
   4. Page views are recorded in the analytics dashboard
 
-**Plans**: TBD
+**Plans**: 9 plans
+Plans:
+**Wave 1**
+
+- [ ] 15-01-PLAN.md — paginaMeta, CSP builder and Cloudflare beacon helper (tested); deploy variable VITE_CF_ANALYTICS_TOKEN
+- [ ] 15-02-PLAN.md — Responsive image variants (hero + 15 product photos) and srcSetDaFoto helper
+- [ ] 15-03-PLAN.md — Global a11y (focus, reduced motion, mobile menu) and zero-dependency QA scripts (overflow, Lighthouse)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 15-04-PLAN.md — Root (beacon, skip link, 404) and home (meta, responsive hero, LCP)
+- [ ] 15-05-PLAN.md — Product page SSR loader/meta/404, catalog and atendimento srcset
+- [ ] 15-06-PLAN.md — About, legal (+ analytics disclosure) and auth pages meta/noindex/landmarks
+
+**Wave 3**
+
+- [ ] 15-07-PLAN.md — Private shop/account/admin routes noindex and landmarks
+
+**Wave 4**
+
+- [ ] 15-08-PLAN.md — QA gate: overflow on all routes, Lighthouse a11y/LCP, SSR SEO smoke, fixes
+
+**Wave 5** *(human, optional for code completion)*
+
+- [ ] 15-09-PLAN.md — Create Cloudflare Web Analytics token, set variable, confirm page views
 
 ### Phase 16: Operations Readiness
 
