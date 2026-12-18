@@ -9,6 +9,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "qa:overflow": "bun scripts/qa-overflow.ts",
+    "qa:lighthouse": "bun scripts/qa-lighthouse.ts",
     "format": "prettier --write ."
   },
   "dependencies": {
