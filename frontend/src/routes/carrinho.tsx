@@ -4,15 +4,14 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { formatarPreco } from "@/lib/precos";
+import { paginaMeta } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/carrinho")({
   component: CarrinhoPage,
-  head: () => ({
-    meta: [{ title: "Carrinho — Carolina Viapiana" }],
-  }),
+  head: () => paginaMeta({ titulo: "Carrinho", caminho: "/carrinho", noindex: true }),
 });
 
 type ItemCarrinho = {
@@ -73,9 +72,9 @@ function CarrinhoPage() {
   const temItemSemPreco = itens.some((item) => item.subtotal_centavos === null);
 
   return (
-    <main>
+    <>
       <Header />
-      <div className="pt-24">
+      <main id="conteudo" className="pt-24">
         <section className="min-h-[70vh] bg-background py-20">
           <div className="mx-auto max-w-7xl px-6 md:px-12">
             {/* Page heading */}
@@ -354,7 +353,7 @@ function CarrinhoPage() {
             )}
           </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

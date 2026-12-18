@@ -6,15 +6,14 @@ import { apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
 import { statusPedidoLabel } from "@/lib/pedido-status";
 import { formatarPreco } from "@/lib/precos";
+import { paginaMeta } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
 import { ContatoLoja } from "@/components/ContatoLoja";
 
 export const Route = createFileRoute("/pedidos")({
   component: PedidosPage,
-  head: () => ({
-    meta: [{ title: "Meus Pedidos — Carolina Viapiana" }],
-  }),
+  head: () => paginaMeta({ titulo: "Meus pedidos", caminho: "/pedidos", noindex: true }),
 });
 
 type PedidoItem = {
@@ -87,9 +86,9 @@ function PedidosPage() {
   if (!checked) return null;
 
   return (
-    <main>
+    <>
       <Header />
-      <div className="pt-24">
+      <main id="conteudo" className="pt-24">
         <section className="min-h-[70vh] bg-background py-20">
           <div className="mx-auto max-w-4xl px-6 md:px-12">
             <Reveal className="mb-14">
@@ -182,8 +181,8 @@ function PedidosPage() {
             )}
           </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
 

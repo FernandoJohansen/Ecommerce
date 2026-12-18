@@ -20,6 +20,7 @@ import { isAuthenticated } from "@/lib/auth";
 import { POLITICAS_VERSAO } from "@/lib/loja";
 import { formatarPreco, precoUnitario, type ProdutoApi } from "@/lib/precos";
 import { lerItemDireto, limparItemDireto, type ItemDireto } from "@/lib/checkout";
+import { paginaMeta } from "@/lib/seo";
 import { salvarTokenPagamento } from "@/lib/pagamento-token";
 
 export const Route = createFileRoute("/checkout")({
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/checkout")({
     direto: search.direto === true || search.direto === "true" ? true : undefined,
   }),
   component: CheckoutPage,
+  head: () => paginaMeta({ titulo: "Finalizar compra", caminho: "/checkout", noindex: true }),
 });
 
 const UFS = [
@@ -424,7 +426,7 @@ function CheckoutPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background px-4 py-10">
+    <main id="conteudo" className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-4xl">
         <div className="mb-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
@@ -765,6 +767,6 @@ function CheckoutPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
