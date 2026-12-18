@@ -216,9 +216,9 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 15-04-PLAN.md — Root (beacon, skip link, 404) and home (meta, responsive hero, LCP)
-- [ ] 15-05-PLAN.md — Product page SSR loader/meta/404, catalog and atendimento srcset
-- [ ] 15-06-PLAN.md — About, legal (+ analytics disclosure) and auth pages meta/noindex/landmarks
+- [x] 15-04-PLAN.md — Root (beacon, skip link, 404) and home (meta, responsive hero, LCP)
+- [x] 15-05-PLAN.md — Product page SSR loader/meta/404, catalog and atendimento srcset
+- [x] 15-06-PLAN.md — About, legal (+ analytics disclosure) and auth pages meta/noindex/landmarks
 
 **Wave 3**
 
@@ -278,7 +278,7 @@ Plans:
 | 12. Legal & Trust Pages | v1.1 | 9/9 | Complete   | 2026-12-17 |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
-| 15. QA, SEO & Polish | v1.1 | 3/9 | In Progress|  |
+| 15. QA, SEO & Polish | v1.1 | 6/9 | In Progress|  |
 | 16. Operations Readiness | v1.1 | 0/TBD | Not started | - |
 | 17. NF-e Issuance | v2.0 | 0/TBD | Not started | - |
 | 18. Fulfilment Automation | v2.0 | 0/TBD | Not started | - |
