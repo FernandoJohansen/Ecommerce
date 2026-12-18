@@ -10,11 +10,16 @@ import {
 } from "@tanstack/react-router";
 
 import { Footer } from "@/components/Footer";
+import { cfBeaconScripts } from "@/lib/analytics";
+import { SITE_URL } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main
+      id="conteudo"
+      className="flex min-h-screen items-center justify-center bg-background px-4"
+    >
       <div className="max-w-md text-center">
         <span className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Erro 404</span>
         <h1 className="serif mt-4 text-6xl">Página não encontrada</h1>
@@ -30,7 +35,7 @@ function NotFoundComponent() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -68,10 +73,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-// Origem pública do site, sem barra final (ex.: https://carolinaviapiana.com.br).
-// Vazia em dev: a og:image fica relativa.
-const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? "").replace(/\/+$/, "");
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -95,11 +96,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Prévia ao compartilhar no WhatsApp/Instagram/Facebook: a imagem
       // precisa de URL absoluta (VITE_SITE_URL, definida no deploy)
       { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Difusor de varetas Carolina Viapiana" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Beacon do Cloudflare Web Analytics só com VITE_CF_ANALYTICS_TOKEN no build.
+    scripts: cfBeaconScripts(import.meta.env.VITE_CF_ANALYTICS_TOKEN as string | undefined),
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       // Fontes direto no <head> (não por @import no CSS): baixam em paralelo
@@ -129,6 +130,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
+        >
+          Pular para o conteúdo
+        </a>
         {children}
         <Scripts />
       </body>
