@@ -1,20 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
 import { ContatoLoja } from "@/components/ContatoLoja";
 import { LOJA } from "@/lib/loja";
 
 export const Route = createFileRoute("/termos")({
   component: TermosPage,
-  head: () => ({
-    meta: [
-      { title: "Termos de uso — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Termos de uso da loja Carolina Viapiana: identificação do vendedor, pedidos, pagamento, entrega e atendimento.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Termos de uso",
+      descricao:
+        "Termos de uso da loja Carolina Viapiana: identificação do vendedor, pedidos, pagamento, entrega e atendimento.",
+      caminho: "/termos",
+    }),
 });
 
 function TermosPage() {

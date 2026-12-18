@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +9,7 @@ import { apiFetch } from "@/lib/api";
 import { setRole, setToken, type Role } from "@/lib/auth";
 
 export const Route = createFileRoute("/login")({
+  head: () => paginaMeta({ titulo: "Entrar", caminho: "/login", noindex: true }),
   component: LoginPage,
 });
 
@@ -39,7 +41,10 @@ function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main
+      id="conteudo"
+      className="flex min-h-screen items-center justify-center bg-background px-4"
+    >
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-10 flex flex-col items-center gap-3">
           <img src={logo} alt="Carolina Viapiana" width={48} height={48} />
@@ -50,10 +55,14 @@ function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <Label
+              htmlFor="email"
+              className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
+            >
               E-mail
             </Label>
             <Input
+              id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -64,10 +73,14 @@ function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <Label
+              htmlFor="senha"
+              className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
+            >
               Senha
             </Label>
             <Input
+              id="senha"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -77,7 +90,11 @@ function LoginPage() {
             />
           </div>
 
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
 
           <Button
             type="submit"
@@ -101,6 +118,6 @@ function LoginPage() {
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

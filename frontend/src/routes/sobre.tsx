@@ -1,26 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
 import { Header } from "@/components/Header";
 
 export const Route = createFileRoute("/sobre")({
   component: SobrePage,
-  head: () => ({
-    meta: [
-      { title: "Sobre — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Há anos perfumando lares, escritórios e momentos. Conheça a história da Carolina Viapiana e nossa paixão por criar atmosferas únicas.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Sobre",
+      descricao:
+        "Há anos perfumando lares, escritórios e momentos. Conheça a história da Carolina Viapiana e nossa paixão por criar atmosferas únicas.",
+      caminho: "/sobre",
+    }),
 });
 
 function SobrePage() {
   return (
-    <main>
+    <>
       <Header />
-      <div className="pt-24">
+      <main id="conteudo" className="pt-24">
         <section className="bg-foreground py-28 text-background">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:px-12">
             <Reveal>
@@ -66,7 +64,7 @@ function SobrePage() {
             </Reveal>
           </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

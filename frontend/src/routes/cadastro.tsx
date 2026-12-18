@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,6 +11,7 @@ import { setToken } from "@/lib/auth";
 import { POLITICAS_VERSAO } from "@/lib/loja";
 
 export const Route = createFileRoute("/cadastro")({
+  head: () => paginaMeta({ titulo: "Criar conta", caminho: "/cadastro", noindex: true }),
   component: CadastroPage,
 });
 
@@ -75,7 +77,10 @@ function CadastroPage() {
 
   if (aguardandoConfirmacao) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <main
+        id="conteudo"
+        className="flex min-h-screen items-center justify-center bg-background px-4"
+      >
         <div className="w-full max-w-sm text-center">
           <Link to="/" className="mb-10 flex flex-col items-center gap-3">
             <img src={logo} alt="Carolina Viapiana" width={48} height={48} />
@@ -95,12 +100,15 @@ function CadastroPage() {
             Ir para o login
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <main
+      id="conteudo"
+      className="flex min-h-screen items-center justify-center bg-background px-4 py-10"
+    >
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-10 flex flex-col items-center gap-3">
           <img src={logo} alt="Carolina Viapiana" width={48} height={48} />
@@ -111,8 +119,11 @@ function CadastroPage() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label className={labelClass}>Nome</Label>
+            <Label htmlFor="nome" className={labelClass}>
+              Nome
+            </Label>
             <Input
+              id="nome"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
               required
@@ -123,8 +134,11 @@ function CadastroPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className={labelClass}>Celular</Label>
+            <Label htmlFor="celular" className={labelClass}>
+              Celular
+            </Label>
             <Input
+              id="celular"
               type="tel"
               value={celular}
               onChange={(e) => setCelular(e.target.value)}
@@ -138,8 +152,11 @@ function CadastroPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className={labelClass}>E-mail</Label>
+            <Label htmlFor="email" className={labelClass}>
+              E-mail
+            </Label>
             <Input
+              id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -150,8 +167,11 @@ function CadastroPage() {
           </div>
 
           <div className="space-y-2">
-            <Label className={labelClass}>Senha</Label>
+            <Label htmlFor="senha" className={labelClass}>
+              Senha
+            </Label>
             <Input
+              id="senha"
               type="password"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
@@ -194,7 +214,11 @@ function CadastroPage() {
             </Label>
           </div>
 
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
 
           <Button
             type="submit"
@@ -212,6 +236,6 @@ function CadastroPage() {
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

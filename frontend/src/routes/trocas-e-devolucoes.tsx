@@ -1,19 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { paginaMeta } from "@/lib/seo";
 import { PoliticaLayout } from "@/components/PoliticaLayout";
 import { ContatoLoja } from "@/components/ContatoLoja";
 
 export const Route = createFileRoute("/trocas-e-devolucoes")({
   component: TrocasPage,
-  head: () => ({
-    meta: [
-      { title: "Trocas e devoluções — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Direito de arrependimento em 7 dias, reembolso integral e como proceder em caso de produto com defeito.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Trocas e devoluções",
+      descricao:
+        "Direito de arrependimento em 7 dias, reembolso integral e como proceder em caso de produto com defeito.",
+      caminho: "/trocas-e-devolucoes",
+    }),
 });
 
 function TrocasPage() {
