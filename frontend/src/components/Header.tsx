@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/logo.png";
 import { isAuthenticated, isStaff } from "@/lib/auth";
 
@@ -61,6 +61,41 @@ export function Header() {
     };
   }, [menuAberto]);
 
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const fecharRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const fecharMenu = () => {
+    setMenuAberto(false);
+    burgerRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!menuAberto) return;
+    fecharRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuAberto(false);
+        burgerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const focaveis = menuRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuAberto]);
+
   const dark = !isHome || scrolled;
 
   return (
@@ -95,8 +130,11 @@ export function Header() {
           </nav>
           <button
             type="button"
+            ref={burgerRef}
             onClick={() => setMenuAberto(true)}
             aria-label="Abrir menu"
+            aria-expanded={menuAberto}
+            aria-controls="menu-mobile"
             className="flex flex-col gap-1.5 p-2 md:hidden"
           >
             <span className="block h-px w-6 bg-background" />
@@ -106,16 +144,24 @@ export function Header() {
       </header>
 
       {menuAberto && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-foreground text-background md:hidden">
+        <div
+          id="menu-mobile"
+          ref={menuRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-40 flex flex-col bg-foreground text-background md:hidden"
+        >
           <div className="flex items-center justify-between px-6 py-6">
             <span className="serif text-lg tracking-wide">Carolina Viapiana</span>
             <button
               type="button"
-              onClick={() => setMenuAberto(false)}
+              ref={fecharRef}
+              onClick={fecharMenu}
               aria-label="Fechar menu"
               className="p-2 text-2xl leading-none"
             >
-              ×
+              <span aria-hidden="true">×</span>
             </button>
           </div>
           <nav className="flex flex-1 flex-col justify-center gap-2 px-6">
@@ -127,7 +173,7 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                onClick={() => setMenuAberto(false)}
+                onClick={fecharMenu}
                 className="animate-fade-up border-b border-background/10 py-5"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
