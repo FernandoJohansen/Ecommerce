@@ -134,6 +134,20 @@ ligar o Access.
    - **Variable** `VITE_MERCADO_PAGO_PUBLIC_KEY` — Public Key de produção do
      Mercado Pago. É **opcional**: sem ela o workflow só emite um aviso e
      publica assim mesmo, com a aba Cartão mostrando "método indisponível".
+   - **Variable** `VITE_CF_ANALYTICS_TOKEN` — token do Cloudflare Web Analytics
+     (opcional; ver "Cloudflare Web Analytics (opcional)" abaixo).
+   **Cloudflare Web Analytics (opcional).** Métricas de visitas sem cookies:
+   1. Cloudflare → Web Analytics → Add a site → hostname
+      `viapianastore.paradoxxnoob.workers.dev` (depois, o domínio próprio da
+      Fase 14).
+   2. No snippet de JavaScript, copie só o valor do `token`.
+   3. No GitHub, crie a Variable `VITE_CF_ANALYTICS_TOKEN` com esse valor e
+      republique o frontend.
+   O token é público por definição (vai em todas as páginas) e não tem relação
+   com o secret `CLOUDFLARE_API_TOKEN`. Sem a variável, o deploy só emite um
+   aviso, não carrega o beacon e a CSP continua fechada. Com ela, a CSP libera
+   apenas `static.cloudflareinsights.com` e `cloudflareinsights.com`. As
+   navegações do SPA são contadas automaticamente.
 2. Rodar o workflow. A URL sai como `https://viapianastore.<subdominio>.workers.dev`.
 3. Voltar ao Render e ajustar `ALLOWED_ORIGINS` e `FRONTEND_URL` para essa
    origem (sem barra no final).
