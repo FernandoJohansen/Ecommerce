@@ -10,9 +10,12 @@ import { PagamentoConfirmado } from "@/components/pagamento/comum";
 import { PixView } from "@/components/pagamento/pix-view";
 import { CartaoView } from "@/components/pagamento/cartao-view";
 import { BoletoView } from "@/components/pagamento/boleto-view";
+import { paginaMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/pagamento/$pedidoId")({
   component: PagamentoPage,
+  head: () =>
+    paginaMeta({ titulo: "Pagamento do pedido", caminho: "/pagamento/$pedidoId", noindex: true }),
 });
 
 type Metodos = {
@@ -70,7 +73,7 @@ function PagamentoPage() {
     resumoQuery.error instanceof ApiError && resumoQuery.error.status === 404;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-10">
+    <main id="conteudo" className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="mb-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
@@ -188,6 +191,6 @@ function PagamentoPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

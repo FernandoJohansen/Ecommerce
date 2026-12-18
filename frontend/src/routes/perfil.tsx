@@ -7,9 +7,11 @@ import { Label } from "@/components/ui/label";
 import logo from "@/assets/logo.png";
 import { apiFetch } from "@/lib/api";
 import { isAuthenticated, logout } from "@/lib/auth";
+import { paginaMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/perfil")({
   component: PerfilPage,
+  head: () => paginaMeta({ titulo: "Meu perfil", caminho: "/perfil", noindex: true }),
 });
 
 type Perfil = {
@@ -97,7 +99,7 @@ function PerfilPage() {
   if (!checked) return null;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-10">
+    <main id="conteudo" className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-2xl">
         <div className="mb-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
@@ -262,6 +264,6 @@ function PerfilPage() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

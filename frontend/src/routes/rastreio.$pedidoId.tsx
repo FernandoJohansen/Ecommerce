@@ -11,9 +11,12 @@ import { mensagemPedido } from "@/lib/loja";
 import { formatarPreco } from "@/lib/precos";
 import { statusPedidoLabel } from "@/lib/pedido-status";
 import { headersPagamento } from "@/lib/pagamento-token";
+import { paginaMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/rastreio/$pedidoId")({
   component: RastreioPage,
+  head: () =>
+    paginaMeta({ titulo: "Acompanhar pedido", caminho: "/rastreio/$pedidoId", noindex: true }),
 });
 
 type PedidoItem = {
@@ -107,7 +110,7 @@ function RastreioPage() {
   if (!checked) return null;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-10">
+    <main id="conteudo" className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
@@ -170,7 +173,7 @@ function RastreioPage() {
 
         {pedido && <Rastreio pedido={pedido} />}
       </div>
-    </div>
+    </main>
   );
 }
 
