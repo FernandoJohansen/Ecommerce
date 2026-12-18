@@ -35,3 +35,24 @@ export function supabaseSrcSet(
   const base = url.split("?")[0];
   return widths.map((w) => `${base}?width=${w}&format=webp ${w}w`).join(", ");
 }
+
+/** { 960: "/b.webp", 480: "/a.webp" } → "/a.webp 480w, /b.webp 960w" */
+export function montarSrcSet(variantes: Record<number, string>): string {
+  return Object.entries(variantes)
+    .map(([w, url]) => [Number(w), url] as const)
+    .sort((a, b) => a[0] - b[0])
+    .map(([w, url]) => `${url} ${w}w`)
+    .join(", ");
+}
+
+/**
+ * srcset para uma foto: transformacao do Supabase quando e upload do admin;
+ * senao procura em `mapa` (fotos embutidas); undefined se nenhuma conhecer.
+ */
+export function fotoSrcSet(
+  url: string,
+  mapa: Record<string, string>,
+  larguras?: number[],
+): string | undefined {
+  return supabaseSrcSet(url, larguras) ?? mapa[url] ?? undefined;
+}
