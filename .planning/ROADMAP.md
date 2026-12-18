@@ -222,7 +222,7 @@ Plans:
 
 **Wave 3**
 
-- [ ] 15-07-PLAN.md — Private shop/account/admin routes noindex and landmarks
+- [x] 15-07-PLAN.md — Private shop/account/admin routes noindex and landmarks
 
 **Wave 4**
 
@@ -278,7 +278,7 @@ Plans:
 | 12. Legal & Trust Pages | v1.1 | 9/9 | Complete   | 2026-12-17 |
 | 13. Shipping & Email Activation | v1.1 | 0/TBD | Not started | - |
 | 14. Custom Domain & Auth Cookie | v1.1 | 0/TBD | Not started | - |
-| 15. QA, SEO & Polish | v1.1 | 6/9 | In Progress|  |
+| 15. QA, SEO & Polish | v1.1 | 7/9 | In Progress|  |
 | 16. Operations Readiness | v1.1 | 0/TBD | Not started | - |
 | 17. NF-e Issuance | v2.0 | 0/TBD | Not started | - |
 | 18. Fulfilment Automation | v2.0 | 0/TBD | Not started | - |
