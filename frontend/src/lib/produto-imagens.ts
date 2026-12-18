@@ -14,6 +14,46 @@ import pCarSpray from "@/assets/products/car_spray.jpeg";
 import pCarDiffuser from "@/assets/products/difusor_carro_10ml2.jpeg";
 import pCarDiffuser2 from "@/assets/products/difusor_carro_10ml1.jpeg";
 
+import { fotoSrcSet, montarSrcSet } from "@/lib/utils";
+
+// Variantes 480w/960w geradas por scripts/gerar-variantes-imagens.sh.
+const URLS = import.meta.glob("@/assets/products/*.{jpeg,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+// Largura real de cada original (px), para o navegador poder escolhê-lo em telas grandes.
+const LARGURA_ORIGINAL: Record<string, number> = {
+  difusor_pet: 853,
+  home_spray2: 853,
+  home_spray3: 900,
+  home_spray4: 900,
+  kit_lavabo: 1280,
+  kit_lavabo1: 1280,
+  refil: 1280,
+  kit_lavabo2: 1600,
+};
+
+const SRCSET_EMBUTIDO: Record<string, string> = {};
+for (const [caminho, url] of Object.entries(URLS)) {
+  if (!caminho.endsWith(".jpeg")) continue;
+  const stem = caminho.slice(caminho.lastIndexOf("/") + 1, -".jpeg".length);
+  const v480 = URLS[caminho.replace(`${stem}.jpeg`, `${stem}-480.webp`)];
+  const v960 = URLS[caminho.replace(`${stem}.jpeg`, `${stem}-960.webp`)];
+  if (!v480 || !v960) continue;
+  SRCSET_EMBUTIDO[url] = montarSrcSet({
+    480: v480,
+    960: v960,
+    [LARGURA_ORIGINAL[stem] ?? 1066]: url,
+  });
+}
+
+// srcset para foto embutida ou upload do Supabase; undefined se desconhecida.
+export function srcSetDaFoto(url: string, larguras?: number[]): string | undefined {
+  return fotoSrcSet(url, SRCSET_EMBUTIDO, larguras);
+}
+
 // Chaves = coluna "nome" na tabela produtos. Produtos sem foto
 // (Varetas) ficam de fora. A primeira imagem é a principal.
 export const PRODUTO_IMAGENS: Record<string, string[]> = {
