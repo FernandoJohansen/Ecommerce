@@ -2,6 +2,8 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { cfBeaconScripts } from "./lib/analytics";
+import { montarCsp } from "./lib/csp";
 import { robotsTxt, sitemapXml } from "./lib/seo";
 
 type ServerEntry = {
@@ -20,25 +22,11 @@ const API_ORIGIN = (() => {
   }
 })();
 
-// O que a página realmente carrega: fontes do Google, fotos dos buckets
-// públicos do Supabase, QR PIX em data:, e o Card Payment Brick do Mercado
-// Pago (SDK externo + iframes + XHR nos domínios MP/ML). 'unsafe-inline' em
-// script-src é exigido pelos scripts de hidratação do TanStack Start (sem
-// suporte a nonce); ainda assim a CSP bloqueia qualquer script de origem
-// estranha. Em style-src cobre os atributos style dos componentes.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.mercadopago.com https://*.mlstatic.com https://*.mercadolibre.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: https://*.supabase.co https://*.mercadopago.com https://*.mlstatic.com",
-  `connect-src 'self'${API_ORIGIN ? ` ${API_ORIGIN}` : ""} https://*.mercadopago.com https://*.mercadolibre.com https://*.mlstatic.com`,
-  "frame-src https://*.mercadopago.com https://*.mercadolibre.com",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+const CSP = montarCsp({
+  apiOrigin: API_ORIGIN,
+  analytics:
+    cfBeaconScripts(import.meta.env.VITE_CF_ANALYTICS_TOKEN as string | undefined).length > 0,
+});
 
 const SECURITY_HEADERS: Record<string, string> = {
   "Content-Security-Policy": CSP,
