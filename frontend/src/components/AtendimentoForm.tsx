@@ -3,8 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { apiFetch } from "@/lib/api";
 import { type ProdutoApi } from "@/lib/precos";
-import { imagensDoProduto } from "@/lib/produto-imagens";
-import { supabaseSrcSet } from "@/lib/utils";
+import { imagensDoProduto, srcSetDaFoto } from "@/lib/produto-imagens";
 import { CompraProduto, type Aroma } from "@/components/CompraProduto";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -66,9 +65,7 @@ export function AtendimentoForm() {
     <div className="grid gap-0 md:grid-cols-[1fr_1px_1fr]">
       {/* Product selector */}
       <div className="pr-0 md:pr-12">
-        <span className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
-          Produto
-        </span>
+        <span className="text-xs uppercase tracking-[0.4em] text-muted-foreground">Produto</span>
         <RadioGroup
           value={effectiveProdutoId}
           onValueChange={handleProdutoChange}
@@ -88,7 +85,7 @@ export function AtendimentoForm() {
               >
                 <span className="serif text-xl transition-colors duration-300">{p.nome}</span>
                 <span
-                  className={`text-[10px] uppercase tracking-widest transition-colors duration-300 ${
+                  className={`text-xs uppercase tracking-widest transition-colors duration-300 ${
                     ativo ? "text-background/60" : "text-muted-foreground"
                   }`}
                 >
@@ -112,7 +109,7 @@ export function AtendimentoForm() {
               <img
                 key={fotoAtual}
                 src={fotoAtual}
-                srcSet={supabaseSrcSet(fotoAtual)}
+                srcSet={srcSetDaFoto(fotoAtual)}
                 sizes="(max-width: 640px) 100vw, 500px"
                 alt={effectiveProduto.nome}
                 width={800}
@@ -137,7 +134,7 @@ export function AtendimentoForm() {
                   >
                     <img
                       src={foto}
-                      srcSet={supabaseSrcSet(foto, [96, 192])}
+                      srcSet={srcSetDaFoto(foto, [96, 192])}
                       sizes="96px"
                       alt=""
                       width={96}

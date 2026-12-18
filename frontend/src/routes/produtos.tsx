@@ -3,24 +3,22 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { formatarPreco, menorPreco, type ProdutoApi } from "@/lib/precos";
-import { imagensDoProduto } from "@/lib/produto-imagens";
-import { normalizarBusca, slugify, supabaseSrcSet } from "@/lib/utils";
+import { imagensDoProduto, srcSetDaFoto } from "@/lib/produto-imagens";
+import { normalizarBusca, slugify } from "@/lib/utils";
+import { paginaMeta } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "@/components/Header";
 
 export const Route = createFileRoute("/produtos")({
   component: ProdutosPage,
-  head: () => ({
-    meta: [
-      { title: "Produtos — Carolina Viapiana" },
-      {
-        name: "description",
-        content:
-          "Toda a linha de difusores, home sprays, kits lavabo e refis. Aromas exclusivos criados artesanalmente em Ponta Grossa-PR.",
-      },
-    ],
-  }),
+  head: () =>
+    paginaMeta({
+      titulo: "Produtos",
+      descricao:
+        "Toda a linha de difusores, home sprays, kits lavabo e refis. Aromas exclusivos criados artesanalmente em Ponta Grossa-PR.",
+      caminho: "/produtos",
+    }),
 });
 
 type Categoria = { nome: string; total_produtos: number };
@@ -46,9 +44,9 @@ function ProdutosPage() {
   );
 
   return (
-    <main>
+    <>
       <Header />
-      <div className="pt-24">
+      <main id="conteudo" className="pt-24">
         <section className="bg-background py-20">
           <div className="mx-auto max-w-7xl px-6 md:px-12">
             <Reveal className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -142,7 +140,7 @@ function ProdutosPage() {
                               {fotos[0] ? (
                                 <img
                                   src={fotos[0]}
-                                  srcSet={supabaseSrcSet(fotos[0])}
+                                  srcSet={srcSetDaFoto(fotos[0])}
                                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                                   alt={p.nome}
                                   width={800}
@@ -160,7 +158,7 @@ function ProdutosPage() {
                               {fotos[1] && (
                                 <img
                                   src={fotos[1]}
-                                  srcSet={supabaseSrcSet(fotos[1])}
+                                  srcSet={srcSetDaFoto(fotos[1])}
                                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                                   alt=""
                                   width={800}
@@ -174,7 +172,7 @@ function ProdutosPage() {
                           </Link>
                           <div className="flex flex-1 flex-col pt-6">
                             {p.tag && (
-                              <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                              <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
                                 {p.tag}
                               </span>
                             )}
@@ -193,7 +191,7 @@ function ProdutosPage() {
                             <Link
                               to="/produto/$slug"
                               params={{ slug: slugify(p.nome) }}
-                              className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground transition-all duration-300 group-hover:text-foreground"
+                              className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-muted-foreground transition-all duration-300 group-hover:text-foreground"
                             >
                               Ver produto
                               <span className="h-px w-6 bg-current transition-all duration-300 group-hover:w-10" />
@@ -208,7 +206,7 @@ function ProdutosPage() {
             )}
           </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
