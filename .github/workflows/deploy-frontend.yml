@@ -96,6 +96,13 @@ jobs:
         run: |
           echo "::warning::Variável de repositório VITE_MERCADO_PAGO_PUBLIC_KEY não configurada (Settings > Secrets and variables > Actions > Variables); publicando sem ela: a aba Cartão mostra 'método indisponível'."
 
+      # Analytics é opcional: sem o token o deploy segue, sem beacon e com a
+      # CSP fechada. Só avisa (notice), nunca falha.
+      - name: Notice if VITE_CF_ANALYTICS_TOKEN is missing
+        if: ${{ vars.VITE_CF_ANALYTICS_TOKEN == '' }}
+        run: |
+          echo "::notice::Variável de repositório VITE_CF_ANALYTICS_TOKEN não configurada; publicando sem o Cloudflare Web Analytics."
+
       # Opt-in (D-02): ative com `gh variable set LOJA_DADOS_OBRIGATORIOS --body true`
       # no lançamento. Enquanto Carolina não enviar os dados, o site privado
       # continua sendo publicado.
@@ -139,6 +146,9 @@ jobs:
           # Origem pública do site (og:image absoluta). Na Fase 14, defina a
           # variável de repositório VITE_SITE_URL com o domínio próprio.
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://viapianastore.paradoxxnoob.workers.dev' }}
+          # Token público do Cloudflare Web Analytics (não é segredo). Vazio
+          # desliga o beacon e mantém a CSP fechada.
+          VITE_CF_ANALYTICS_TOKEN: ${{ vars.VITE_CF_ANALYTICS_TOKEN }}
         run: bun run build
 
       - name: Deploy to Cloudflare Workers
