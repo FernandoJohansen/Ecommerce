@@ -6,17 +6,14 @@ export const PLACEHOLDER = "TODO_CAROLINA";
 
 export const LOJA = {
   nomeFantasia: "Carolina Viapiana",
-  // TODO_CAROLINA: razão social (ou nome completo se MEI/pessoa física).
-  razaoSocial: PLACEHOLDER,
-  // TODO_CAROLINA: CNPJ ou CPF como deve ser exibido.
-  documento: PLACEHOLDER,
-  // TODO_CAROLINA: e-mail de contato/atendimento.
-  email: PLACEHOLDER,
-  // TODO_CAROLINA: telefone em formato de exibição, ex.: (42) 99999-9999.
-  telefone: PLACEHOLDER,
-  // TODO_CAROLINA: WhatsApp no formato 55 + DDD + número (somente dígitos).
+  // MEI: a razão social no CNPJ inclui o CPF; exibimos só o nome.
+  razaoSocial: "Carolina Viapiana Johansen",
+  documento: "44.809.585/0001-60",
+  email: "carolina.viajohansen@hotmail.com",
+  telefone: "(42) 98891-4624",
+  // WhatsApp no formato 55 + DDD + número (somente dígitos).
   // Ver docs/DEPLOY.md "Lançamento: dados da loja e revisão jurídica".
-  whatsapp: PLACEHOLDER,
+  whatsapp: "5542988914624",
   instagram: "carolinaviapiana",
   endereco: {
     logradouro: "Bonifácio Vilela, 1633",
