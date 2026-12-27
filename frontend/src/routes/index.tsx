@@ -91,18 +91,20 @@ function Index() {
               Perfumando ambientes, Criando memórias.
             </span>
             <h1 className="serif text-5xl leading-[1.05] md:text-7xl lg:text-8xl">
-              A assinatura
+              A essência
               <br />
-              olfativa da
+              do seu ambiente
               <br />
-              <em className="font-light italic">sua casa.</em>
+              começa <br className="md:hidden" />
+              <em className="font-light italic">pelo aroma.</em>
             </h1>
             <p
               className="animate-fade-up mt-8 max-w-md text-base font-light text-background/80"
               style={{ animationDelay: "450ms" }}
             >
-              Difusores, home sprays e refis criados artesanalmente em Ponta Grossa-PR. Aromas que
-              transformam o ar e contam histórias.
+              Difusores de varetas, home sprays, essências concentradas e refis desenvolvidos com
+              cuidado em cada detalhe. Fragrâncias que despertam sensações, acolhem e transformam
+              ambientes em experiências únicas.
             </p>
             <div
               className="animate-fade-up mt-10 flex flex-wrap gap-4"
