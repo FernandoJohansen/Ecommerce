@@ -88,7 +88,7 @@ function Index() {
               className="animate-fade-up mb-6 text-xs uppercase tracking-[0.4em] text-background/70"
               style={{ animationDelay: "100ms" }}
             >
-              Perfumando ambientes desde sempre
+              Perfumando ambientes, Criando memórias.
             </span>
             <h1 className="serif text-5xl leading-[1.05] md:text-7xl lg:text-8xl">
               A assinatura
