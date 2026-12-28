@@ -46,11 +46,20 @@ function TermosPage() {
       </p>
 
       <h2>4. Entrega</h2>
-      <p>
-        O frete é de R$ 22,00 para todo o Brasil e grátis para pedidos a partir de R$ 300,00 em
-        produtos. A postagem é feita nos Correios em até 2 dias úteis após a confirmação do
-        pagamento. A partir da postagem, vale o prazo de entrega dos Correios para o seu CEP.
-      </p>
+      <p>O frete é grátis para pedidos a partir de R$ 300,00 em produtos. Abaixo desse valor:</p>
+      <ul>
+        <li>
+          Ponta Grossa/PR, área urbana (CEP 84000-000 a 84099-999): R$ 15,00, com entrega em até 48
+          horas após a confirmação do pagamento. As entregas são feitas de segunda a sábado (sábado
+          até as 17h), e o domingo não conta no prazo;
+        </li>
+        <li>
+          Demais localidades do Brasil: R$ 22,00, com postagem nos Correios em até 2 dias úteis após
+          a confirmação do pagamento. A partir da postagem, vale o prazo de entrega dos Correios
+          para o seu CEP.
+        </li>
+      </ul>
+      <p>O prazo de cada região é o mesmo quando o frete é grátis.</p>
 
       <h2>5. Conta e cadastro</h2>
       <p>

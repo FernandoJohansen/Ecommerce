@@ -7,7 +7,7 @@ const ATUAL = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https://*.supabase.co https://*.mercadopago.com https://*.mlstatic.com",
-  "connect-src 'self' https://*.mercadopago.com https://*.mercadolibre.com https://*.mlstatic.com",
+  "connect-src 'self' https://viacep.com.br https://*.mercadopago.com https://*.mercadolibre.com https://*.mlstatic.com",
   "frame-src https://*.mercadopago.com https://*.mercadolibre.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -16,7 +16,7 @@ const ATUAL = [
 ].join("; ");
 
 describe("montarCsp", () => {
-  test("sem API e sem analytics é igual à CSP anterior", () => {
+  test("sem API e sem analytics é a CSP base", () => {
     expect(montarCsp({ apiOrigin: null, analytics: false })).toBe(ATUAL);
   });
 
