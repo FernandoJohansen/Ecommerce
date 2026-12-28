@@ -22,8 +22,9 @@ export function Footer() {
               <span className="serif text-xl">Carolina Viapiana</span>
             </div>
             <p className="mt-5 max-w-sm text-sm font-light text-background/70">
-              Difusores, home sprays e refis artesanais. Aromas exclusivos que transformam ambientes
-              e ficam na memória.
+              Difusores de varetas, home sprays, essências concentradas e refis desenvolvidos com
+              cuidado em cada detalhe. Fragrâncias que despertam sensações, acolhem e transformam
+              ambientes em experiências únicas.
             </p>
           </div>
           <div>
