@@ -196,7 +196,9 @@ function ProdutoPage() {
                     </p>
                   )}
                   {produto.descricao && (
-                    <p className="mt-5 text-muted-foreground">{produto.descricao}</p>
+                    <p className="mt-5 whitespace-pre-line text-muted-foreground">
+                      {produto.descricao}
+                    </p>
                   )}
                   {produto.estoque === 0 && (
                     <p className="mt-4 text-xs uppercase tracking-[0.2em] text-destructive">
