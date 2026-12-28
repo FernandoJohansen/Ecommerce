@@ -87,6 +87,12 @@ type Usuario = {
   created_at: string | null;
 };
 
+type ResumoVisitas = {
+  // do dia mais recente (hoje) para o mais antigo, sem buracos
+  por_dia: { dia: string; visitas: number; paginas: number }[];
+  por_pagina: { caminho: string; paginas: number }[];
+};
+
 type EventoAuditoria = {
   id: string;
   user_email: string | null;
@@ -284,7 +290,9 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const [checked, setChecked] = useState(false);
   const [filtro, setFiltro] = useState<"todos" | StatusKey>("todos");
-  const [aba, setAba] = useState<"pedidos" | "produtos" | "usuarios" | "auditoria">("pedidos");
+  const [aba, setAba] = useState<"pedidos" | "produtos" | "visitas" | "usuarios" | "auditoria">(
+    "pedidos",
+  );
   const [editando, setEditando] = useState<Produto | "novo" | null>(null);
   const [fotosDeId, setFotosDeId] = useState<string | null>(null);
   const admin = checked && isAdmin();
@@ -435,7 +443,7 @@ function AdminPage() {
     filtro === "todos" ? pedidos : pedidos.filter((p) => p.status === filtro);
 
   const tabs = admin
-    ? (["pedidos", "produtos", "usuarios", "auditoria"] as const)
+    ? (["pedidos", "produtos", "visitas", "usuarios", "auditoria"] as const)
     : (["pedidos", "produtos"] as const);
 
   return (
@@ -506,6 +514,7 @@ function AdminPage() {
                         {
                           pedidos: "Pedidos",
                           produtos: "Produtos",
+                          visitas: "Visitas",
                           usuarios: "Usuários",
                           auditoria: "Auditoria",
                         } as Record<string, string>
@@ -954,6 +963,8 @@ function AdminPage() {
           )}
 
           {/* ── AUDITORIA ── */}
+          {aba === "visitas" && admin && <VisitasTab />}
+
           {aba === "auditoria" && admin && <AuditoriaTab />}
         </div>
       </div>
@@ -987,6 +998,108 @@ function MxTableSkeleton({ cols, rows }: { cols: number; rows: number }) {
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+// ─── visitas tab ──────────────────────────────────────────────────────────────
+
+function VisitasTab() {
+  const mx = useMx();
+  const {
+    data: resumo,
+    isLoading,
+    error,
+  } = useQuery<ResumoVisitas>({
+    queryKey: ["visitas"],
+    queryFn: () => apiFetch("/admin/visitas?dias=30"),
+    refetchInterval: 60_000,
+  });
+
+  if (isLoading) return <MxTableSkeleton cols={3} rows={8} />;
+  if (error != null || !resumo)
+    return <p className="text-[11px] text-red-500">Erro ao carregar visitas.</p>;
+
+  const somar = (dias: ResumoVisitas["por_dia"]) =>
+    dias.reduce((t, d) => ({ visitas: t.visitas + d.visitas, paginas: t.paginas + d.paginas }), {
+      visitas: 0,
+      paginas: 0,
+    });
+  const cards = [
+    { label: "Hoje", ...somar(resumo.por_dia.slice(0, 1)) },
+    { label: "Ontem", ...somar(resumo.por_dia.slice(1, 2)) },
+    { label: "Últimos 7 dias", ...somar(resumo.por_dia.slice(0, 7)) },
+    { label: "Últimos 30 dias", ...somar(resumo.por_dia) },
+  ];
+
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {cards.map((c) => (
+          <div key={c.label} className={`border p-4 ${mx.border}`}>
+            <p className={mx.label}>{c.label}</p>
+            <p className="mt-2 text-3xl font-bold">{c.visitas}</p>
+            <p className={`mt-1 text-[11px] ${mx.muted}`}>
+              {c.visitas === 1 ? "visita" : "visitas"} · {c.paginas}{" "}
+              {c.paginas === 1 ? "página vista" : "páginas vistas"}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid items-start gap-8 md:grid-cols-2">
+        <div className={`overflow-x-auto border ${mx.border}`}>
+          <table className="w-full border-collapse">
+            <thead>
+              <tr>
+                <th className={mx.th + " text-left"}>Dia</th>
+                <th className={mx.th + " text-right"}>Visitas</th>
+                <th className={mx.th + " text-right"}>Páginas</th>
+              </tr>
+            </thead>
+            <tbody>
+              {resumo.por_dia.map((d) => (
+                <tr key={d.dia} className={mx.row}>
+                  <td className={mx.td}>{d.dia.split("-").reverse().join("/")}</td>
+                  <td className={mx.td + " text-right tabular-nums"}>{d.visitas}</td>
+                  <td className={mx.td + " text-right tabular-nums"}>{d.paginas}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className={`overflow-x-auto border ${mx.border}`}>
+          <table className="w-full border-collapse">
+            <thead>
+              <tr>
+                <th className={mx.th + " text-left"}>Página (30 dias)</th>
+                <th className={mx.th + " text-right"}>Vezes vista</th>
+              </tr>
+            </thead>
+            <tbody>
+              {resumo.por_pagina.length === 0 && (
+                <tr>
+                  <td colSpan={2} className={mx.td}>
+                    Nenhuma visita registrada ainda.
+                  </td>
+                </tr>
+              )}
+              {resumo.por_pagina.map((p) => (
+                <tr key={p.caminho} className={mx.row}>
+                  <td className={mx.td}>{p.caminho === "/" ? "Página inicial" : p.caminho}</td>
+                  <td className={mx.td + " text-right tabular-nums"}>{p.paginas}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p className={`text-[11px] ${mx.muted}`}>
+        Visita é cada chegada ao site; a mesma pessoa pode contar mais de uma vez. Não entram robôs
+        nem navegadores onde alguém da equipe já fez login.
+      </p>
     </div>
   );
 }

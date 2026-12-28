@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -12,6 +13,7 @@ import {
 import { Footer } from "@/components/Footer";
 import { cfBeaconScripts } from "@/lib/analytics";
 import { SITE_URL } from "@/lib/seo";
+import { contarPagina } from "@/lib/visitas";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -146,6 +148,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => contarPagina(pathname), [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

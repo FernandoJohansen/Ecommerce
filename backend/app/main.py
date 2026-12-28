@@ -20,6 +20,7 @@ from app.api.v1 import (
     politicas,
     products,
     users,
+    visitas,
 )
 from app.core.bodylimit import BodySizeLimitMiddleware
 from app.core.config import (
@@ -281,6 +282,7 @@ api_router.include_router(users.router)
 api_router.include_router(frete.router)
 api_router.include_router(audit.router)
 api_router.include_router(politicas.router)
+api_router.include_router(visitas.router)
 
 app.include_router(api_router)
 
