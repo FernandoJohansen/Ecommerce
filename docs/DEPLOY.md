@@ -9,8 +9,7 @@ acesso aos painéis. Os hosts são **Render** (backend) e **Cloudflare Workers**
 
 Princípio de segurança do código: **tudo degrada de forma limpa**. Sem
 credenciais do Mercado Pago o site funciona com pedido combinado pelo
-WhatsApp; sem token do Melhor Envio o checkout segue sem frete. Dá para ir ao
-ar na Fase 1–2 e ativar pagamentos/frete depois, sem novo deploy do frontend.
+WhatsApp. Dá para ir ao ar na Fase 1–2 e ativar pagamentos depois.
 
 Notas operacionais:
 
@@ -53,7 +52,7 @@ Mercado Pago).
    | `RATE_LIMIT_TRUSTED_PROXY_HOPS` | `3` (validado em 2026-10-11 com o teste de XFF abaixo; 1 e 2 não funcionam) | fixo |
    | `PORT` | `8000` (o Dockerfile escuta em 8000; o padrão do Render é 10000) | fixo |
 
-   Deixar **sem definir** no Render por enquanto: Mercado Pago, Melhor Envio,
+   Deixar **sem definir** no Render por enquanto: Mercado Pago,
    Brevo, `SUPABASE_DB_URL` e `ENABLE_API_DOCS`.
 
 5. Deploy e teste: `curl https://SEU-BACKEND/` → `{"status":"ok"}` e
@@ -272,15 +271,17 @@ expira em 1h (`PEDIDO_EXPIRA_HORAS=1`) com devolução de estoque. PIX vigente
 até aquele pagamento caducar; pagamento aprovado nunca expira o pedido (vira
 `pago`).
 
-## Fase 4 — Frete (Melhor Envio)
+## Fase 4 — Frete fixo (Correios, envio manual)
 
-Detalhes: `PENDENCIAS.txt` → Sprint 7. Resumo:
+Desde 2026-12-27 não há integração de frete: o valor é R$ 22,00 para
+todo o Brasil (inclusive Ponta Grossa) e grátis a partir de R$ 300,00 em
+produtos. A Carolina posta nos Correios em até 2 dias úteis e informa o código
+de rastreio no admin.
 
-1. Gerar token (escopo shipping-calculate) na conta Melhor Envio da Carolina.
-2. `MELHOR_ENVIO_TOKEN`, `MELHOR_ENVIO_CONTATO` (e-mail técnico),
-   `FRETE_CEP_ORIGEM` (CEP de despacho em Ponta Grossa, só dígitos).
-3. Validar cotação no checkout com CEP de outra cidade; pedido ≥ R$ 300 deve
-   mostrar a opção mais barata "Grátis".
+- Para mudar os valores: `FRETE_FIXO_CENTAVOS` e
+  `FRETE_GRATIS_MINIMO_CENTAVOS` no Render (opcionais). Atualize também a seção "Entrega" de `/termos`.
+- **Com o Mercado Pago ativo, a loja aceita pedidos**: não há mais trava de
+  frete.
 
 ## Fase 5 — Domínio, DNS e SSL
 

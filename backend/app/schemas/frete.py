@@ -21,6 +21,7 @@ class FreteOpcao(BaseModel):
     transportadora: str
     valor_centavos: int
     prazo_dias: int | None = None
+    prazo_descricao: str | None = None
     frete_gratis: bool = False
 
 

@@ -240,6 +240,9 @@ Sprint 6b — Cartão de crédito + Boleto via Mercado Pago
          for exigida (fluxo "Qualidade da integração").
 
 Sprint 7 — Shipping (adiantado de agosto)
+  [!] SUBSTITUÍDO em 27/12/2026: Melhor Envio removido. Frete fixo:
+      R$ 22 para todo o Brasil, grátis a partir de R$ 300, envio manual pelos
+      Correios. O que segue sobre Melhor Envio é só histórico.
   [x] Implementação completa — 15/07/2026:
       - Integração Melhor Envio: cliente da API de cotação
         (backend/app/services/melhorenvio_client.py, Bearer token + User-Agent

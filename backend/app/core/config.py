@@ -43,22 +43,10 @@ WEBHOOK_REQUIRE_SIGNATURE: bool = os.getenv("WEBHOOK_REQUIRE_SIGNATURE", "true")
     "on",
 )
 
-# Melhor Envio (cálculo de frete). Sem token, POST /api/frete/cotacao e a
-# criação de pedidos respondem 503 (o WhatsApp é só para dúvidas).
-MELHOR_ENVIO_BASE_URL: str = os.getenv("MELHOR_ENVIO_BASE_URL", "https://melhorenvio.com.br")
-MELHOR_ENVIO_TOKEN: str = os.getenv("MELHOR_ENVIO_TOKEN", "")
-# E-mail de contato técnico exigido pelo Melhor Envio no header User-Agent
-MELHOR_ENVIO_CONTATO: str = os.getenv("MELHOR_ENVIO_CONTATO", "")
-# CEP de onde os pedidos são despachados (só dígitos) — Ponta Grossa-PR
-FRETE_CEP_ORIGEM: str = os.getenv("FRETE_CEP_ORIGEM", "")
-# Pedidos com subtotal de itens a partir deste valor ganham a opção mais
-# barata de frete de graça (R$ 300,00)
+# Frete fixo para todo o Brasil (R$ 22,00), postado manualmente nos Correios
+FRETE_FIXO_CENTAVOS: int = int(os.getenv("FRETE_FIXO_CENTAVOS", "2200"))
+# Pedidos com subtotal de itens a partir deste valor têm frete grátis (R$ 300,00)
 FRETE_GRATIS_MINIMO_CENTAVOS: int = int(os.getenv("FRETE_GRATIS_MINIMO_CENTAVOS", "30000"))
-# Caixa padrão usada na cotação (cm); o peso vem dos itens do pedido
-FRETE_PACOTE_ALTURA_CM: int = int(os.getenv("FRETE_PACOTE_ALTURA_CM", "15"))
-FRETE_PACOTE_LARGURA_CM: int = int(os.getenv("FRETE_PACOTE_LARGURA_CM", "20"))
-FRETE_PACOTE_COMPRIMENTO_CM: int = int(os.getenv("FRETE_PACOTE_COMPRIMENTO_CM", "20"))
-MELHOR_ENVIO_ENABLED: bool = bool(MELHOR_ENVIO_TOKEN and FRETE_CEP_ORIGEM)
 # Pedido 'novo' sem pagamento aprovado é cancelado (com estoque devolvido)
 # depois deste prazo. A varredura só roda com alguma integração de pagamento
 # ativa — sem PSP, os pedidos são negociados manualmente e não expiram.

@@ -61,7 +61,7 @@ function PrivacidadePage() {
       <ul>
         <li>Supabase: banco de dados e autenticação;</li>
         <li>Mercado Pago: processamento de pagamentos;</li>
-        <li>Melhor Envio: cotação de frete e etiquetas de envio;</li>
+        <li>Correios: entrega dos pedidos (nome, endereço e telefone);</li>
         <li>Brevo: envio de e-mails;</li>
         <li>
           Cloudflare e Render: hospedagem do site e da aplicação, e estatísticas de visitas sem

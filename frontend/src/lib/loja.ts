@@ -26,8 +26,8 @@ export const LOJA = {
 // Versão das políticas. O backend (POLITICAS_VERSOES_ACEITAS em
 // backend/app/core/politicas.py) deve conter o mesmo valor; ao alterar,
 // adicione o novo valor lá primeiro (D-06, D-09).
-export const POLITICAS_VERSAO = "2026-12-17";
-export const POLITICAS_ATUALIZADA_EM = "17/12/2026";
+export const POLITICAS_VERSAO = "2026-12-27";
+export const POLITICAS_ATUALIZADA_EM = "27/12/2026";
 
 const WA_BASE = "https://wa.me/";
 

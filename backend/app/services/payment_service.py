@@ -7,7 +7,6 @@ import segno
 from fastapi import HTTPException
 
 from app.core.config import (
-    MELHOR_ENVIO_ENABLED,
     MERCADO_PAGO_ENABLED,
     MERCADO_PAGO_MAX_PARCELAS,
     MERCADO_PAGO_WEBHOOK_URL,
@@ -233,10 +232,9 @@ MENSAGEM_COMPRAS_INDISPONIVEIS = "As compras online estão indisponíveis no mom
 
 
 def exigir_compras_online() -> None:
-    """Recusa criar pedido sem pagamento online ou sem cálculo de frete
-    (D-10 da Fase 10): sem eles o pagamento ou a entrega teriam de ser
-    combinados pelo WhatsApp, que é só para dúvidas."""
-    if not (MERCADO_PAGO_ENABLED and MELHOR_ENVIO_ENABLED):
+    """Recusa criar pedido sem pagamento online (D-10 da Fase 10): sem ele o
+    pagamento teria de ser combinado pelo WhatsApp, que é só para dúvidas."""
+    if not MERCADO_PAGO_ENABLED:
         raise HTTPException(status_code=503, detail=MENSAGEM_COMPRAS_INDISPONIVEIS)
 
 

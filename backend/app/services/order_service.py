@@ -2,7 +2,6 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException
 
-from app.core.config import MELHOR_ENVIO_ENABLED
 from app.core.lgpd import mascarar_documento
 from app.core.payment_token import token_pagamento_valido
 from app.core.roles import ROLE_STAFF, role_at_least
@@ -105,19 +104,14 @@ def criar_pedido(
             }
         )
 
-    # Frete: recotado no servidor (falha aqui aborta antes de mexer no
-    # estoque). Com a integração desligada a API nem chega aqui
-    # (exigir_compras_online responde 503).
-    frete_centavos = 0
-    frete_servico = None
-    frete_prazo_dias = None
-    if MELHOR_ENVIO_ENABLED:
-        if frete_servico_id is None:
-            raise HTTPException(status_code=422, detail="Escolha uma opção de frete")
-        opcao = frete_do_pedido(endereco["cep"], itens, frete_servico_id)
-        frete_centavos = opcao["valor_centavos"]
-        frete_servico = f"{opcao['nome']} — {opcao['transportadora']}"
-        frete_prazo_dias = opcao["prazo_dias"]
+    # Frete: recalculado no servidor (falha aqui aborta antes de mexer no
+    # estoque).
+    if frete_servico_id is None:
+        raise HTTPException(status_code=422, detail="Escolha uma opção de frete")
+    opcao = frete_do_pedido(endereco["cep"], itens, frete_servico_id)
+    frete_centavos = opcao["valor_centavos"]
+    frete_servico = f"{opcao['nome']} — {opcao['transportadora']}"
+    frete_prazo_dias = opcao["prazo_dias"]
     total += frete_centavos
 
     # Atomically reserve stock for all items in a single DB transaction;

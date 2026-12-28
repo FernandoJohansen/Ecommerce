@@ -253,10 +253,10 @@ function mock(metodo: string, caminho: string): Resposta | null {
         opcoes: [
           {
             servico_id: 1,
-            nome: "PAC",
+            nome: "Envio",
             transportadora: "Correios",
-            valor_centavos: 4000,
-            prazo_dias: 7,
+            valor_centavos: 2200,
+            prazo_dias: null,
             frete_gratis: false,
           },
         ],

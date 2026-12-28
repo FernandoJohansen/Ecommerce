@@ -47,8 +47,9 @@ function TermosPage() {
 
       <h2>4. Entrega</h2>
       <p>
-        O frete é calculado no checkout. Os prazos de entrega são estimativas informadas pela
-        transportadora e contados a partir da confirmação do pagamento.
+        O frete é de R$ 22,00 para todo o Brasil e grátis para pedidos a partir de R$ 300,00 em
+        produtos. A postagem é feita nos Correios em até 2 dias úteis após a confirmação do
+        pagamento. A partir da postagem, vale o prazo de entrega dos Correios para o seu CEP.
       </p>
 
       <h2>5. Conta e cadastro</h2>

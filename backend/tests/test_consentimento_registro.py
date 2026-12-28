@@ -46,6 +46,8 @@ ITEM = {
     "quantidade": 1,
 }
 
+FRETE = {"nome": "Envio", "transportadora": "Correios", "valor_centavos": 2200, "prazo_dias": None}
+
 
 class TestRegistroPedido:
     def _criar(self, **kwargs):
@@ -61,7 +63,7 @@ class TestRegistroPedido:
             patch(_OS + "mapa_produtos", return_value={}),
             patch(_OS + "list_aromas", return_value=[{"nome": "Lavanda"}]),
             patch(_OS + "preco_unitario", return_value=5000),
-            patch(_OS + "MELHOR_ENVIO_ENABLED", False),
+            patch(_OS + "frete_do_pedido", return_value=FRETE),
             patch(_OS + "reservar_estoque_pedido"),
             patch(_OS + "insert_pedido", side_effect=fake_insert),
             patch(_OS + "insert_pedido_itens", side_effect=lambda itens: itens),
@@ -74,6 +76,7 @@ class TestRegistroPedido:
                 cpf_cnpj="52998224725",
                 endereco=ENDERECO,
                 observacoes=None,
+                frete_servico_id=1,
                 **kwargs,
             )
         return captured
@@ -91,6 +94,12 @@ class TestRegistroPedido:
         payload = self._criar()
         assert payload["politicas_versao"] is None
         assert payload["politicas_aceitas_em"] is None
+
+    def test_soma_frete_ao_total(self):
+        payload = self._criar()
+        assert payload["frete_centavos"] == 2200
+        assert payload["frete_servico"] == "Envio — Correios"
+        assert payload["total_centavos"] == 5000 + 2200
 
     def test_create_pedido_encaminha_versao(self):
         from app.services.order_service import create_pedido

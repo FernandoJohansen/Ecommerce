@@ -86,6 +86,7 @@ type FreteOpcao = {
   transportadora: string;
   valor_centavos: number;
   prazo_dias: number | null;
+  prazo_descricao?: string | null;
   frete_gratis: boolean;
 };
 
@@ -268,9 +269,9 @@ function CheckoutPage() {
     };
   }, [cepDigitos]);
 
-  // Cotação de frete: dispara quando o CEP fica completo e os itens têm
-  // preço. 503 = integração desligada → o backend recusa o pedido, então o
-  // checkout bloqueia (a entrega nunca é combinada pelo WhatsApp, D-10).
+  // Frete: dispara quando o CEP fica completo e os itens têm preço. O valor
+  // (fixo, ou grátis acima do mínimo) vem sempre do backend. 503 = backend
+  // indisponível → o checkout bloqueia.
   const itensFrete = itens.map((item) => ({
     produto_nome: item.produto_nome,
     tamanho: item.tamanho,
@@ -640,6 +641,11 @@ function CheckoutPage() {
                           </span>
                         </button>
                       ))}
+                      {freteSelecionado?.prazo_descricao && (
+                        <p className="text-xs text-muted-foreground">
+                          {freteSelecionado.prazo_descricao}
+                        </p>
+                      )}
                       {cotacao.data &&
                         total < cotacao.data.frete_gratis_minimo_centavos &&
                         !carregandoPrecos &&

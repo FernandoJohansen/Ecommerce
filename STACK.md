@@ -61,5 +61,5 @@ arquivos SQL versionados no repositório.
 
 - **Mercado Pago** — pagamentos PIX, cartão e boleto (implementado; o
   Sicredi PIX foi substituído em 13/09/2026).
-- **Melhor Envio** — frete (Sprint 7).
+- **Frete** — valor fixo, envio manual pelos Correios (sem integração).
 - **eNotas ou Nuvem Fiscal** — emissão de NFe (Sprint 8).
