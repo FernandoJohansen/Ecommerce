@@ -63,7 +63,7 @@ function SobrePage() {
                   </div>
                 </div>
                 <div className="border-t border-background/20 pt-4">
-                  <div className="serif text-4xl">30+</div>
+                  <div className="serif text-4xl">+10</div>
                   <div className="mt-1 text-xs uppercase tracking-widest text-background/60">
                     Aromas
                   </div>
