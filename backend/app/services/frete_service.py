@@ -1,29 +1,44 @@
 """Frete fixo + regra de frete grátis.
 
-Valor único para todo o Brasil, postado manualmente pelos Correios. Sai de
-graça quando o subtotal dos itens atinge FRETE_GRATIS_MINIMO_CENTAVOS.
+Ponta Grossa (área urbana) tem entrega local, com valor e prazo próprios; o
+resto do Brasil é postado manualmente pelos Correios por um valor único. Os
+dois saem de graça quando o subtotal dos itens atinge
+FRETE_GRATIS_MINIMO_CENTAVOS.
 """
 
 import re
 
 from fastapi import HTTPException
 
-from app.core.config import FRETE_FIXO_CENTAVOS, FRETE_GRATIS_MINIMO_CENTAVOS
+from app.core.config import (
+    FRETE_FIXO_CENTAVOS,
+    FRETE_GRATIS_MINIMO_CENTAVOS,
+    FRETE_LOCAL_CENTAVOS,
+)
 from app.services.product_service import mapa_produtos, preco_unitario
 
 SERVICO_CORREIOS_ID = 1
+SERVICO_LOCAL_ID = 2
 
 
-def _validar_cep(cep: str) -> None:
-    if len(re.sub(r"\D", "", cep)) != 8:
+def _so_digitos_cep(cep: str) -> str:
+    digitos = re.sub(r"\D", "", cep)
+    if len(digitos) != 8:
         raise HTTPException(status_code=422, detail="CEP deve ter 8 dígitos")
+    return digitos
+
+
+def _entrega_local(cep: str) -> bool:
+    """Área urbana de Ponta Grossa: 84000-000 a 84099-999. Os distritos rurais
+    (84105, 84110, 84115 e 84120) ficam fora e vão pelos Correios."""
+    return cep.startswith("840")
 
 
 def cotar_frete(cep_destino: str, itens: list[dict]) -> dict:
     """Frete para uma lista de itens {produto_nome, tamanho, refil,
     quantidade}. O subtotal que decide o frete grátis é calculado no servidor
     com os preços do catálogo."""
-    _validar_cep(cep_destino)
+    local = _entrega_local(_so_digitos_cep(cep_destino))
     produtos = mapa_produtos()
     subtotal = sum(
         preco_unitario(produtos, item["produto_nome"], item["tamanho"], item["refil"])
@@ -31,21 +46,34 @@ def cotar_frete(cep_destino: str, itens: list[dict]) -> dict:
         for item in itens
     )
     gratis = subtotal >= FRETE_GRATIS_MINIMO_CENTAVOS
-    opcao = {
-        "servico_id": SERVICO_CORREIOS_ID,
-        "nome": "Envio",
-        # "Correios" no nome do serviço liga o link de rastreio do site
-        "transportadora": "Correios",
-        "valor_centavos": 0 if gratis else FRETE_FIXO_CENTAVOS,
-        "prazo_dias": None,
-        "prazo_descricao": (
-            "Postagem em até 2 dias úteis após a confirmação do pagamento, "
-            "mais o prazo dos Correios para o seu CEP."
-        ),
-        "frete_gratis": gratis,
-    }
+    if local:
+        opcao = {
+            "servico_id": SERVICO_LOCAL_ID,
+            "nome": "Entrega local",
+            "transportadora": "Ponta Grossa",
+            "valor_centavos": FRETE_LOCAL_CENTAVOS,
+            "prazo_descricao": (
+                "Entrega em até 48 horas após a confirmação do pagamento. "
+                "Entregamos de segunda a sábado (sábado até as 17h); "
+                "o domingo não conta no prazo."
+            ),
+        }
+    else:
+        opcao = {
+            "servico_id": SERVICO_CORREIOS_ID,
+            "nome": "Envio",
+            # "Correios" no nome do serviço liga o link de rastreio do site
+            "transportadora": "Correios",
+            "valor_centavos": FRETE_FIXO_CENTAVOS,
+            "prazo_descricao": (
+                "Postagem em até 2 dias úteis após a confirmação do pagamento, "
+                "mais o prazo dos Correios para o seu CEP."
+            ),
+        }
+    if gratis:
+        opcao["valor_centavos"] = 0
     return {
-        "opcoes": [opcao],
+        "opcoes": [{**opcao, "prazo_dias": None, "frete_gratis": gratis}],
         "frete_gratis_minimo_centavos": FRETE_GRATIS_MINIMO_CENTAVOS,
     }
 

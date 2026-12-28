@@ -43,8 +43,10 @@ WEBHOOK_REQUIRE_SIGNATURE: bool = os.getenv("WEBHOOK_REQUIRE_SIGNATURE", "true")
     "on",
 )
 
-# Frete fixo para todo o Brasil (R$ 22,00), postado manualmente nos Correios
+# Frete fixo para o Brasil (R$ 22,00), postado manualmente nos Correios
 FRETE_FIXO_CENTAVOS: int = int(os.getenv("FRETE_FIXO_CENTAVOS", "2200"))
+# Entrega local na área urbana de Ponta Grossa-PR (R$ 15,00)
+FRETE_LOCAL_CENTAVOS: int = int(os.getenv("FRETE_LOCAL_CENTAVOS", "1500"))
 # Pedidos com subtotal de itens a partir deste valor têm frete grátis (R$ 300,00)
 FRETE_GRATIS_MINIMO_CENTAVOS: int = int(os.getenv("FRETE_GRATIS_MINIMO_CENTAVOS", "30000"))
 # Pedido 'novo' sem pagamento aprovado é cancelado (com estoque devolvido)

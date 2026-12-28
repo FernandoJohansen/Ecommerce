@@ -273,12 +273,13 @@ até aquele pagamento caducar; pagamento aprovado nunca expira o pedido (vira
 
 ## Fase 4 — Frete fixo (Correios, envio manual)
 
-Desde 2026-12-27 não há integração de frete: o valor é R$ 22,00 para
-todo o Brasil (inclusive Ponta Grossa) e grátis a partir de R$ 300,00 em
-produtos. A Carolina posta nos Correios em até 2 dias úteis e informa o código
+Desde 2026-12-27 não há integração de frete: o valor é R$ 15,00 em Ponta
+Grossa (CEP 84000-000 a 84099-999, entrega local em até 48 horas, de segunda a
+sábado até as 17h) e R$ 22,00 no resto do Brasil, grátis a partir de R$ 300,00
+em produtos. Fora de Ponta Grossa, a Carolina posta nos Correios em até 2 dias úteis e informa o código
 de rastreio no admin.
 
-- Para mudar os valores: `FRETE_FIXO_CENTAVOS` e
+- Para mudar os valores: `FRETE_LOCAL_CENTAVOS`, `FRETE_FIXO_CENTAVOS` e
   `FRETE_GRATIS_MINIMO_CENTAVOS` no Render (opcionais). Atualize também a seção "Entrega" de `/termos`.
 - **Com o Mercado Pago ativo, a loja aceita pedidos**: não há mais trava de
   frete.

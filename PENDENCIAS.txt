@@ -241,7 +241,8 @@ Sprint 6b — Cartão de crédito + Boleto via Mercado Pago
 
 Sprint 7 — Shipping (adiantado de agosto)
   [!] SUBSTITUÍDO em 27/12/2026: Melhor Envio removido. Frete fixo:
-      R$ 22 para todo o Brasil, grátis a partir de R$ 300, envio manual pelos
+      R$ 15 em Ponta Grossa (CEP 840xx, entrega local em 48 h) e R$ 22 no
+      resto do Brasil, grátis a partir de R$ 300, envio manual pelos
       Correios. O que segue sobre Melhor Envio é só histórico.
   [x] Implementação completa — 15/07/2026:
       - Integração Melhor Envio: cliente da API de cotação
