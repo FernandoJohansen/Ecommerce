@@ -71,7 +71,7 @@ export const PRODUTO_IMAGENS: Record<string, string[]> = {
   "Refil para Difusores": [pRefill],
   "Kit Lavabo": [pKitLavabo],
   "Difusor Elétrico": [pEletrico, pEletricoAntiga],
-  "Essência Concentrada": [pEssencia, pEssencia2, pEssenciaAntiga],
+  "Essência Concentrada": [pEssencia2, pEssenciaAntiga, pEssencia],
   "Car Spray": [pCarSpray],
   "Difusor de Carro": [pCarDiffuser, pCarDiffuser2],
   // Nomes antigos (renomeados em 2026-12-27)
