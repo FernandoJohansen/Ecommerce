@@ -57,7 +57,7 @@ function SobrePage() {
               </p>
               <div className="grid grid-cols-3 gap-6 pt-6">
                 <div className="border-t border-background/20 pt-4">
-                  <div className="serif text-4xl">+6</div>
+                  <div className="serif text-4xl">+06</div>
                   <div className="mt-1 text-xs uppercase tracking-widest text-background/60">
                     Anos de mercado
                   </div>
