@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sobre")({
     paginaMeta({
       titulo: "Sobre",
       descricao:
-        "Há anos perfumando lares, escritórios e momentos. Conheça a história da Carolina Viapiana e nossa paixão por criar atmosferas únicas.",
+        "Há mais de 6 anos, transformamos aromas em experiências. Conheça a Carolina Viapiana e as fragrâncias que dão identidade a cada ambiente.",
       caminho: "/sobre",
     }),
 });
@@ -28,22 +28,36 @@ function SobrePage() {
               <h1 className="serif mt-3 text-5xl md:text-6xl">
                 Aroma é memória.
                 <br />
-                <em className="italic">É afeto.</em>
+                É identidade.
+                <br />
+                <em className="italic">É a sensação de se sentir em casa.</em>
               </h1>
             </Reveal>
             <Reveal delay={150} className="space-y-6 text-background/80">
+              <p>Há mais de 6 anos, transformamos aromas em experiências.</p>
               <p>
-                Há anos perfumando lares, escritórios, lojas e momentos. A Carolina Viapiana nasceu
-                da paixão por criar atmosferas que ficam na lembrança de quem entra e de quem vive
-                cada ambiente.
+                A Carolina Viapiana nasceu do desejo de criar fragrâncias capazes de despertar
+                sensações, marcar momentos e tornar cada ambiente único.
               </p>
               <p>
-                Trabalhamos com matéria-prima de alta qualidade, fixação prolongada e fragrâncias
-                autorais. Da loja física em Ponta Grossa para todo o Brasil.
+                Acreditamos que um aroma vai muito além de perfumar. Ele acolhe, transmite
+                personalidade e cria memórias que permanecem.
+              </p>
+              <p>
+                Trabalhamos com matérias-primas selecionadas, fragrâncias exclusivas e também
+                famosas no mercado, além de produtos desenvolvidos com atenção a cada detalhe.
+              </p>
+              <p>
+                Da escolha da essência à experiência final, tudo é pensado para levar sofisticação e
+                identidade aos ambientes.
+              </p>
+              <p>
+                De Ponta Grossa para todo o Brasil, seguimos com o mesmo propósito: fazer de cada
+                espaço um lugar que tenha sua própria essência.
               </p>
               <div className="grid grid-cols-3 gap-6 pt-6">
                 <div className="border-t border-background/20 pt-4">
-                  <div className="serif text-4xl">+10</div>
+                  <div className="serif text-4xl">+6</div>
                   <div className="mt-1 text-xs uppercase tracking-widest text-background/60">
                     Anos de mercado
                   </div>
@@ -51,13 +65,13 @@ function SobrePage() {
                 <div className="border-t border-background/20 pt-4">
                   <div className="serif text-4xl">30+</div>
                   <div className="mt-1 text-xs uppercase tracking-widest text-background/60">
-                    Aromas exclusivos
+                    Aromas
                   </div>
                 </div>
                 <div className="border-t border-background/20 pt-4">
                   <div className="serif text-4xl">BR</div>
                   <div className="mt-1 text-xs uppercase tracking-widest text-background/60">
-                    Entregas em todo país
+                    Entregas em todo o país
                   </div>
                 </div>
               </div>
