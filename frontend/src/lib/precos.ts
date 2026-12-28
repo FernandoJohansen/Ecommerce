@@ -9,6 +9,8 @@ export type ProdutoApi = {
   // URLs de fotos enviadas pelo admin (primeira = principal); quando vazio,
   // o site usa as fotos embutidas de produto-imagens.ts
   imagens?: string[];
+  // null = todos os aromas; lista = só esses; lista vazia = produto sem aroma
+  aromas?: string[] | null;
 };
 
 export function formatarPreco(centavos: number): string {
@@ -25,7 +27,10 @@ export function menorPreco(precos: Record<string, number> | undefined): number |
 
 // Produto do catálogo que serve de add-on quando um item é pedido "com refil"
 // (mesma regra do backend, que é quem de fato precifica o pedido).
-export const REFIL_PRODUTO = "Refil";
+export const REFIL_PRODUTO = "Refil para Difusores";
+
+// Aroma gravado nos itens de produtos vendidos sem aroma (mesma regra do backend)
+export const SEM_AROMA = "Sem aroma";
 
 export function precoUnitario(
   produtos: ProdutoApi[],

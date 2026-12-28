@@ -13,7 +13,12 @@ import { Avaliacoes } from "@/components/Avaliacoes";
 
 // Links antigos de produtos renomeados (slug antigo → slug atual)
 const SLUGS_RENOMEADOS: Record<string, string> = {
-  "difusor-de-vidro": "difusor-de-varetas",
+  "difusor-de-vidro": "difusor-de-varetas-vidro",
+  "difusor-de-varetas": "difusor-de-varetas-vidro",
+  "difusor-pet": "difusor-de-varetas-pet",
+  refil: "refil-para-difusores",
+  carspray: "car-spray",
+  varetas: "varetas-de-reposicao",
 };
 
 export const Route = createFileRoute("/produto/$slug")({

@@ -178,7 +178,7 @@ function ProdutosPage() {
                             )}
                             <h3 className="serif mt-2 text-2xl">{p.nome}</h3>
                             {p.descricao && (
-                              <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                              <p className="mt-2 flex-1 whitespace-pre-line text-sm text-muted-foreground">
                                 {p.descricao}
                               </p>
                             )}

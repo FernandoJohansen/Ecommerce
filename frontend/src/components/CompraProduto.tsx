@@ -14,7 +14,13 @@ import {
 } from "@/components/ui/select";
 import { ApiError, apiFetch } from "@/lib/api";
 import { isAuthenticated } from "@/lib/auth";
-import { REFIL_PRODUTO, formatarPreco, precoUnitario, type ProdutoApi } from "@/lib/precos";
+import {
+  REFIL_PRODUTO,
+  SEM_AROMA,
+  formatarPreco,
+  precoUnitario,
+  type ProdutoApi,
+} from "@/lib/precos";
 import { salvarItemDireto } from "@/lib/checkout";
 
 export interface Aroma {
@@ -63,7 +69,14 @@ export function CompraProduto({
   const effectiveTamanho = tamanhosDisponiveis.includes(tamanho)
     ? tamanho
     : (tamanhosDisponiveis[0] ?? "");
-  const effectiveAroma = aroma || aromas[0]?.nome || "";
+  const permitidos = produto.aromas;
+  const semAroma = permitidos?.length === 0;
+  const aromasDisponiveis = permitidos ? aromas.filter((a) => permitidos.includes(a.nome)) : aromas;
+  const effectiveAroma = semAroma
+    ? SEM_AROMA
+    : aromasDisponiveis.some((a) => a.nome === aroma)
+      ? aroma
+      : (aromasDisponiveis[0]?.nome ?? "");
 
   const isRefil = produto.nome.toLowerCase().includes("refil");
   // O add-on "com refil" só existe quando o produto Refil tem preço no tamanho
@@ -137,21 +150,23 @@ export function CompraProduto({
         </Select>
       </div>
 
-      <div className="space-y-2">
-        <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Aroma</Label>
-        <Select value={effectiveAroma} onValueChange={setAroma}>
-          <SelectTrigger className="rounded-none border-0 border-b border-foreground bg-transparent px-0 text-base">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {aromas.map((a) => (
-              <SelectItem key={a.id} value={a.nome}>
-                {a.nome}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      {!semAroma && (
+        <div className="space-y-2">
+          <Label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Aroma</Label>
+          <Select value={effectiveAroma} onValueChange={setAroma}>
+            <SelectTrigger className="rounded-none border-0 border-b border-foreground bg-transparent px-0 text-base">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {aromasDisponiveis.map((a) => (
+                <SelectItem key={a.id} value={a.nome}>
+                  {a.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
 
       {refilDisponivel && (
         <div className="space-y-2">

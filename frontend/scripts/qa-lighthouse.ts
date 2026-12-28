@@ -26,7 +26,7 @@ const ROTAS = SO_HOME
   ? ["/"]
   : arg(
       "rotas",
-      "/,/produtos,/produto/difusor-de-varetas,/sobre,/atendimento,/privacidade,/termos,/trocas-e-devolucoes,/login,/cadastro",
+      "/,/produtos,/produto/difusor-de-varetas-vidro,/sobre,/atendimento,/privacidade,/termos,/trocas-e-devolucoes,/login,/cadastro",
     ).split(",");
 
 function resolverChrome(): string {

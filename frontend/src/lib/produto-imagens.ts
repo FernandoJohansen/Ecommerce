@@ -54,18 +54,22 @@ export function srcSetDaFoto(url: string, larguras?: number[]): string | undefin
   return fotoSrcSet(url, SRCSET_EMBUTIDO, larguras);
 }
 
-// Chaves = coluna "nome" na tabela produtos. Produtos sem foto
-// (Varetas) ficam de fora. A primeira imagem é a principal.
+// Chaves = coluna "nome" na tabela produtos. Produtos sem foto embutida ficam
+// de fora. A primeira imagem é a principal.
 export const PRODUTO_IMAGENS: Record<string, string[]> = {
-  "Difusor de Varetas": [pGlass, pGlass2, pGlass3],
-  // Nome antigo do mesmo produto (renomeado em 2026-12-27)
-  "Difusor de Vidro": [pGlass, pGlass2, pGlass3],
-  "Difusor PET": [pPet],
+  "Difusor de Varetas (Vidro)": [pGlass, pGlass2, pGlass3],
+  "Difusor de Varetas (PET)": [pPet],
   "Home Spray": [pSpray, pSpray2, pSpray3, pSpray4],
-  Refil: [pRefill],
+  "Refil para Difusores": [pRefill],
   "Kit Lavabo": [pKitLavabo, pKitLavabo2, pKitLavabo3],
-  CarSpray: [pCarSpray],
+  "Car Spray": [pCarSpray],
   "Difusor de Carro": [pCarDiffuser, pCarDiffuser2],
+  // Nomes antigos (renomeados em 2026-12-27)
+  "Difusor de Vidro": [pGlass, pGlass2, pGlass3],
+  "Difusor de Varetas": [pGlass, pGlass2, pGlass3],
+  "Difusor PET": [pPet],
+  Refil: [pRefill],
+  CarSpray: [pCarSpray],
 };
 
 // Fotos enviadas pelo admin têm prioridade; sem elas, cai nas embutidas.

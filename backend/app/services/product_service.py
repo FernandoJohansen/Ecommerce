@@ -29,7 +29,10 @@ IMAGEM_MAX_BYTES = 5 * 1024 * 1024
 
 
 # Nome do produto que serve de add-on quando um item é pedido "com refil".
-REFIL_PRODUTO = "Refil"
+REFIL_PRODUTO = "Refil para Difusores"
+
+# Aroma gravado nos itens de produtos vendidos sem aroma (produtos.aromas = {}).
+SEM_AROMA = "Sem aroma"
 
 
 def list_produtos() -> list[dict]:
@@ -75,6 +78,23 @@ def preco_unitario(
             )
         preco += preco_refil
     return preco
+
+
+def aroma_do_item(
+    produtos: dict[str, dict], produto_nome: str, aroma: str, aromas_ativos: set[str]
+) -> str:
+    """Valida o aroma escolhido para o produto e devolve o que deve ser gravado.
+
+    produtos.aromas: null = todos os aromas ativos; lista = só os listados;
+    lista vazia = produto sem aroma."""
+    permitidos = (produtos.get(produto_nome) or {}).get("aromas")
+    if permitidos is not None and not permitidos:
+        return SEM_AROMA
+    if aroma not in aromas_ativos or (permitidos is not None and aroma not in permitidos):
+        raise HTTPException(
+            status_code=422, detail=f"Aroma indisponível para {produto_nome}: {aroma}"
+        )
+    return aroma
 
 
 def list_produtos_admin() -> list[dict]:

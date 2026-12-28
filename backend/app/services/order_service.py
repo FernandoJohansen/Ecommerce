@@ -22,6 +22,7 @@ from app.schemas.order import TRANSICOES_PERMITIDAS, PedidoCreate, PedidoUpdate
 from app.services.frete_service import frete_do_pedido
 from app.services.product_service import (
     REFIL_PRODUTO,
+    aroma_do_item,
     list_aromas,
     mapa_produtos,
     preco_unitario,
@@ -88,16 +89,15 @@ def criar_pedido(
     total = 0
     itens_calculados = []
     for item in itens:
-        if item["aroma"] not in aromas:
-            raise HTTPException(status_code=422, detail=f"Aroma indisponível: {item['aroma']}")
         preco = preco_unitario(produtos, item["produto_nome"], item["tamanho"], item["refil"])
+        aroma = aroma_do_item(produtos, item["produto_nome"], item["aroma"], aromas)
         subtotal = preco * item["quantidade"]
         total += subtotal
         itens_calculados.append(
             {
                 "produto_nome": item["produto_nome"],
                 "tamanho": item["tamanho"],
-                "aroma": item["aroma"],
+                "aroma": aroma,
                 "refil": item["refil"],
                 "quantidade": item["quantidade"],
                 "preco_unitario_centavos": preco,
