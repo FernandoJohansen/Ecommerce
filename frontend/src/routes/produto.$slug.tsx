@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,11 @@ import { slugify } from "@/lib/utils";
 import { paginaMeta, resumirTexto } from "@/lib/seo";
 import { CompraProduto, type Aroma } from "@/components/CompraProduto";
 import { Avaliacoes } from "@/components/Avaliacoes";
+
+// Links antigos de produtos renomeados (slug antigo → slug atual)
+const SLUGS_RENOMEADOS: Record<string, string> = {
+  "difusor-de-vidro": "difusor-de-varetas",
+};
 
 export const Route = createFileRoute("/produto/$slug")({
   component: ProdutoPage,
@@ -27,7 +32,13 @@ export const Route = createFileRoute("/produto/$slug")({
       return { produto: null };
     }
     const produto = produtos.find((p) => slugify(p.nome) === params.slug);
-    if (!produto) throw notFound();
+    if (!produto) {
+      const novoSlug = SLUGS_RENOMEADOS[params.slug];
+      if (novoSlug && produtos.some((p) => slugify(p.nome) === novoSlug)) {
+        throw redirect({ to: "/produto/$slug", params: { slug: novoSlug }, statusCode: 301 });
+      }
+      throw notFound();
+    }
     return {
       produto: {
         nome: produto.nome,

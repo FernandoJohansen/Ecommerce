@@ -8,7 +8,7 @@
 -- ── Seed data ──
 
 INSERT INTO public.produtos (nome, tamanhos, descricao, tag, ordem, estoque, precos) VALUES
-  ('Difusor de Vidro',     ARRAY['100ml', '250ml'],                'Disponível em 100ml e 250ml. Frasco em vidro com fitas e varetas pretas.', 'Linha Premium',          1, 20, '{"100ml": 6500, "250ml": 14990}'),
+  ('Difusor de Varetas',   ARRAY['100ml', '250ml'],                'Difusor de varetas em frasco de vidro, com fitas e varetas pretas. Disponível em 100ml e 250ml.', 'Linha Premium',          1, 20, '{"100ml": 6500, "250ml": 14990}'),
   ('Difusor PET',          ARRAY['250ml'],                          'Tamanho único 250ml. Praticidade em embalagem leve e resistente.',          'Tamanho único',          2, 20, '{"250ml": 6990}'),
   ('Home Spray',           ARRAY['100ml', '250ml', '500ml', '1L'],  'Borrife e perfume o ambiente em segundos. Fixação prolongada.',             'Aplicação rápida',       3, 20, '{"100ml": 4500, "250ml": 6990, "500ml": 9990, "1L": 17000}'),
   ('Refil',                ARRAY['100ml', '250ml', '500ml', '1L'],  'Renove o aroma do seu difusor com nossos refis em diversos volumes. Acompanha kit de varetas de madeira.', 'Recarregue & economize', 4, 20, '{"100ml": 4500, "250ml": 6500, "500ml": 13000, "1L": 20000}'),

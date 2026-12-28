@@ -57,6 +57,8 @@ export function srcSetDaFoto(url: string, larguras?: number[]): string | undefin
 // Chaves = coluna "nome" na tabela produtos. Produtos sem foto
 // (Varetas) ficam de fora. A primeira imagem é a principal.
 export const PRODUTO_IMAGENS: Record<string, string[]> = {
+  "Difusor de Varetas": [pGlass, pGlass2, pGlass3],
+  // Nome antigo do mesmo produto (renomeado em 2026-12-27)
   "Difusor de Vidro": [pGlass, pGlass2, pGlass3],
   "Difusor PET": [pPet],
   "Home Spray": [pSpray, pSpray2, pSpray3, pSpray4],
