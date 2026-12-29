@@ -393,7 +393,10 @@ function CheckoutPage() {
           }),
     onSuccess: (pedido) => {
       if (modoDireto) limparItemDireto();
-      else queryClient.setQueryData(["carrinho"], []);
+      else {
+        queryClient.setQueryData(["carrinho"], []);
+        void queryClient.invalidateQueries({ queryKey: ["carrinho", "banner"] });
+      }
       salvarTokenPagamento(pedido.id, pedido.token_pagamento);
       navigate({ to: "/pagamento/$pedidoId", params: { pedidoId: pedido.id } });
     },

@@ -14,7 +14,12 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+export async function apiFetch<T>(
+  path: string,
+  init?: RequestInit,
+  // false: chamada de fundo em página pública; sessão expirada só gera erro
+  { redirecionar401 = true }: { redirecionar401?: boolean } = {},
+): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
     ...(init?.headers as Record<string, string> | undefined),
@@ -24,7 +29,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   // A 401 on an authenticated call means the stored token expired or was
   // revoked; drop it and start over at the login page. (401s without a token,
   // e.g. a wrong password on /auth/login, stay with the caller.)
-  if (res.status === 401 && token && typeof window !== "undefined") {
+  if (res.status === 401 && token && redirecionar401 && typeof window !== "undefined") {
     clearToken();
     if (window.location.pathname !== "/login") {
       window.location.href = "/login";

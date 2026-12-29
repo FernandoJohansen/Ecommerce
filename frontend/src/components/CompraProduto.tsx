@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -51,6 +52,7 @@ export function CompraProduto({
   renderAcoesExtras?: (item: ItemAtual, podeComprar: boolean) => ReactNode;
 }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const [tamanho, setTamanho] = useState("250ml");
   const [aroma, setAroma] = useState("");
@@ -118,6 +120,7 @@ export function CompraProduto({
         body: JSON.stringify(itemAtual()),
       });
       setAddedCarrinho(true);
+      void queryClient.invalidateQueries({ queryKey: ["carrinho"] });
     } catch (e) {
       setErro(
         e instanceof ApiError && e.detail
