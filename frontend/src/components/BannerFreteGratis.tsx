@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import banner from "@/assets/banner-frete-gratis.webp";
 import { apiFetch } from "@/lib/api";
 import { getToken } from "@/lib/auth";
 import { mensagemProgresso } from "@/lib/frete-gratis";
@@ -16,9 +17,26 @@ function jaFechado(): boolean {
   }
 }
 
-// Anúncio do frete grátis: faixa vertical na lateral direita e, no celular,
-// barra no rodapé da tela.
+// Arte do frete grátis, logo acima do rodapé. No celular, corta para o lado do
+// texto: inteira, a frase do frete ficaria ilegível.
 export function BannerFreteGratis() {
+  return (
+    <section aria-label="Frete grátis" className="bg-background md:px-12 md:py-16">
+      <img
+        src={banner}
+        alt="Carolina Viapiana — Perfumando ambientes, criando memórias. Compras acima de R$ 300 ganham frete grátis!"
+        width={2172}
+        height={724}
+        loading="lazy"
+        className="mx-auto aspect-[1380/724] w-full max-w-7xl object-cover object-left md:aspect-[3/1]"
+      />
+    </section>
+  );
+}
+
+// Barra fina fixa embaixo da tela, só para quem tem itens no carrinho: mostra
+// quanto falta para o frete grátis.
+export function BarraFreteGratis() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const compraDireta = useRouterState({
     select: (s) => (s.location.search as { direto?: boolean }).direto === true,
@@ -43,9 +61,8 @@ export function BannerFreteGratis() {
     retry: false,
   });
 
-  if (!visivel) return null;
-
   const progresso = token && !foraDoCarrinho ? mensagemProgresso(itens) : null;
+  if (!visivel || !progresso) return null;
 
   const fechar = () => {
     setVisivel(false);
@@ -58,25 +75,18 @@ export function BannerFreteGratis() {
 
   return (
     <>
-      {/* Espaço para a barra do celular não cobrir o fim do rodapé */}
-      <div aria-hidden="true" className="h-11 bg-foreground md:hidden" />
+      {/* Espaço para a barra não cobrir o fim do rodapé */}
+      <div aria-hidden="true" className="h-11 bg-foreground" />
       <aside
-        aria-label="Frete grátis"
-        className="fixed inset-x-0 bottom-0 z-20 flex h-11 items-center justify-between border-t border-background/20 bg-foreground pl-4 text-background md:inset-x-auto md:bottom-auto md:right-0 md:top-1/2 md:h-auto md:w-9 md:-translate-y-1/2 md:flex-col-reverse md:border md:border-r-0 md:pb-4 md:pl-0"
+        aria-label="Progresso do frete grátis"
+        className="fixed inset-x-0 bottom-0 z-20 flex h-11 items-center justify-center border-t border-background/20 bg-foreground px-12 text-background"
       >
-        <p className="text-xs md:rotate-180 md:whitespace-nowrap md:text-[10px] md:uppercase md:tracking-[0.2em] md:[writing-mode:vertical-rl]">
-          {progresso ?? (
-            <>
-              Frete grátis <span className="hidden md:inline">para todo o Brasil </span>a partir de
-              R$&nbsp;300 em produtos
-            </>
-          )}
-        </p>
+        <p className="text-xs md:text-sm">{progresso}</p>
         <button
           type="button"
           onClick={fechar}
           aria-label="Fechar aviso de frete grátis"
-          className="flex h-11 w-11 shrink-0 items-center justify-center text-lg leading-none text-background/70 transition-colors hover:text-background md:h-9 md:w-9"
+          className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-lg leading-none text-background/70 transition-colors hover:text-background"
         >
           <span aria-hidden="true">×</span>
         </button>

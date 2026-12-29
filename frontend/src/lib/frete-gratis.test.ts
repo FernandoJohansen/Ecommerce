@@ -4,7 +4,7 @@ import { mensagemProgresso } from "./frete-gratis";
 const itens = (...valores: (number | null)[]) => valores.map((v) => ({ subtotal_centavos: v }));
 
 describe("mensagemProgresso", () => {
-  test("sem carrinho utilizável, fica o anúncio fixo", () => {
+  test("sem carrinho utilizável, não há progresso", () => {
     expect(mensagemProgresso(undefined)).toBeNull();
     expect(mensagemProgresso([])).toBeNull();
     expect(mensagemProgresso(itens(10000, null))).toBeNull();

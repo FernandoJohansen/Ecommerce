@@ -6,7 +6,7 @@ export const FRETE_GRATIS_MINIMO_CENTAVOS = 30000;
 
 type ItemComSubtotal = { subtotal_centavos: number | null };
 
-// Mensagem de progresso do carrinho, ou null quando vale o anúncio fixo
+// Mensagem de progresso do carrinho, ou null quando não há o que mostrar
 // (carrinho vazio, desconhecido ou com item sem preço).
 export function mensagemProgresso(itens: ItemComSubtotal[] | undefined): string | null {
   if (!itens?.length || itens.some((i) => i.subtotal_centavos === null)) return null;
