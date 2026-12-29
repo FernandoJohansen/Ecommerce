@@ -24,11 +24,11 @@ export function BannerFreteGratis() {
     <section aria-label="Frete grátis" className="bg-background md:px-12 md:py-16">
       <img
         src={banner}
-        alt="Carolina Viapiana — Perfumando ambientes, criando memórias. Compras acima de R$ 300 ganham frete grátis!"
+        alt="Carolina Viapiana — Perfumando ambientes, criando memórias. Compras a partir de R$ 300 ganham frete grátis!"
         width={2172}
         height={724}
         loading="lazy"
-        className="mx-auto aspect-[1380/724] w-full max-w-7xl object-cover object-left md:aspect-[3/1]"
+        className="mx-auto aspect-[1440/724] w-full max-w-7xl object-cover object-left md:aspect-[3/1]"
       />
     </section>
   );
