@@ -1,5 +1,6 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { paginaMeta } from "@/lib/seo";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,6 +33,8 @@ function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       setToken(data.access_token);
+      // Nada em cache de outra conta usada nesta aba
+      queryClient.clear();
       setRole(data.role);
       navigate({ to: data.role === "customer" ? "/perfil" : "/admin" });
     } catch {

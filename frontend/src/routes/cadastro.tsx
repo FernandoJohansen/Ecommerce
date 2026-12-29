@@ -1,5 +1,6 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { paginaMeta } from "@/lib/seo";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -27,6 +28,7 @@ const labelClass = "text-xs uppercase tracking-[0.2em] text-muted-foreground";
 
 function CadastroPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [nome, setNome] = useState("");
   const [celular, setCelular] = useState("");
   const [email, setEmail] = useState("");
@@ -59,6 +61,8 @@ function CadastroPage() {
       });
       if (data.access_token) {
         setToken(data.access_token);
+        // Nada em cache de outra conta usada nesta aba
+        queryClient.clear();
         navigate({ to: "/perfil" });
         return;
       }

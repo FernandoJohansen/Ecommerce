@@ -400,6 +400,7 @@ function AdminPage() {
 
   const handleLogout = async () => {
     await logout();
+    queryClient.clear();
     navigate({ to: "/login" });
   };
 
