@@ -82,6 +82,9 @@ export function BannerFreteGratis() {
   // Nestas telas o pedido em andamento não é o carrinho
   const foraDoCarrinho = compraDireta || pathname.startsWith("/pagamento/");
 
+  // Sem pop-up por cima de quem já está fechando a compra
+  const finalizando = pathname.startsWith("/checkout") || pathname.startsWith("/pagamento/");
+
   // Começa com "carrinho" para ser renovada junto com ele; o token separa contas
   // diferentes no mesmo navegador
   const { data: itens } = useQuery<{ subtotal_centavos: number | null }[]>({
@@ -96,7 +99,7 @@ export function BannerFreteGratis() {
 
   return (
     <>
-      <PopupFreteGratis acimaDaBarra={mostrarBarra} />
+      {!finalizando && <PopupFreteGratis acimaDaBarra={mostrarBarra} />}
       {mostrarBarra && (
         <>
           {/* Espaço para a barra não cobrir o fim do rodapé */}
