@@ -10,7 +10,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
-import { BannerFreteGratis, BarraFreteGratis } from "@/components/BannerFreteGratis";
+import { BannerFreteGratis } from "@/components/BannerFreteGratis";
 import { Footer } from "@/components/Footer";
 import { cfBeaconScripts } from "@/lib/analytics";
 import { SITE_URL } from "@/lib/seo";
@@ -157,9 +157,8 @@ function RootComponent() {
       <Outlet />
       {!(pathname === "/admin" || pathname.startsWith("/admin/")) && (
         <>
-          <BannerFreteGratis />
           <Footer />
-          <BarraFreteGratis />
+          <BannerFreteGratis />
         </>
       )}
     </QueryClientProvider>
